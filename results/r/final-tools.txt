@@ -1,0 +1,2 @@
+| final | tool stream: 48 req (C=4) | leaked tags 0 | no tool call 0 | bad args 0 | errors 0 |
+TOOLSTREAM PASS

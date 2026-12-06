@@ -1,0 +1,26 @@
+15:49:31 [bfcl] 600 items x 1 repeats; 0 already done; 600 to run; concurrency=8; budget=3600s
+15:49:40 [bfcl] 25/600 done, acc so far 19/25, runaway 0, errors 0, 9s
+15:49:50 [bfcl] 50/600 done, acc so far 40/50, runaway 0, errors 0, 19s
+15:50:02 [bfcl] 75/600 done, acc so far 61/75, runaway 0, errors 0, 31s
+15:50:12 [bfcl] 100/600 done, acc so far 81/100, runaway 0, errors 0, 41s
+15:50:26 [bfcl] 125/600 done, acc so far 99/125, runaway 0, errors 0, 56s
+15:50:37 [bfcl] 150/600 done, acc so far 119/150, runaway 0, errors 0, 67s
+15:50:49 [bfcl] 175/600 done, acc so far 137/175, runaway 0, errors 0, 79s
+15:50:58 [bfcl] 200/600 done, acc so far 158/200, runaway 0, errors 0, 87s
+15:51:07 [bfcl] 225/600 done, acc so far 179/225, runaway 0, errors 0, 96s
+15:51:17 [bfcl] 250/600 done, acc so far 199/250, runaway 0, errors 0, 106s
+15:51:27 [bfcl] 275/600 done, acc so far 217/275, runaway 0, errors 0, 117s
+15:51:39 [bfcl] 300/600 done, acc so far 237/300, runaway 0, errors 0, 128s
+15:51:53 [bfcl] 325/600 done, acc so far 258/325, runaway 0, errors 0, 142s
+15:52:05 [bfcl] 350/600 done, acc so far 277/350, runaway 0, errors 0, 154s
+15:52:15 [bfcl] 375/600 done, acc so far 297/375, runaway 0, errors 0, 165s
+15:52:31 [bfcl] 400/600 done, acc so far 317/400, runaway 0, errors 0, 181s
+15:52:44 [bfcl] 425/600 done, acc so far 339/425, runaway 0, errors 0, 193s
+15:52:57 [bfcl] 450/600 done, acc so far 358/450, runaway 0, errors 0, 206s
+15:53:11 [bfcl] 475/600 done, acc so far 381/475, runaway 0, errors 0, 221s
+15:53:26 [bfcl] 500/600 done, acc so far 400/500, runaway 0, errors 0, 236s
+15:53:41 [bfcl] 525/600 done, acc so far 421/525, runaway 0, errors 0, 250s
+15:53:55 [bfcl] 550/600 done, acc so far 441/550, runaway 0, errors 0, 264s
+15:54:08 [bfcl] 575/600 done, acc so far 461/575, runaway 0, errors 0, 277s
+15:54:41 [bfcl] 600/600 done, acc so far 484/600, runaway 0, errors 0, 310s
+15:54:41 [bfcl] summary: {"n": 600, "acc": 0.8067, "ci95": [0.7732, 0.8363], "runaway_rate": 0.0}

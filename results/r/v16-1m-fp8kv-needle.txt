@@ -1,0 +1,6 @@
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+corpus 1,523,266 tokens
+| 250,000 | prompt 250,604 | TTFT 35.7 s | prefill 7,020 tok/s | codes 5/5 | 'AMBER=291907\nBASALT=407066\nCEDAR=124341\nDELTA=837291\nEMBER=711918'
+| 500,000 | prompt 501,010 | TTFT 82.7 s | prefill 6,057 tok/s | codes 5/5 | 'AMBER=140171\nBASALT=285314\nCEDAR=712830\nDELTA=195818\nEMBER=822593'
+| 900,000 | prompt 901,011 | TTFT 135.7 s | prefill 6,641 tok/s | codes 5/5 | 'AMBER=868312\nBASALT=478846\nCEDAR=420110\nDELTA=100652\nEMBER=612429'
+NEEDLE ALL PASS

@@ -1,0 +1,8 @@
+{"prompt": 2456, "gen": 2396, "ttft": 0.93, "tg": 205.0}
+{"prompt": 1589, "gen": 1531, "ttft": 0.4, "tg": 201.4}
+{"prompt": 2145, "gen": 2149, "ttft": 1.99, "tg": 194.6}
+{"prompt": 2456, "gen": 2396, "ttft": 0.19, "tg": 208.9}
+{"prompt": 1589, "gen": 1531, "ttft": 0.25, "tg": 206.5}
+{"prompt": 2145, "gen": 216, "ttft": 0.43, "tg": 154.0}
+| v1-card | copy decode tok/s median 203.2 (min 154.0, max 208.9) | mean acceptance length 3.05 | 10219 tokens |
+COPY DONE

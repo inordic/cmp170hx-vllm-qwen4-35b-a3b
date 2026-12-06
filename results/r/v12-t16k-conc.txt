@@ -1,0 +1,2 @@
+| v12-t16k | u4-1024 | 4 users | 266.4 tok/s total | 96 req | TTFT med 0.33 s p95 0.63 s | tg/stream 77.4 | errors 0 |
+| v12-t16k | u8-1024 | 8 users | 366.8 tok/s total | 134 req | TTFT med 0.35 s p95 0.66 s | tg/stream 51.3 | errors 0 |

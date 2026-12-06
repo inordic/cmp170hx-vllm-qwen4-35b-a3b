@@ -1,0 +1,12 @@
+2026-12-05 09:30:59 === suite start TAG=qwen4-unc MODEL=qwen4-35b-a3b EFFORT=high C=8 endpoint=http://127.0.0.1:18020
+
+09:31:03 sandbox mode: nobody+netns python=/usr/bin/python3
+09:31:03 SELFTEST PASSED
+09:31:03 /v1/models -> 200: ['qwen4-35b-a3b']
+09:31:03 effort=low: tokens=63 reasoning_chars=69 answer='17' err=None
+09:31:04 effort=high: tokens=182 reasoning_chars=222 answer='17' err=None
+09:31:05 effort=high: tokens=182 reasoning_chars=222 answer='17' err=None
+09:31:06 tool call: [{'id': 'chatcmpl-tool-b59cde26407f352a', 'name': 'get_weather', 'arguments': '{"city": "Gothenburg", "unit": "c"}'}] finish=tool_calls err=None
+09:31:06 probe written to /root/qeval/results/probe-qwen4-unc-20261205-093106.json
+2026-12-05 09:31:06 --- evalplus (budget 28 min, 85 min left in suite)
+09:31:06 [evalplus] 542 items x 1 repeats; 0 already done; 542 to run; concurrency=8; budget=1680s

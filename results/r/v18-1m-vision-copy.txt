@@ -1,0 +1,8 @@
+{"prompt": 2456, "gen": 2396, "ttft": 0.34, "tg": 210.5}
+{"prompt": 1589, "gen": 1531, "ttft": 0.38, "tg": 211.6}
+{"prompt": 2145, "gen": 2156, "ttft": 0.45, "tg": 204.6}
+{"prompt": 2456, "gen": 2396, "ttft": 0.17, "tg": 212.1}
+{"prompt": 1589, "gen": 1531, "ttft": 0.24, "tg": 207.5}
+{"prompt": 2145, "gen": 2160, "ttft": 0.3, "tg": 201.3}
+| v18-1m-vision | copy decode tok/s median 209.0 (min 201.3, max 212.1) | mean acceptance length 2.76 | 12170 tokens |
+COPY DONE

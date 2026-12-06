@@ -1,0 +1,88 @@
+{
+ "bench": "evalplus",
+ "start": "2026-12-05T09:36:59",
+ "cfg": {
+  "endpoint": "http://127.0.0.1:18020",
+  "model": "qwen4-35b-a3b",
+  "insecure": false,
+  "tag": "qwen4-unc",
+  "effort": "high",
+  "effort_mode": "kwargs",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.0,
+  "presence_penalty": 0.0,
+  "seed_base": 1234,
+  "use_seed": true,
+  "order_seed": 7,
+  "max_tokens": 16384,
+  "stream": true,
+  "extra_body": null,
+  "history_reasoning": "both",
+  "concurrency": 8,
+  "read_timeout": 1800,
+  "retries": 3,
+  "exec_timeout": null
+ },
+ "n_items": 542,
+ "repeats": 1,
+ "budget_min": 30.0,
+ "argv": [
+  "run",
+  "--bench",
+  "evalplus",
+  "--endpoint",
+  "http://127.0.0.1:18020",
+  "--model",
+  "qwen4-35b-a3b",
+  "--tag",
+  "qwen4-unc",
+  "--effort",
+  "high",
+  "--temperature",
+  "1.0",
+  "--top-p",
+  "0.95",
+  "--top-k",
+  "20",
+  "--out",
+  "/root/qeval/results",
+  "--concurrency",
+  "8",
+  "--budget-min",
+  "30"
+ ],
+ "models": {
+  "object": "list",
+  "data": [
+   {
+    "id": "qwen4-35b-a3b",
+    "object": "model",
+    "created": 1796463419,
+    "owned_by": "vllm",
+    "root": "/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision",
+    "parent": null,
+    "max_model_len": 1048576,
+    "permission": [
+     {
+      "id": "modelperm-acf37478f0ba28ac",
+      "object": "model_permission",
+      "created": 1796463419,
+      "allow_create_engine": false,
+      "allow_sampling": true,
+      "allow_logprobs": true,
+      "allow_search_indices": false,
+      "allow_view": true,
+      "allow_fine_tuning": false,
+      "organization": "*",
+      "group": null,
+      "is_blocking": false
+     }
+    ]
+   }
+  ]
+ },
+ "end": "2026-12-05T09:54:02",
+ "wall_s": 1022.9
+}

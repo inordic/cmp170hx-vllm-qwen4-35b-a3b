@@ -1,0 +1,10 @@
+/var/log/qwen4-server.log /var/log/qwen4-warmup.log {
+    su root syslog
+    weekly
+    rotate 8
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+}

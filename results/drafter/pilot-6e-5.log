@@ -1,0 +1,10 @@
+W1206 10:03:18.220000 1646511 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1206 10:03:18.270000 1646511 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+1771 train samples, 149 eval samples (left out < 16 anchors: train 8, eval 1)
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'use_fope'}
+training 60 optimizer steps (run step 0 -> 60 of 60) x 8 samples, lr 6e-05, anchors 256
+step 20/60 loss 3.3263 accept_len 3.779 gnorm 1.263 lr 4.65e-05 9,893 tok/s mem 15.5 GiB
+step 40/60 loss 3.0268 accept_len 3.998 gnorm 0.964 lr 1.95e-05 12,414 tok/s mem 15.5 GiB
+step 60/60 loss 2.7736 accept_len 4.234 gnorm 0.662 lr 6.00e-06 11,889 tok/s mem 15.5 GiB
+EVAL step 60: loss 2.9446 token acc 0.6002 accept_len (block 8) 3.993; backbone accept_len 3.804, top-k recall 0.790
+TRAIN DONE step 60/60 (skipped 0 samples in training)

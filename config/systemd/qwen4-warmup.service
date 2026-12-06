@@ -1,0 +1,14 @@
+[Unit]
+Description=Warm up qwen4-server (run each request shape once after start)
+After=qwen4-server.service
+BindsTo=qwen4-server.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/qwen4/warmup.py 18020
+StandardOutput=append:/var/log/qwen4-warmup.log
+StandardError=append:/var/log/qwen4-warmup.log
+TimeoutStartSec=3600
+
+[Install]
+WantedBy=qwen4-server.service

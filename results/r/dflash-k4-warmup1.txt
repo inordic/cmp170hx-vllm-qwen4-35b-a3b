@@ -1,0 +1,27 @@
+2026-12-05T11:10:20 warmup server healthy after 0s, model qwen4-35b-a3b
+2026-12-05T11:10:20 warmup short, no thinking: 0.19s, prompt 29 gen 8
+2026-12-05T11:10:30 warmup short, thinking low: 10.29s, prompt 31 gen 111
+2026-12-05T11:10:31 warmup prefill 1000: 0.31s, prompt 938 gen 5
+2026-12-05T11:10:31 warmup prefill 4000: 0.61s, prompt 3630 gen 5
+2026-12-05T11:10:33 warmup prefill 12000: 1.47s, prompt 10903 gen 6
+2026-12-05T11:10:35 warmup prefill 20000: 2.39s, prompt 18064 gen 6
+2026-12-05T11:10:40 warmup prefill 40000: 4.64s, prompt 36027 gen 6
+2026-12-05T11:10:41 warmup turn 1: 1.08s, prompt 2734 gen 56
+2026-12-05T11:10:42 warmup turn 2 (prefix hit): 0.89s, prompt 2810 gen 64
+2026-12-05T11:10:42 warmup tool call: 0.44s, prompt 176 gen 27
+2026-12-05T11:10:44 warmup concurrent 2 #1: 1.32s, prompt 30 gen 88
+2026-12-05T11:10:44 warmup concurrent 2 #0: 1.74s, prompt 30 gen 115
+2026-12-05T11:10:46 warmup concurrent 4 #3: 1.74s, prompt 30 gen 77
+2026-12-05T11:10:46 warmup concurrent 4 #2: 1.90s, prompt 32 gen 98
+2026-12-05T11:10:46 warmup concurrent 4 #0: 2.21s, prompt 30 gen 108
+2026-12-05T11:10:47 warmup concurrent 4 #1: 2.61s, prompt 30 gen 127
+2026-12-05T11:10:48 warmup concurrent 8 #3: 1.60s, prompt 31 gen 52
+2026-12-05T11:10:49 warmup concurrent 8 #4: 2.33s, prompt 30 gen 66
+2026-12-05T11:10:49 warmup concurrent 8 #0: 2.36s, prompt 30 gen 93
+2026-12-05T11:10:49 warmup concurrent 8 #5: 2.72s, prompt 30 gen 77
+2026-12-05T11:10:50 warmup concurrent 8 #1: 2.95s, prompt 30 gen 69
+2026-12-05T11:10:50 warmup concurrent 8 #7: 3.16s, prompt 31 gen 88
+2026-12-05T11:10:50 warmup concurrent 8 #2: 3.18s, prompt 30 gen 155
+2026-12-05T11:10:50 warmup concurrent 8 #6: 3.49s, prompt 30 gen 116
+2026-12-05T11:10:50 warmup image: 0.23s, prompt 98 gen 2
+2026-12-05T11:10:50 warmup done in 30s

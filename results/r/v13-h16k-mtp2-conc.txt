@@ -1,0 +1,2 @@
+| v13-h16k-mtp2 | u4-1024 | 4 users | 274.5 tok/s total | 100 req | TTFT med 0.34 s p95 0.63 s | tg/stream 79.7 | errors 0 |
+| v13-h16k-mtp2 | u8-1024 | 8 users | 365.2 tok/s total | 133 req | TTFT med 0.36 s p95 0.68 s | tg/stream 51.8 | errors 0 |

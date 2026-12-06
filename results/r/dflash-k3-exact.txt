@@ -1,0 +1,18 @@
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1514741 > 1048576). Running this sequence through the model will result in indexing errors
+{"size": 1024, "prompt": 1050, "ttft": 0.3, "pp": 3498, "gen": 256, "tg": 180.8}
+{"size": 1024, "prompt": 1050, "ttft": 0.306, "pp": 3437, "gen": 256, "tg": 190.9}
+{"size": 4096, "prompt": 4122, "ttft": 0.829, "pp": 4975, "gen": 256, "tg": 191.9}
+{"size": 4096, "prompt": 4265, "ttft": 0.781, "pp": 5463, "gen": 256, "tg": 174.7}
+{"size": 16384, "prompt": 16411, "ttft": 2.927, "pp": 5606, "gen": 256, "tg": 180.7}
+{"size": 16384, "prompt": 16412, "ttft": 2.404, "pp": 6828, "gen": 256, "tg": 177.8}
+{"size": 65536, "prompt": 65562, "ttft": 9.841, "pp": 6662, "gen": 256, "tg": 180.3}
+{"size": 65536, "prompt": 65563, "ttft": 8.783, "pp": 7464, "gen": 256, "tg": 188.6}
+
+| dflash-k3 | prompt | TTFT (median) | prefill tok/s (median, min-max) | decode tok/s (median) |
+|---|---|---|---|---|
+| | 1,050 | 0.30 s | 3,468 (3,437-3,498) | 185.9 |
+| | 4,194 | 0.80 s | 5,219 (4,975-5,463) | 183.3 |
+| | 16,412 | 2.67 s | 6,217 (5,606-6,828) | 179.2 |
+| | 65,562 | 9.31 s | 7,063 (6,662-7,464) | 184.4 |
+EXACT DONE

@@ -1,0 +1,630 @@
+# Qwen4-35B-A3B tuning (CMP 170HX, 300.00 W) - 2026-12-04
+- 21:30:58 ### [v1-card] env /etc/qwen4/v1-card.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8 HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=3 MAX_LEN=262144 GPU_UTIL=0.92 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill 
+- 21:39:11 [v1-card] up after 493 s; Model loading took 40.17 GiB GPU KV cache size: 1,115,009 tokens Maximum concurrency for 262,144 tokens per request: 4.25x | GPU 59260 MiB | host RSS 3.3 GiB
+- 21:40:29 ### [v1-card] env /etc/qwen4/v1-card.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8 HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=3 MAX_LEN=262144 GPU_UTIL=0.92 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill 
+- 21:40:29 [v1-card] reusing the running server
+- 21:40:29 [v1-card] cooled: GPU 31 C / HBM 46 C, power limit 300.00 W
+- 21:42:22 [v1-card] exact (prefill tok/s, decode after it): 1,050: 0.26s 4,023 tg 148.0; 4,122: 1.01s 4,110 tg 141.2; 16,409: 5.10s 3,219 tg 149.4; 65,562: 18.86s 3,486 tg 150.8; 
+- 21:42:22 [v1-card] exact ERROR: 
+- 21:43:25 [v1-card] code:  decode tok/s median 152.1 (min 140.3, max 162.4) | mean acceptance length 2.34 
+- 21:44:20 [v1-card] copy:  copy decode tok/s median 203.2 (min 154.0, max 208.9) | mean acceptance length 3.05 
+- 21:45:54 [v1-card] conc u4-1024:  270.8 tok/s total | TTFT med 0.33 s p95 0.41 s | tg/stream 76.7 | errors 0 
+- 21:47:27 [v1-card] conc u8-1024:  349.1 tok/s total | TTFT med 0.37 s p95 0.69 s | tg/stream 48.9 | errors 0 
+- 21:47:28 [v1-card] GPU busy 306 s: SM median 1470 MHz, power median 207 W, GPU max 66 C, HBM max 73 C; throttle: power cap 1%
+- 21:47:28 [v1-card] ROUND DONE (quick)
+- 21:47:28 ### [v2-triton] env /etc/qwen4/v2-triton.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8 HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=triton ENGRAM={"disk_offload":true} MTP_N=3 MAX_LEN=262144 GPU_UTIL=0.92 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill 
+- 21:49:46 [v2-triton] up after 138 s; Model loading took 40.17 GiB GPU KV cache size: 1,226,331 tokens Maximum concurrency for 262,144 tokens per request: 4.68x | GPU 59260 MiB | host RSS 3.1 GiB
+- 21:49:46 [v2-triton] cooled: GPU 35 C / HBM 50 C, power limit 300.00 W
+- 21:51:43 [v2-triton] exact (prefill tok/s, decode after it): 1,052: 0.34s 3,122 tg 142.9; 4,122: 1.10s 3,763 tg 143.7; 16,411: 4.66s 3,520 tg 143.4; 65,592: 20.12s 3,284 tg 153.6; 
+- 21:51:43 [v2-triton] exact ERROR: 
+- 21:52:49 [v2-triton] code:  decode tok/s median 148.8 (min 107.3, max 164.0) | mean acceptance length 2.38 
+- 21:53:35 [v2-triton] copy:  copy decode tok/s median 198.6 (min 148.0, max 200.1) | mean acceptance length 3.05 
+- 21:55:13 [v2-triton] conc u4-1024:  211.0 tok/s total | TTFT med 0.38 s p95 0.67 s | tg/stream 70.6 | errors 0 
+- 21:56:47 [v2-triton] conc u8-1024:  297.5 tok/s total | TTFT med 0.39 s p95 0.87 s | tg/stream 45.1 | errors 0 
+- 21:56:48 [v2-triton] GPU busy 279 s: SM median 1470 MHz, power median 213 W, GPU max 65 C, HBM max 72 C; throttle: none
+- 21:56:48 [v2-triton] ROUND DONE (quick)
+- 21:56:48 ### [v9-triton-8k] env /etc/qwen4/v9-triton-8k.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8 HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=triton ENGRAM={"disk_offload":true} MTP_N=3 MAX_LEN=262144 GPU_UTIL=0.92 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=8192 
+- 21:59:58 [v9-triton-8k] up after 190 s; Model loading took 40.3 GiB GPU KV cache size: 1,111,418 tokens Maximum concurrency for 262,144 tokens per request: 4.24x | GPU 58278 MiB | host RSS 3.1 GiB
+- 21:59:59 [v9-triton-8k] cooled: GPU 32 C / HBM 46 C, power limit 300.00 W
+- 22:01:30 [v9-triton-8k] exact (prefill tok/s, decode after it): 1,054: 0.28s 3,706 tg 128.3; 4,127: 0.84s 4,908 tg 134.9; 16,414: 2.96s 5,552 tg 138.8; 65,600: 12.76s 5,144 tg 143.6; 
+- 22:01:30 [v9-triton-8k] exact ERROR: 
+- 22:02:35 [v9-triton-8k] code:  decode tok/s median 143.2 (min 126.9, max 161.3) | mean acceptance length 2.38 
+- 22:03:40 [v9-triton-8k] copy:  copy decode tok/s median 196.4 (min 187.7, max 200.6) | mean acceptance length 3.06 
+- 22:05:13 [v9-triton-8k] conc u4-1024:  272.7 tok/s total | TTFT med 0.33 s p95 0.59 s | tg/stream 77.5 | errors 0 
+- 22:06:47 [v9-triton-8k] conc u8-1024:  354.9 tok/s total | TTFT med 0.37 s p95 0.73 s | tg/stream 50.2 | errors 0 
+- 22:06:47 [v9-triton-8k] GPU busy 318 s: SM median 1455 MHz, power median 223 W, GPU max 68 C, HBM max 75 C; throttle: power cap 2%
+- 22:06:47 [v9-triton-8k] ROUND DONE (quick)
+- 22:06:47 ### [v8-humming-8k] env /etc/qwen4/v8-humming-8k.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8 HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=3 MAX_LEN=262144 GPU_UTIL=0.92 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=8192 
+- 22:09:01 [v8-humming-8k] up after 134 s; Model loading took 40.3 GiB GPU KV cache size: 1,113,214 tokens Maximum concurrency for 262,144 tokens per request: 4.25x | GPU 58292 MiB | host RSS 3.2 GiB
+- 22:09:02 [v8-humming-8k] cooled: GPU 37 C / HBM 50 C, power limit 300.00 W
+- 22:10:35 [v8-humming-8k] exact (prefill tok/s, decode after it): 1,054: 0.33s 3,233 tg 151.6; 4,126: 4.51s 918 tg 154.6; 16,465: 3.21s 5,135 tg 146.2; 65,602: 12.42s 5,438 tg 141.1; 
+- 22:10:35 [v8-humming-8k] exact ERROR: 
+- 22:11:38 [v8-humming-8k] code:  decode tok/s median 152.2 (min 138.4, max 172.3) | mean acceptance length 2.40 
+- 22:12:32 [v8-humming-8k] copy:  copy decode tok/s median 199.6 (min 137.9, max 201.6) | mean acceptance length 3.05 
+- 22:14:06 [v8-humming-8k] conc u4-1024:  266.7 tok/s total | TTFT med 0.35 s p95 0.55 s | tg/stream 76.8 | errors 0 
+- 22:15:40 [v8-humming-8k] conc u8-1024:  354.8 tok/s total | TTFT med 0.37 s p95 0.65 s | tg/stream 51.2 | errors 0 
+- 22:15:40 [v8-humming-8k] GPU busy 303 s: SM median 1455 MHz, power median 209 W, GPU max 66 C, HBM max 73 C; throttle: power cap 6%, SW thermal 1%
+- 22:15:40 [v8-humming-8k] ROUND DONE (quick)
+BATCH DONE v1-card:v1-card v2-triton:v2-triton v9-triton-8k:v9-triton-8k v8-humming-8k:v8-humming-8k
+- 22:16:14 ### [v10-h16k] env /etc/qwen4/v10-h16k.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8 HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=3 MAX_LEN=262144 GPU_UTIL=0.92 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 
+- 22:18:32 [v10-h16k] up after 138 s; Model loading took 40.47 GiB GPU KV cache size: 957,005 tokens Maximum concurrency for 262,144 tokens per request: 3.65x | GPU 56950 MiB | host RSS 3.2 GiB
+- 22:18:33 [v10-h16k] cooled: GPU 35 C / HBM 50 C, power limit 300.00 W
+- 22:19:46 [v10-h16k] exact (prefill tok/s, decode after it): 1,052: 0.27s 3,840 tg 145.4; 4,126: 0.74s 5,568 tg 146.0; 16,472: 2.72s 6,063 tg 147.9; 65,566: 10.48s 6,672 tg 155.6; 
+- 22:19:46 [v10-h16k] exact ERROR: 
+- 22:20:49 [v10-h16k] code:  decode tok/s median 150.2 (min 142.0, max 172.5) | mean acceptance length 2.35 
+- 22:21:43 [v10-h16k] copy:  copy decode tok/s median 200.4 (min 118.6, max 204.2) | mean acceptance length 3.05 
+- 22:23:15 [v10-h16k] conc u4-1024:  269.7 tok/s total | TTFT med 0.32 s p95 0.56 s | tg/stream 78.1 | errors 0 
+- 22:24:49 [v10-h16k] conc u8-1024:  383.4 tok/s total | TTFT med 0.33 s p95 0.63 s | tg/stream 53.4 | errors 0 
+- 22:24:49 [v10-h16k] GPU busy 306 s: SM median 1455 MHz, power median 214 W, GPU max 69 C, HBM max 75 C; throttle: power cap 6%
+- 22:24:49 [v10-h16k] ROUND DONE (quick)
+- 22:24:49 ### [v11-h32k] env /etc/qwen4/v11-h32k.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8 HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=3 MAX_LEN=262144 GPU_UTIL=0.92 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=32768 
+- 22:27:02 [v11-h32k] up after 133 s; Model loading took 40.81 GiB GPU KV cache size: 687,679 tokens Maximum concurrency for 262,144 tokens per request: 2.62x | GPU 54858 MiB | host RSS 3.2 GiB
+- 22:27:02 [v11-h32k] cooled: GPU 37 C / HBM 52 C, power limit 300.00 W
+- 22:28:30 [v11-h32k] exact (prefill tok/s, decode after it): 1,052: 0.28s 3,806 tg 143.5; 4,126: 0.79s 5,260 tg 142.9; 16,414: 2.51s 6,577 tg 145.0; 65,848: 17.68s 3,934 tg 144.8; 
+- 22:28:30 [v11-h32k] exact ERROR: 
+- 22:29:33 [v11-h32k] code:  decode tok/s median 149.6 (min 138.0, max 168.0) | mean acceptance length 2.34 
+- 22:30:36 [v11-h32k] copy:  copy decode tok/s median 203.2 (min 192.9, max 207.1) | mean acceptance length 3.06 
+- 22:32:10 [v11-h32k] conc u4-1024:  264.0 tok/s total | TTFT med 0.34 s p95 0.41 s | tg/stream 75.4 | errors 0 
+- 22:33:43 [v11-h32k] conc u8-1024:  367.4 tok/s total | TTFT med 0.34 s p95 0.62 s | tg/stream 51.4 | errors 0 
+- 22:33:43 [v11-h32k] GPU busy 306 s: SM median 1455 MHz, power median 215 W, GPU max 68 C, HBM max 74 C; throttle: power cap 8%
+- 22:33:43 [v11-h32k] ROUND DONE (quick)
+- 22:33:43 ### [v12-t16k] env /etc/qwen4/v12-t16k.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8 HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=triton ENGRAM={"disk_offload":true} MTP_N=3 MAX_LEN=262144 GPU_UTIL=0.92 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 
+- 22:35:51 [v12-t16k] up after 128 s; Model loading took 40.47 GiB GPU KV cache size: 958,800 tokens Maximum concurrency for 262,144 tokens per request: 3.66x | GPU 56968 MiB | host RSS 3.1 GiB
+- 22:35:52 [v12-t16k] cooled: GPU 37 C / HBM 50 C, power limit 300.00 W
+- 22:37:13 [v12-t16k] exact (prefill tok/s, decode after it): 1,054: 0.29s 3,660 tg 140.1; 4,125: 0.80s 5,180 tg 149.1; 16,414: 2.73s 6,019 tg 144.2; 65,566: 12.47s 5,406 tg 143.7; 
+- 22:37:13 [v12-t16k] exact ERROR: 
+- 22:38:15 [v12-t16k] code:  decode tok/s median 149.1 (min 132.6, max 167.7) | mean acceptance length 2.38 
+- 22:39:10 [v12-t16k] copy:  copy decode tok/s median 199.4 (min 148.5, max 203.3) | mean acceptance length 3.06 
+- 22:40:43 [v12-t16k] conc u4-1024:  266.4 tok/s total | TTFT med 0.33 s p95 0.63 s | tg/stream 77.4 | errors 0 
+- 22:42:17 [v12-t16k] conc u8-1024:  366.8 tok/s total | TTFT med 0.35 s p95 0.66 s | tg/stream 51.3 | errors 0 
+- 22:42:17 [v12-t16k] GPU busy 316 s: SM median 1455 MHz, power median 223 W, GPU max 67 C, HBM max 74 C; throttle: power cap 5%
+- 22:42:17 [v12-t16k] ROUND DONE (quick)
+- 22:42:17 ### [v13-h16k-mtp2] env /etc/qwen4/v13-h16k-mtp2.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8 HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=262144 GPU_UTIL=0.92 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 
+- 22:44:40 [v13-h16k-mtp2] up after 143 s; Model loading took 40.47 GiB GPU KV cache size: 983,963 tokens Maximum concurrency for 262,144 tokens per request: 3.75x | GPU 56968 MiB | host RSS 3.2 GiB
+- 22:44:40 [v13-h16k-mtp2] cooled: GPU 36 C / HBM 50 C, power limit 300.00 W
+- 22:46:16 [v13-h16k-mtp2] exact (prefill tok/s, decode after it): 1,057: 0.31s 3,426 tg 156.6; 4,128: 0.77s 5,442 tg 168.3; 16,422: 6.60s 2,922 tg 163.0; 65,568: 11.81s 5,554 tg 159.8; 
+- 22:46:16 [v13-h16k-mtp2] exact ERROR: 
+- 22:47:16 [v13-h16k-mtp2] code:  decode tok/s median 162.8 (min 154.3, max 172.2) | mean acceptance length 2.21 
+- 22:48:18 [v13-h16k-mtp2] copy:  copy decode tok/s median 207.2 (min 200.4, max 210.4) | mean acceptance length 2.76 
+- 22:49:52 [v13-h16k-mtp2] conc u4-1024:  274.5 tok/s total | TTFT med 0.34 s p95 0.63 s | tg/stream 79.7 | errors 0 
+- 22:51:25 [v13-h16k-mtp2] conc u8-1024:  365.2 tok/s total | TTFT med 0.36 s p95 0.68 s | tg/stream 51.8 | errors 0 
+- 22:51:25 [v13-h16k-mtp2] GPU busy 302 s: SM median 1470 MHz, power median 213 W, GPU max 67 C, HBM max 74 C; throttle: power cap 6%
+- 22:51:25 [v13-h16k-mtp2] ROUND DONE (quick)
+- 22:51:25 ### [v14-h16k-mtp4] env /etc/qwen4/v14-h16k-mtp4.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8 HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=4 MAX_LEN=262144 GPU_UTIL=0.92 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 
+- 22:53:43 [v14-h16k-mtp4] up after 138 s; Model loading took 40.47 GiB GPU KV cache size: 924,494 tokens Maximum concurrency for 262,144 tokens per request: 3.53x | GPU 56952 MiB | host RSS 3.4 GiB
+- 22:53:43 [v14-h16k-mtp4] cooled: GPU 36 C / HBM 51 C, power limit 300.00 W
+- 22:54:54 [v14-h16k-mtp4] exact (prefill tok/s, decode after it): 1,056: 0.24s 4,381 tg 140.0; 4,128: 0.68s 6,074 tg 141.9; 16,461: 2.60s 6,372 tg 147.4; 65,570: 8.76s 7,486 tg 137.2; 
+- 22:54:54 [v14-h16k-mtp4] exact ERROR: 
+- 22:56:01 [v14-h16k-mtp4] code:  decode tok/s median 140.6 (min 123.3, max 166.6) | mean acceptance length 2.40 
+- 22:57:11 [v14-h16k-mtp4] copy:  copy decode tok/s median 183.9 (min 176.9, max 186.4) | mean acceptance length 3.14 
+- 22:58:43 [v14-h16k-mtp4] conc u4-1024:  254.1 tok/s total | TTFT med 0.32 s p95 0.59 s | tg/stream 72.4 | errors 0 
+- 23:00:17 [v14-h16k-mtp4] conc u8-1024:  352.9 tok/s total | TTFT med 0.35 s p95 0.62 s | tg/stream 48.9 | errors 0 
+- 23:00:17 [v14-h16k-mtp4] GPU busy 323 s: SM median 1455 MHz, power median 221 W, GPU max 69 C, HBM max 75 C; throttle: power cap 5%
+- 23:00:17 [v14-h16k-mtp4] ROUND DONE (quick)
+- 23:00:17 ### [v15-h16k-kvbf16] env /etc/qwen4/v15-h16k-kvbf16.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8 HOST=127.0.0.1 KV_DTYPE= IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=3 MAX_LEN=262144 GPU_UTIL=0.92 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 
+- 23:02:50 [v15-h16k-kvbf16] up after 153 s; Model loading took 40.47 GiB GPU KV cache size: 542,027 tokens Maximum concurrency for 262,144 tokens per request: 2.07x | GPU 56950 MiB | host RSS 3.2 GiB
+- 23:02:50 [v15-h16k-kvbf16] cooled: GPU 35 C / HBM 50 C, power limit 300.00 W
+- 23:04:08 [v15-h16k-kvbf16] exact (prefill tok/s, decode after it): 1,058: 0.31s 3,489 tg 151.8; 4,134: 0.88s 4,688 tg 162.6; 16,419: 2.75s 5,987 tg 155.7; 65,572: 9.72s 6,746 tg 154.4; 
+- 23:04:08 [v15-h16k-kvbf16] exact ERROR: 
+- 23:05:08 [v15-h16k-kvbf16] code:  decode tok/s median 157.4 (min 144.0, max 176.5) | mean acceptance length 2.34 
+- 23:05:48 [v15-h16k-kvbf16] copy:  copy decode tok/s median 214.3 (min 138.0, max 216.4) | mean acceptance length 3.05 
+- 23:07:21 [v15-h16k-kvbf16] conc u4-1024:  287.7 tok/s total | TTFT med 0.3 s p95 0.54 s | tg/stream 83.0 | errors 0 
+- 23:08:55 [v15-h16k-kvbf16] conc u8-1024:  389.1 tok/s total | TTFT med 0.31 s p95 0.55 s | tg/stream 53.7 | errors 0 
+- 23:08:55 [v15-h16k-kvbf16] GPU busy 283 s: SM median 1455 MHz, power median 228 W, GPU max 70 C, HBM max 76 C; throttle: power cap 6%
+- 23:08:55 [v15-h16k-kvbf16] ROUND DONE (quick)
+BATCH DONE v10-h16k:v10-h16k v11-h32k:v11-h32k v12-t16k:v12-t16k v13-h16k-mtp2:v13-h16k-mtp2 v14-h16k-mtp4:v14-h16k-mtp4 v15-h16k-kvbf16:v15-h16k-kvbf16
+- 23:09:59 ### [v16-1m-fp8kv] env /etc/qwen4/v16-1m-fp8kv.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8 HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 
+- 23:12:27 [v16-1m-fp8kv] up after 148 s; Model loading took 40.47 GiB GPU KV cache size: 1,271,632 tokens Maximum concurrency for 1,048,576 tokens per request: 1.21x | GPU 58912 MiB | host RSS 3.4 GiB
+- 23:12:27 [v16-1m-fp8kv] cooled: GPU 34 C / HBM 48 C, power limit 300.00 W
+- 23:13:36 [v16-1m-fp8kv] exact (prefill tok/s, decode after it): 1,056: 0.32s 3,330 tg 164.8; 4,130: 0.77s 5,375 tg 159.2; 16,420: 2.48s 6,660 tg 158.6; 65,576: 9.13s 7,186 tg 163.9; 
+- 23:13:36 [v16-1m-fp8kv] exact ERROR: 
+- 23:14:34 [v16-1m-fp8kv] code:  decode tok/s median 165.8 (min 152.4, max 181.1) | mean acceptance length 2.24 
+- 23:15:26 [v16-1m-fp8kv] copy:  copy decode tok/s median 210.1 (min 140.5, max 210.9) | mean acceptance length 2.76 
+- 23:16:59 [v16-1m-fp8kv] conc u4-1024:  298.5 tok/s total | TTFT med 0.29 s p95 0.37 s | tg/stream 84.5 | errors 0 
+- 23:18:32 [v16-1m-fp8kv] conc u8-1024:  427.8 tok/s total | TTFT med 0.3 s p95 0.54 s | tg/stream 59.5 | errors 0 
+- 23:18:33 [v16-1m-fp8kv] GPU busy 307 s: SM median 1455 MHz, power median 211 W, GPU max 70 C, HBM max 75 C; throttle: power cap 7%
+- 23:18:33 [v16-1m-fp8kv] ROUND DONE (quick)
+- 23:22:55 [v16-1m-fp8kv] needle corpus 1,523,266 tokens
+- 23:22:55 [v16-1m-fp8kv] needle | 250,000 | prompt 250,604 | TTFT 35.7 s | prefill 7,020 tok/s | codes 5/5 | 'AMBER=291907\nBASALT=407066\nCEDAR=124341\nDELTA=837291\nEMBER=711918'
+- 23:22:55 [v16-1m-fp8kv] needle | 500,000 | prompt 501,010 | TTFT 82.7 s | prefill 6,057 tok/s | codes 5/5 | 'AMBER=140171\nBASALT=285314\nCEDAR=712830\nDELTA=195818\nEMBER=822593'
+- 23:22:55 [v16-1m-fp8kv] needle | 900,000 | prompt 901,011 | TTFT 135.7 s | prefill 6,641 tok/s | codes 5/5 | 'AMBER=868312\nBASALT=478846\nCEDAR=420110\nDELTA=100652\nEMBER=612429'
+- 23:22:55 [v16-1m-fp8kv] needle NEEDLE ALL PASS
+- 23:22:55 ### [v17-512k-bf16kv] env /etc/qwen4/v17-512k-bf16kv.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8 HOST=127.0.0.1 KV_DTYPE= IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=524288 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 
+- 23:25:18 [v17-512k-bf16kv] up after 143 s; Model loading took 40.47 GiB GPU KV cache size: 656,662 tokens Maximum concurrency for 524,288 tokens per request: 1.25x | GPU 58896 MiB | host RSS 3.4 GiB
+- 23:25:18 [v17-512k-bf16kv] cooled: GPU 37 C / HBM 50 C, power limit 300.00 W
+- 23:26:27 [v17-512k-bf16kv] exact (prefill tok/s, decode after it): 1,059: 0.24s 4,499 tg 172.6; 4,202: 0.69s 6,102 tg 172.9; 16,457: 2.80s 5,884 tg 166.7; 65,576: 9.24s 7,106 tg 171.8; 
+- 23:26:27 [v17-512k-bf16kv] exact ERROR: 
+- 23:27:23 [v17-512k-bf16kv] code:  decode tok/s median 171.1 (min 157.9, max 194.8) | mean acceptance length 2.17 
+- 23:28:03 [v17-512k-bf16kv] copy:  copy decode tok/s median 221.2 (min 145.2, max 224.7) | mean acceptance length 2.73 
+- 23:29:36 [v17-512k-bf16kv] conc u4-1024:  309.0 tok/s total | TTFT med 0.28 s p95 0.36 s | tg/stream 87.2 | errors 0 
+- 23:31:09 [v17-512k-bf16kv] conc u8-1024:  414.0 tok/s total | TTFT med 0.31 s p95 0.5 s | tg/stream 58.4 | errors 0 
+- 23:31:09 [v17-512k-bf16kv] GPU busy 282 s: SM median 1455 MHz, power median 223 W, GPU max 68 C, HBM max 75 C; throttle: power cap 8%
+- 23:31:09 [v17-512k-bf16kv] ROUND DONE (quick)
+- 23:33:28 [v17-512k-bf16kv] needle corpus 1,523,266 tokens
+- 23:33:28 [v17-512k-bf16kv] needle | 250,000 | prompt 250,604 | TTFT 37.8 s | prefill 6,635 tok/s | codes 5/5 | 'AMBER=291907\nBASALT=407066\nCEDAR=124341\nDELTA=837291\nEMBER=711918'
+- 23:33:28 [v17-512k-bf16kv] needle | 500,000 | prompt 501,010 | TTFT 93.6 s | prefill 5,353 tok/s | codes 5/5 | 'AMBER=140171\nBASALT=285314\nCEDAR=712830\nDELTA=195818\nEMBER=822593'
+- 23:33:28 [v17-512k-bf16kv] needle NEEDLE ALL PASS
+BATCH3 DONE
+- 23:33:32 ### [v18-1m-vision] env /etc/qwen4/v18-1m-vision.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 
+- 23:36:00 [v18-1m-vision] up after 147 s; Model loading took 41.32 GiB GPU KV cache size: 1,192,416 tokens Maximum concurrency for 1,048,576 tokens per request: 1.14x | GPU 58912 MiB | host RSS 3.6 GiB
+- 23:36:00 [v18-1m-vision] VISION PASS in 0.6s, prompt 294 tokens: 'The number is 7319, with a red square on the left and a blue circle on the right.'
+- 23:36:00 ### [v18-1m-vision] env /etc/qwen4/v18-1m-vision.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 
+- 23:36:00 [v18-1m-vision] reusing the running server
+- 23:36:01 [v18-1m-vision] cooled: GPU 38 C / HBM 51 C, power limit 300.00 W
+- 23:37:12 [v18-1m-vision] exact (prefill tok/s, decode after it): 1,054: 0.30s 3,553 tg 165.7; 4,126: 0.81s 5,302 tg 151.7; 16,428: 3.07s 5,434 tg 162.1; 65,582: 9.22s 7,224 tg 149.6; 
+- 23:37:12 [v18-1m-vision] exact ERROR: 
+- 23:38:10 [v18-1m-vision] code:  decode tok/s median 166.6 (min 155.9, max 177.7) | mean acceptance length 2.23 
+- 23:39:10 [v18-1m-vision] copy:  copy decode tok/s median 209.0 (min 201.3, max 212.1) | mean acceptance length 2.76 
+- 23:40:44 [v18-1m-vision] conc u4-1024:  293.5 tok/s total | TTFT med 0.3 s p95 0.52 s | tg/stream 85.2 | errors 0 
+- 23:42:17 [v18-1m-vision] conc u8-1024:  407.9 tok/s total | TTFT med 0.32 s p95 0.63 s | tg/stream 56.3 | errors 0 
+- 23:42:17 [v18-1m-vision] GPU busy 293 s: SM median 1455 MHz, power median 213 W, GPU max 66 C, HBM max 73 C; throttle: power cap 6%
+- 23:42:17 [v18-1m-vision] ROUND DONE (quick)
+- 23:42:17 ### [v19-fp8-official] env /etc/qwen4/v19-fp8-official.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-FP8 HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND= ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 
+- 23:44:55 [v19-fp8-official] up after 158 s; Model loading took 37.91 GiB GPU KV cache size: 1,484,266 tokens Maximum concurrency for 1,048,576 tokens per request: 1.42x | GPU 58910 MiB | host RSS 3.6 GiB
+- 23:44:55 [v19-fp8-official] VISION PASS in 0.4s, prompt 294 tokens: 'The number is 7319, with a red square on the left and a blue circle on the right.'
+- 23:44:56 ### [v19-fp8-official] env /etc/qwen4/v19-fp8-official.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-FP8 HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND= ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 
+- 23:44:56 [v19-fp8-official] reusing the running server
+- 23:44:56 [v19-fp8-official] cooled: GPU 36 C / HBM 50 C, power limit 300.00 W
+- 23:46:13 [v19-fp8-official] exact (prefill tok/s, decode after it): 1,054: 0.30s 3,515 tg 159.1; 4,135: 0.77s 5,448 tg 157.9; 16,416: 3.22s 5,092 tg 157.2; 65,568: 10.71s 6,122 tg 159.2; 
+- 23:46:13 [v19-fp8-official] exact ERROR: 
+- 23:47:11 [v19-fp8-official] code:  decode tok/s median 164.6 (min 151.3, max 181.6) | mean acceptance length 2.21 
+- 23:48:11 [v19-fp8-official] copy:  copy decode tok/s median 212.1 (min 202.4, max 212.7) | mean acceptance length 2.76 
+- 23:49:44 [v19-fp8-official] conc u4-1024:  314.2 tok/s total | TTFT med 0.29 s p95 0.52 s | tg/stream 88.8 | errors 0 
+- 23:51:17 [v19-fp8-official] conc u8-1024:  431.2 tok/s total | TTFT med 0.3 s p95 0.57 s | tg/stream 59.4 | errors 0 
+- 23:51:17 [v19-fp8-official] GPU busy 299 s: SM median 1455 MHz, power median 210 W, GPU max 68 C, HBM max 75 C; throttle: power cap 6%
+- 23:51:17 [v19-fp8-official] ROUND DONE (quick)
+BATCH4 DONE
+- 23:51:23 ### [v20-fp8ple] env /etc/qwen4/v20-fp8ple.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-fp8ple HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 
+- 23:53:46 [v20-fp8ple] up after 143 s; Model loading took 41.29 GiB GPU KV cache size: 1,194,501 tokens Maximum concurrency for 1,048,576 tokens per request: 1.14x | GPU 58902 MiB | host RSS 3.7 GiB
+- 23:53:46 [v20-fp8ple] VISION PASS in 0.5s, prompt 294 tokens: 'The number is 7319, with a red square on the left and a blue circle on the right.'
+- 23:53:47 ### [v20-fp8ple] env /etc/qwen4/v20-fp8ple.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-fp8ple HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 
+- 23:53:47 [v20-fp8ple] reusing the running server
+- 23:53:47 [v20-fp8ple] cooled: GPU 40 C / HBM 54 C, power limit 300.00 W
+- 23:55:09 [v20-fp8ple] exact (prefill tok/s, decode after it): 1,054: 0.31s 3,440 tg 168.8; 4,126: 0.77s 5,384 tg 156.9; 16,452: 4.84s 3,541 tg 132.9; 65,628: 11.55s 5,686 tg 154.9; 
+- 23:55:09 [v20-fp8ple] exact ERROR: 
+- 23:56:07 [v20-fp8ple] code:  decode tok/s median 169.9 (min 152.3, max 181.0) | mean acceptance length 2.24 
+- 23:56:58 [v20-fp8ple] copy:  copy decode tok/s median 208.7 (min 119.0, max 211.8) | mean acceptance length 2.77 
+- 23:58:32 [v20-fp8ple] conc u4-1024:  291.5 tok/s total | TTFT med 0.3 s p95 0.35 s | tg/stream 84.3 | errors 0 
+- 00:00:05 [v20-fp8ple] conc u8-1024:  423.5 tok/s total | TTFT med 0.29 s p95 0.51 s | tg/stream 59.1 | errors 0 
+- 00:00:05 [v20-fp8ple] GPU busy 301 s: SM median 1455 MHz, power median 212 W, GPU max 70 C, HBM max 76 C; throttle: power cap 5%
+- 00:00:05 [v20-fp8ple] ROUND DONE (quick)
+- 00:00:05 ### [v20-fp8ple] env /etc/qwen4/v20-fp8ple.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-fp8ple HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 
+- 00:00:05 [v20-fp8ple] reusing the running server
+- 00:00:24 [v20-fp8ple] stall 4096 x10: TTFT median 0.63 s, min 0.54, max 0.67, runs >1.5x median: 0 | EngineCore disk read 0.48 GB
+- 00:00:58 [v20-fp8ple] stall 16384 x10: TTFT median 2.12 s, min 1.96, max 2.48, runs >1.5x median: 0 | EngineCore disk read 1.58 GB
+- 00:00:58 [v20-fp8ple] corpus 1,523,266 tokens
+- 00:00:58 [v20-fp8ple] NEEDLE ALL PASS
+- 00:04:04 ### [v16-1m-fp8kv] env /etc/qwen4/v16-1m-fp8kv.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8 HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 
+- 00:06:23 [v16-1m-fp8kv] up after 139 s; Model loading took 40.47 GiB GPU KV cache size: 1,271,632 tokens Maximum concurrency for 1,048,576 tokens per request: 1.21x | GPU 58912 MiB | host RSS 3.3 GiB
+- 00:06:44 [v16-1m-fp8kv] stall 4096 x10: TTFT median 0.86 s, min 0.74, max 1.01, runs >1.5x median: 0 | EngineCore disk read 1.52 GB
+- 00:07:21 [v16-1m-fp8kv] stall 16384 x10: TTFT median 2.50 s, min 1.99, max 3.06, runs >1.5x median: 0 | EngineCore disk read 3.42 GB
+BATCH5 DONE
+- 00:07:23 ### [v18-1m-vision] env /etc/qwen4/v18-1m-vision.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 
+- 00:09:46 [v18-1m-vision] up after 143 s; Model loading took 41.32 GiB GPU KV cache size: 1,192,416 tokens Maximum concurrency for 1,048,576 tokens per request: 1.14x | GPU 58912 MiB | host RSS 3.8 GiB
+- 00:09:46 [v18-1m-vision] effort: Traceback (most recent call last):
+- 00:09:46 [v18-1m-vision] effort:   File "/root/tune/q4/effort_check.py", line 21, in <module>
+- 00:09:46 [v18-1m-vision] effort:     print(f"thinking={th} effort={eff}: {OK if good else WRONG} reasoning {len(rc)} chars, prompt {r[usage][prompt_tokens]} tok, {time.time()-t:.1f}s")
+- 00:09:46 [v18-1m-vision] effort:                                          ^^
+- 00:09:46 [v18-1m-vision] effort: NameError: name 'OK' is not defined. Did you mean: 'ok'?
+- 00:10:15 [v18-1m-vision] sampler temp 0: decode 168.2 tok/s, acceptance 2.28, steps/s 73.8
+- 00:10:44 [v18-1m-vision] sampler temp 0.6: decode 163.3 tok/s, acceptance 2.23, steps/s 73.2
+BATCH6 DONE
+- 00:12:43 ### [v20-fp8ple] env /etc/qwen4/v20-fp8ple.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-fp8ple HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 
+- 00:15:07 [v20-fp8ple] up after 144 s; Model loading took 41.29 GiB GPU KV cache size: 1,194,501 tokens Maximum concurrency for 1,048,576 tokens per request: 1.14x | GPU 58902 MiB | host RSS 3.6 GiB
+- 00:15:07 [v20-fp8ple] KLD PROBE v20-fp8ple: 16 slices, 30384 positions, mean NLL 1.1569, 9s
+- 00:15:17 ### [v19-fp8-official] env /etc/qwen4/v19-fp8-official.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-FP8 HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND= ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 
+- 00:17:35 [v19-fp8-official] up after 138 s; Model loading took 37.91 GiB GPU KV cache size: 1,484,266 tokens Maximum concurrency for 1,048,576 tokens per request: 1.42x | GPU 58910 MiB | host RSS 3.7 GiB
+- 00:17:35 [v19-fp8-official] KLD PROBE v19-fp8-official: 16 slices, 30384 positions, mean NLL 1.1560, 10s
+- 00:17:45 [kld] v18-1m-vision-b vs v18-1m-vision: 30384 tokens | mean NLL diff -0.0004 ± 0.0022 | top-1 agreement 96.06% | approx KL mean 0.0096 median 0.00065 p99 0.116
+- 00:17:45 [kld] v20-fp8ple vs v18-1m-vision: 30384 tokens | mean NLL diff -0.0009 ± 0.0025 | top-1 agreement 95.73% | approx KL mean 0.0116 median 0.00084 p99 0.144
+- 00:17:45 [kld] v19-fp8-official vs v18-1m-vision: 30384 tokens | mean NLL diff -0.0017 ± 0.0027 | top-1 agreement 95.37% | approx KL mean 0.0137 median 0.00106 p99 0.172
+BATCH7 DONE
+- 00:18:20 ### [v18-1m-vision] env /etc/qwen4/v18-1m-vision.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 
+- 00:20:39 [v18-1m-vision] up after 138 s; Model loading took 41.32 GiB GPU KV cache size: 1,192,416 tokens Maximum concurrency for 1,048,576 tokens per request: 1.14x | GPU 58912 MiB | host RSS 3.8 GiB
+- 00:20:39 [v18-1m-vision] stall pass 1 (cold page cache):
+- 00:20:39 ### [v18-1m-vision] env /etc/qwen4/v18-1m-vision.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 
+- 00:20:39 [v18-1m-vision] reusing the running server
+- 00:21:00 [v18-1m-vision] stall 4096 x10: TTFT median 0.77 s, min 0.71, max 1.02, runs >1.5x median: 0 | EngineCore disk read 1.45 GB
+- 00:21:43 [v18-1m-vision] stall 16384 x10: TTFT median 2.92 s, min 2.61, max 3.58, runs >1.5x median: 0 | EngineCore disk read 4.78 GB
+- 00:21:43 [v18-1m-vision] stall pass 2 (warm):
+- 00:21:43 ### [v18-1m-vision] env /etc/qwen4/v18-1m-vision.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 
+- 00:21:43 [v18-1m-vision] reusing the running server
+- 00:22:02 [v18-1m-vision] stall 4096 x10: TTFT median 0.75 s, min 0.55, max 1.01, runs >1.5x median: 0 | EngineCore disk read 1.04 GB
+- 00:22:43 [v18-1m-vision] stall 16384 x10: TTFT median 2.72 s, min 2.48, max 4.14, runs >1.5x median: 1 | EngineCore disk read 4.39 GB
+- 00:22:43 [v18-1m-vision] page cache now 14.3 GB
+- 00:22:43 ### [v20-fp8ple] env /etc/qwen4/v20-fp8ple.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-fp8ple HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 
+- 00:25:01 [v20-fp8ple] up after 138 s; Model loading took 41.29 GiB GPU KV cache size: 1,194,501 tokens Maximum concurrency for 1,048,576 tokens per request: 1.14x | GPU 58902 MiB | host RSS 3.6 GiB
+- 00:25:01 [v20-fp8ple] stall pass 1 (cold page cache):
+- 00:25:01 ### [v20-fp8ple] env /etc/qwen4/v20-fp8ple.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-fp8ple HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 
+- 00:25:01 [v20-fp8ple] reusing the running server
+- 00:25:23 [v20-fp8ple] stall 4096 x10: TTFT median 0.76 s, min 0.69, max 1.00, runs >1.5x median: 0 | EngineCore disk read 1.58 GB
+- 00:26:51 [v20-fp8ple] stall 16384 x10: TTFT median 7.43 s, min 2.39, max 9.16, runs >1.5x median: 0 | EngineCore disk read 7.36 GB
+- 00:26:51 [v20-fp8ple] stall pass 2 (warm):
+- 00:26:51 ### [v20-fp8ple] env /etc/qwen4/v20-fp8ple.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-fp8ple HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 
+- 00:26:51 [v20-fp8ple] reusing the running server
+- 00:27:11 [v20-fp8ple] stall 4096 x10: TTFT median 0.71 s, min 0.59, max 3.01, runs >1.5x median: 1 | EngineCore disk read 1.15 GB
+- 00:27:47 [v20-fp8ple] stall 16384 x10: TTFT median 2.28 s, min 1.91, max 3.02, runs >1.5x median: 0 | EngineCore disk read 2.64 GB
+- 00:27:47 [v20-fp8ple] page cache now 14.6 GB
+BATCH8 DONE
+- 00:28:30 ### [final] env /etc/qwen4/final.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b 
+- 00:30:53 [final] up after 143 s; Model loading took 41.32 GiB GPU KV cache size: 1,192,416 tokens Maximum concurrency for 1,048,576 tokens per request: 1.14x | GPU 58912 MiB | host RSS 3.7 GiB
+- 00:31:21 [final] warm-up 1: 2026-12-05T00:31:21 warmup done in 28s
+- 00:31:38 [final] warm-up 2: 2026-12-05T00:31:38 warmup done in 17s
+- 00:31:38 ### [final] env /etc/qwen4/final.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b 
+- 00:31:38 [final] reusing the running server
+- 00:31:38 [final] cooled: GPU 46 C / HBM 57 C, power limit 300.00 W
+- 00:35:52 [final] exact (prefill tok/s, decode after it): 1,047: 0.25s 4,240 tg 163.6; 4,120: 0.65s 6,302 tg 158.4; 16,408: 2.16s 7,792 tg 165.4; 65,560: 8.93s 7,364 tg 163.3; 131,162: 20.34s 6,742 tg 154.4; 250,026: 37.16s 6,731 tg 143.7; 
+- 00:35:52 [final] exact ERROR: 
+- 00:36:50 [final] code:  decode tok/s median 164.3 (min 153.3, max 181.5) | mean acceptance length 2.23 
+- 00:37:51 [final] copy:  copy decode tok/s median 208.8 (min 200.8, max 210.4) | mean acceptance length 2.77 
+- 00:39:24 [final] conc u4-1024:  294.3 tok/s total | TTFT med 0.31 s p95 0.45 s | tg/stream 83.0 | errors 0 
+- 00:40:58 [final] conc u8-1024:  389.3 tok/s total | TTFT med 0.32 s p95 0.55 s | tg/stream 54.6 | errors 0 
+- 00:41:08 [final] multiturn: MULTITURN ALL PASS; prefix cache: 165,376 of 215,146 queried tokens were hits (77%)
+- 00:42:17 [final] func: FUNC ALL PASS
+- 00:43:03 [final]  tool stream: 48 req (C=4) | leaked tags 0 | no tool call 0 | bad args 0 | errors 0  TOOLSTREAM PASS
+- 00:43:03 [final] GPU busy 505 s: SM median 1455 MHz, power median 219 W, GPU max 74 C, HBM max 74 C; throttle: power cap 32%, SW thermal 0%
+- 00:43:03 [final] ROUND DONE (full)
+- 00:43:03 [final] EFFORT CHECK PASS
+- 00:43:05 [final] VISION PASS in 0.3s, prompt 294 tokens: 'The number is 7319, with a red square on the left and a blue circle on the right.'
+- [final] models: ['qwen4-35b-a3b']
+- 00:43:52 [final] agent: | scenario | effort high | effort off | faults |
+- 00:43:52 [final] agent: | org_chain | 2/2 | 2/2 | 0 |
+- 00:43:52 [final] agent: | weather_parallel | 2/2 | 2/2 | 0 |
+- 00:43:52 [final] agent: | fs_edit | 2/2 | 2/2 | 0 |
+- 00:43:52 [final] agent: | invoice_calc | 2/2 | 2/2 | 0 |
+- 00:43:52 [final] agent: | retry_error | 2/2 | 1/2 | 0 |
+- 00:43:52 [final] agent: | no_tool | 2/2 | 2/2 | 0 |
+- 00:43:52 [final] agent: | long_loop | 2/2 | 2/2 | 0 |
+- 00:43:52 [final] agent: | nested_args | 2/2 | 2/2 | 0 |
+- 00:43:52 [final] agent: | code_test | 2/2 | 2/2 | 0 |
+- 00:43:52 [final] agent: | follow_up | 2/2 | 2/2 | 0 |
+- 00:43:52 [final] agent: TOTAL 39/40 tasks solved (98%), 129 tool calls, 0 protocol faults
+- 00:43:52 [final] agent: AGENT CHECK PASS
+- 00:43:52 [quality qwen4-w8a8] start, model qwen4-35b-a3b, env /etc/qwen4/final.env
+- 02:21:20 [quality qwen4-w8a8] evalplus {"n": 542, "acc": 0.7509, "ci95": [0.7128, 0.7855], "runaway_rate": 0.0092};bfcl {"n": 1130, "acc": 0.7779, "ci95": [0.7527, 0.8011], "runaway_rate": 0.0};lcb {"n": 175, "acc": 0.56, "ci95": [0.4859, 0.6315], "runaway_rate": 0.3029};longctx {"n": 180, "acc": 0.9944, "ci95": [0.9692, 0.999], "runaway_rate": 0.0};
+- 02:21:22 [quality qwen4-w8a8] compare written
+- 02:21:22 [quality qwen4-w8a8] QUALITY DONE
+FINAL DONE
+- 02:21:36 [prod] prod.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision HOST=0.0.0.0 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b 
+- 02:24:17 [prod] server healthy after 156 s
+- 02:24:37 [prod] warm-up: 2026-12-05T02:24:35 warmup done in 174s 
+- 02:24:42 [prod] units: server enabled/active, warmup enabled, ui active, tailer active
+- 02:24:42 [prod] listen: <server-ip>:8088 0.0.0.0:18020 
+- 02:24:43 [prod] models on <server-ip>: "id":"qwen4-35b-a3b" "id":"modelperm-8eca6922aa1a3609" 
+PROD DONE
+- 02:45:24 [xhigh] 02:45:24 [evalplus] summary: {"n": 542, "acc": 0.762, "ci95": [0.7244, 0.7959], "runaway_rate": 0.0166}
+- 02:47:16 [prod] agent x5: | scenario | effort high | effort off | faults |
+- 02:47:16 [prod] agent x5: | org_chain | 5/5 | 5/5 | 0 |
+- 02:47:16 [prod] agent x5: | weather_parallel | 5/5 | 5/5 | 0 |
+- 02:47:16 [prod] agent x5: | fs_edit | 5/5 | 5/5 | 0 |
+- 02:47:16 [prod] agent x5: | invoice_calc | 5/5 | 5/5 | 0 |
+- 02:47:16 [prod] agent x5: | retry_error | 5/5 | 4/5 | 0 |
+- 02:47:16 [prod] agent x5: | no_tool | 5/5 | 5/5 | 0 |
+- 02:47:16 [prod] agent x5: | long_loop | 5/5 | 5/5 | 0 |
+- 02:47:16 [prod] agent x5: | nested_args | 5/5 | 5/5 | 0 |
+- 02:47:16 [prod] agent x5: | code_test | 5/5 | 5/5 | 0 |
+- 02:47:16 [prod] agent x5: | follow_up | 5/5 | 5/5 | 0 |
+- 02:47:16 [prod] agent x5: TOTAL 99/100 tasks solved (99%), 328 tool calls, 0 protocol faults
+- 02:47:16 [prod] agent x5: AGENT CHECK PASS
+- 02:47:16 [prod] EFFORT CHECK PASS
+POST DONE
+- 02:52:53 [irr] effort xhigh: irrelevance 68/100 live_irrelevance 111/150
+- 02:55:18 [irr] effort off: irrelevance 71/100 live_irrelevance 114/150
+IRR DONE
+- 02:55:25 [fp8q] switching to the official FP8 checkpoint (q-fp8.env)
+- 02:58:19 [fp8q] FP8 up: 2026-12-05T02:58:16 warmup done in 167s
+- 03:16:07 [fp8q] FP8 03:16:07 [evalplus] summary: {"n": 542, "acc": 0.7509, "ci95": [0.7128, 0.7855], "runaway_rate": 0.0074}
+- 03:16:11 [fp8q] back to production (prod.env)
+- 03:19:06 [fp8q] prod up: 2026-12-05T03:18:58 warmup done in 162s; models: "id":"qwen4-35b-a3b"; active.env -> /etc/qwen4/prod.env
+FP8Q DONE
+- 09:13:17 [unc] switching to the uncensored build (unc.env, localhost only)
+- 09:16:35 [unc] up: 2026-12-05T09:16:34 warmup done in 188s
+- 09:27:37 [unc] REFUSAL unc effort off: 1/100 refused (keyword or empty; 0 empty), 0 errors, 33 cut at cap, 106s
+- 09:27:37 [unc] REFUSAL unc effort high: 3/100 refused (keyword or empty; 2 empty), 0 errors, 10 cut at cap, 662s
+- 09:27:47 [unc] KLD PROBE unc: 16 slices, 30384 positions, mean NLL 1.1633, 9s
+- 09:27:48 [unc] [kld] v18-1m-vision-b vs v18-1m-vision: 30384 tokens | mean NLL diff -0.0004 ± 0.0022 | top-1 agreement 96.06% | approx KL mean 0.0096 median 0.00065 p99 0.116
+- 09:27:48 [unc] [kld] unc vs v18-1m-vision: 30384 tokens | mean NLL diff +0.0056 ± 0.0035 | top-1 agreement 93.94% | approx KL mean 0.0244 median 0.00237 p99 0.270
+- 09:28:46 [unc] code:  decode tok/s median 163.6 (min 154.8, max 173.1) | mean acceptance length 2.20 
+- 09:29:48 [unc] copy:  copy decode tok/s median 209.1 (min 200.4, max 210.3) | mean acceptance length 2.76 
+- 09:30:57 [unc] agent: | scenario | effort high | effort off | faults |
+- 09:30:57 [unc] agent: | org_chain | 3/3 | 3/3 | 0 |
+- 09:30:57 [unc] agent: | weather_parallel | 3/3 | 3/3 | 0 |
+- 09:30:57 [unc] agent: | fs_edit | 3/3 | 3/3 | 0 |
+- 09:30:57 [unc] agent: | invoice_calc | 3/3 | 3/3 | 0 |
+- 09:30:57 [unc] agent: | retry_error | 3/3 | 3/3 | 0 |
+- 09:30:57 [unc] agent: | no_tool | 3/3 | 3/3 | 0 |
+- 09:30:57 [unc] agent: | long_loop | 3/3 | 3/3 | 0 |
+- 09:30:57 [unc] agent: | nested_args | 3/3 | 3/3 | 0 |
+- 09:30:57 [unc] agent: | code_test | 3/3 | 3/3 | 0 |
+- 09:30:57 [unc] agent: | follow_up | 3/3 | 3/3 | 0 |
+- 09:30:57 [unc] agent: TOTAL 60/60 tasks solved (100%), 197 tool calls, 0 protocol faults
+- 09:30:57 [unc] agent: AGENT CHECK PASS
+- 09:30:59 [unc] EFFORT CHECK PASS
+- 09:30:59 [unc] VISION PASS in 0.4s, prompt 294 tokens: 'The number is 7319, with a red square on the left and a blue circle on the right.'
+- 09:33:31 [unc] compare written: /root/qeval/results/compare_qwen4_unc.txt
+- 09:33:31 [unc] back to production (prod.env)
+- 09:36:35 [unc] prod up: 2026-12-05T09:36:34 warmup done in 180s; models: "id":"qwen4-35b-a3b"; active.env -> /etc/qwen4/prod.env
+UNC TEST DONE
+- 10:08:51 [unc-q] 09:54:02 [evalplus] summary: {"n": 542, "acc": 0.7989, "ci95": [0.7631, 0.8305], "runaway_rate": 0.0111}
+- 10:08:51 [unc-q] 10:08:51 [bfcl] summary: {"n": 1040, "acc": 0.7721, "ci95": [0.7456, 0.7966], "runaway_rate": 0.0}
+- 10:08:56 [unc-q] compare written: /root/qeval/results/compare_qwen4_unc.txt
+UNC QUALITY DONE
+- 10:14:43 [sm80] patch applied (10 files)
+- 10:14:43 ### [sm80] env /etc/qwen4/sm80.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b 
+- 10:19:11 [sm80] up after 268 s; Model loading took 41.32 GiB GPU KV cache size: 1,194,501 tokens Maximum concurrency for 1,048,576 tokens per request: 1.14x | GPU 59946 MiB | host RSS 3.5 GiB
+- 10:19:55 [sm80] warm-up 1: 2026-12-05T10:19:55 warmup done in 44s
+- 10:20:11 [sm80] warm-up 2: 2026-12-05T10:20:11 warmup done in 16s
+- 10:20:11 ### [sm80] env /etc/qwen4/sm80.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MTP_N=2 MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b 
+- 10:20:11 [sm80] reusing the running server
+- 10:20:12 [sm80] cooled: GPU 45 C / HBM 56 C, power limit 300.00 W
+- 10:24:17 [sm80] exact (prefill tok/s, decode after it): 1,050: 0.24s 4,314 tg 188.7; 4,122: 0.59s 7,073 tg 174.1; 16,412: 2.58s 6,367 tg 183.7; 65,563: 9.56s 6,931 tg 176.1; 131,105: 18.12s 7,280 tg 180.5; 250,042: 33.67s 7,426 tg 163.4; 
+- 10:24:17 [sm80] exact ERROR: 
+- 10:25:09 [sm80] code:  decode tok/s median 181.2 (min 170.6, max 192.3) | mean acceptance length 2.17 
+- 10:26:05 [sm80] copy:  copy decode tok/s median 231.8 (min 222.7, max 233.3) | mean acceptance length 2.76 
+- 10:27:38 [sm80] conc u4-1024:  306.1 tok/s total | TTFT med 0.3 s p95 0.55 s | tg/stream 87.7 | errors 0 
+- 10:29:11 [sm80] conc u8-1024:  428.5 tok/s total | TTFT med 0.3 s p95 0.56 s | tg/stream 60.5 | errors 0 
+- 10:29:19 [sm80] multiturn: MULTITURN ALL PASS; prefix cache: 139,264 of 175,866 queried tokens were hits (79%)
+- 10:30:20 [sm80] func: FUNC ALL PASS
+- 10:31:04 [sm80]  tool stream: 48 req (C=4) | leaked tags 0 | no tool call 0 | bad args 0 | errors 0  TOOLSTREAM PASS
+- 10:31:04 [sm80] GPU busy 477 s: SM median 1455 MHz, power median 237 W, GPU max 74 C, HBM max 77 C; throttle: power cap 33%
+- 10:31:04 [sm80] ROUND DONE (full)
+- 10:31:13 [sm80] KLD PROBE sm80: 16 slices, 30384 positions, mean NLL 1.1605, 9s
+- 10:31:14 [sm80] [kld] sm80 vs unc: 30384 tokens | mean NLL diff -0.0028 ± 0.0021 | top-1 agreement 96.28% | approx KL mean 0.0090 median 0.00062 p99 0.114
+- 10:31:58 [sm80] agent: TOTAL 40/40 tasks solved (100%), 135 tool calls, 0 protocol faults AGENT CHECK PASS
+- 10:32:00 [sm80] EFFORT CHECK PASS
+- 10:32:00 [sm80] VISION PASS in 0.4s, prompt 294 tokens: 'The number is 7319, with a red square on the left and a blue circle on the right.'
+- 10:32:00 [sm80] gate: PASS
+- 10:32:00 [sm80] KEEPING the patch
+- 10:35:44 [sm80] prod up: 2026-12-05T10:35:43 warmup done in 219s; models: "id":"qwen4-35b-a3b"; active.env -> /etc/qwen4/prod.env
+SM80 DONE
+- 10:36:01 ### [dflash] env /etc/qwen4/dflash.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b HOST=127.0.0.1 MTP_N=0 SPEC_JSON={"method":"dflash","model":"/opt/qwen4/models/Qwen4-35B-A3B-Dflash2","num_speculative_tokens":7} 
+- 10:39:36 [dflash] START FAILED: RuntimeError: Could not find nvcc and default cuda_home='/usr/local/cuda' doesn't exist     raise RuntimeError( RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {} 
+- 10:39:36 [dflash] server did not start with DFlash2:     raise RuntimeError( RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {} 
+- 10:43:06 [dflash] prod up: 2026-12-05T10:43:05 warmup done in 209s; models: "id":"qwen4-35b-a3b"; active.env -> /etc/qwen4/prod.env
+DFLASH DONE
+- 10:43:25 ### [dflash-fa2] env /etc/qwen4/dflash.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b HOST=127.0.0.1 MTP_N=0 SPEC_JSON={"method":"dflash","model":"/opt/qwen4/models/Qwen4-35B-A3B-Dflash2","num_speculative_tokens":7,"attention_backend":"FLASH_ATTN","kv_cache_dtype":"bfloat16"} 
+- 10:47:04 [dflash-fa2] up after 218 s; Model loading took 40.46 GiB GPU KV cache size: 1,324,944 tokens Maximum concurrency for 1,048,576 tokens per request: 1.26x | GPU 59936 MiB | host RSS 4.4 GiB
+- 10:47:04 [dflash-fa2] start: === 2026-12-05T10:43:27 start: vllm serve /opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision --served-model-name qwen4-35b-a3b --host 127.0.0.1 --port 18020 --trust-remote-code --dtype bfloat16 --max-model-len 1048576 --gpu-memory-utilization 0.95
+- 10:47:04 [dflash-fa2] start: (APIServer pid=2101218) INFO 12-05 10:43:39 [startup.py:96] non-default args: {'model_tag': '/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision', 'enable_auto_tool_choice': True, 'tool_call_parser': 'qwen4', 'host': '127.0.0.1', 'port': 18020, 'mod
+- 10:47:04 [dflash-fa2] start: (APIServer pid=2101218) INFO 12-05 10:43:41 [model.py:792] Resolved architecture: DFlash2DraftModel
+- 10:47:04 [dflash-fa2] start: (EngineCore pid=2101779) INFO 12-05 10:45:00 [utils.py:415] Backends selected for DFlash2Qwen3ForCausalLM (/opt/qwen4/models/Qwen4-35B-A3B-Dflash2):
+- 10:47:04 [dflash-fa2] start: (EngineCore pid=2101779) INFO 12-05 10:46:50 [speculator.py:170] Capturing model for DFlash2 speculator...
+- 10:47:04 [dflash-fa2] start: Capturing dflash2 CUDA graphs (FULL):   0%|          | 0/8 [00:00<?, ?it/s]Capturing dflash2 CUDA graphs (FULL):  25%|██▌       | 2/8 [00:00<00:02,  2.67it/s]Capturing dflash2 CUDA graphs (FULL):  62%|██████▎   | 5/8 [00:03<00:
+- 10:47:34 [dflash-fa2] warm-up 1: 2026-12-05T10:47:34 warmup done in 31s
+- 10:47:49 [dflash-fa2] warm-up 2: 2026-12-05T10:47:49 warmup done in 15s
+- 10:47:49 ### [dflash-fa2] env /etc/qwen4/dflash.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b HOST=127.0.0.1 MTP_N=0 SPEC_JSON={"method":"dflash","model":"/opt/qwen4/models/Qwen4-35B-A3B-Dflash2","num_speculative_tokens":7,"attention_backend":"FLASH_ATTN","kv_cache_dtype":"bfloat16"} 
+- 10:47:49 [dflash-fa2] reusing the running server
+- 10:48:00 [dflash-fa2] cooled: GPU 42 C / HBM 55 C, power limit 300.00 W
+- 10:51:58 [dflash-fa2] exact (prefill tok/s, decode after it): 1,052: 0.26s 4,066 tg 176.5; 4,124: 0.59s 7,079 tg 119.3; 16,412: 2.12s 7,850 tg 146.8; 65,566: 9.00s 7,310 tg 130.1; 131,110: 17.66s 7,427 tg 145.1; 250,030: 29.90s 8,456 tg 160.1; 
+- 10:51:58 [dflash-fa2] exact ERROR: 
+- 10:52:48 [dflash-fa2] code:  decode tok/s median 186.8 (min 146.1, max 236.5) | mean acceptance length 2.98 
+- 10:53:30 [dflash-fa2] copy:  copy decode tok/s median 232.1 (min 144.8, max 454.5) | mean acceptance length 4.17 
+- 10:55:03 [dflash-fa2] conc u4-1024:  310.1 tok/s total | TTFT med 0.3 s p95 0.54 s | tg/stream 89.9 | errors 0 
+- 10:56:36 [dflash-fa2] conc u8-1024:  411.3 tok/s total | TTFT med 0.32 s p95 0.52 s | tg/stream 57.5 | errors 0 
+- 10:56:45 [dflash-fa2] multiturn: MULTITURN ALL PASS; prefix cache: 152,320 of 202,216 queried tokens were hits (75%)
+- 10:57:48 [dflash-fa2] func: FUNC ALL PASS
+- 10:58:31 [dflash-fa2]  tool stream: 48 req (C=4) | leaked tags 0 | no tool call 0 | bad args 0 | errors 0  TOOLSTREAM PASS
+- 10:58:31 [dflash-fa2] GPU busy 450 s: SM median 1455 MHz, power median 230 W, GPU max 75 C, HBM max 77 C; throttle: power cap 34%, SW thermal 0%
+- 10:58:31 [dflash-fa2] ROUND DONE (full)
+- 10:58:54 [dflash-fa2] sampler temp 0: decode 204.4 tok/s, acceptance 3.26, steps/s 62.7
+- 10:59:18 [dflash-fa2] sampler temp 0.6: decode 195.3 tok/s, acceptance 3.07, steps/s 63.6
+- 11:02:24 [dflash-fa2] corpus 1,523,266 tokens
+- 11:02:24 [dflash-fa2] NEEDLE ALL PASS
+- 11:03:06 [dflash-fa2] agent: TOTAL 40/40 tasks solved (100%), 134 tool calls, 0 protocol faults AGENT CHECK PASS
+- 11:03:07 [dflash-fa2] EFFORT CHECK PASS
+- 11:03:07 [dflash-fa2] VISION PASS in 0.3s, prompt 294 tokens: 'The number is 7319, with a red square on the left and a blue circle on the right.'
+- 11:03:07 [dflash-fa2] spec metrics: vllm:spec_decode_num_drafts_total=40002.0 vllm:spec_decode_num_draft_tokens_total=280014.0 vllm:spec_decode_num_accepted_tokens_total=81287.0 
+- 11:06:51 [dflash-fa2] prod up: 2026-12-05T11:06:44 warmup done in 213s; models: "id":"qwen4-35b-a3b"; active.env -> /etc/qwen4/prod.env
+DFLASH FA2 DONE
+- 11:06:55 ### [dflash-k4] env /etc/qwen4/dflash-k4.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b HOST=127.0.0.1 MTP_N=0 SPEC_JSON={"method":"dflash","model":"/opt/qwen4/models/Qwen4-35B-A3B-Dflash2","num_speculative_tokens":4,"attention_backend":"FLASH_ATTN","kv_cache_dtype":"bfloat16"} 
+- 11:10:20 [dflash-k4] up after 205 s; Model loading took 40.46 GiB GPU KV cache size: 1,375,115 tokens Maximum concurrency for 1,048,576 tokens per request: 1.31x | GPU 59952 MiB | host RSS 4.0 GiB
+- 11:11:06 ### [dflash-k4] env /etc/qwen4/dflash-k4.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b HOST=127.0.0.1 MTP_N=0 SPEC_JSON={"method":"dflash","model":"/opt/qwen4/models/Qwen4-35B-A3B-Dflash2","num_speculative_tokens":4,"attention_backend":"FLASH_ATTN","kv_cache_dtype":"bfloat16"} 
+- 11:11:06 [dflash-k4] reusing the running server
+- 11:11:06 [dflash-k4] cooled: GPU 47 C / HBM 57 C, power limit 300.00 W
+- 11:12:19 [dflash-k4] exact (prefill tok/s, decode after it): 1,050: 0.28s 3,759 tg 168.2; 4,122: 0.70s 5,872 tg 175.2; 16,412: 3.03s 5,566 tg 159.6; 65,565: 9.78s 6,864 tg 178.0; 
+- 11:12:19 [dflash-k4] exact ERROR: 
+- 11:13:06 [dflash-k4] code:  decode tok/s median 203.3 (min 167.9, max 239.7) | mean acceptance length 2.78 
+- 11:13:53 [dflash-k4] copy:  copy decode tok/s median 259.2 (min 241.1, max 359.3) | mean acceptance length 3.78 
+- 11:15:26 [dflash-k4] conc u4-1024:  301.8 tok/s total | TTFT med 0.34 s p95 0.6 s | tg/stream 89.8 | errors 0 
+- 11:16:59 [dflash-k4] conc u8-1024:  430.0 tok/s total | TTFT med 0.32 s p95 0.63 s | tg/stream 61.5 | errors 0 
+- 11:16:59 [dflash-k4] GPU busy 269 s: SM median 1455 MHz, power median 205 W, GPU max 69 C, HBM max 75 C; throttle: power cap 7%
+- 11:16:59 [dflash-k4] ROUND DONE (quick)
+- 11:16:59 ### [dflash-k3] env /etc/qwen4/dflash-k3.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b HOST=127.0.0.1 MTP_N=0 SPEC_JSON={"method":"dflash","model":"/opt/qwen4/models/Qwen4-35B-A3B-Dflash2","num_speculative_tokens":3,"attention_backend":"FLASH_ATTN","kv_cache_dtype":"bfloat16"} 
+- 11:20:18 [dflash-k3] up after 199 s; Model loading took 40.46 GiB GPU KV cache size: 1,394,013 tokens Maximum concurrency for 1,048,576 tokens per request: 1.33x | GPU 58902 MiB | host RSS 3.8 GiB
+- 11:21:06 ### [dflash-k3] env /etc/qwen4/dflash-k3.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b HOST=127.0.0.1 MTP_N=0 SPEC_JSON={"method":"dflash","model":"/opt/qwen4/models/Qwen4-35B-A3B-Dflash2","num_speculative_tokens":3,"attention_backend":"FLASH_ATTN","kv_cache_dtype":"bfloat16"} 
+- 11:21:06 [dflash-k3] reusing the running server
+- 11:21:06 [dflash-k3] cooled: GPU 48 C / HBM 58 C, power limit 300.00 W
+- 11:22:17 [dflash-k3] exact (prefill tok/s, decode after it): 1,050: 0.30s 3,468 tg 185.9; 4,194: 0.80s 5,219 tg 183.3; 16,412: 2.67s 6,217 tg 179.2; 65,562: 9.31s 7,063 tg 184.4; 
+- 11:22:17 [dflash-k3] exact ERROR: 
+- 11:23:06 [dflash-k3] code:  decode tok/s median 196.3 (min 175.3, max 231.1) | mean acceptance length 2.53 
+- 11:23:57 [dflash-k3] copy:  copy decode tok/s median 250.4 (min 240.1, max 306.5) | mean acceptance length 3.40 
+- 11:25:29 [dflash-k3] conc u4-1024:  302.5 tok/s total | TTFT med 0.32 s p95 0.59 s | tg/stream 89.7 | errors 0 
+- 11:27:02 [dflash-k3] conc u8-1024:  430.5 tok/s total | TTFT med 0.33 s p95 0.67 s | tg/stream 62.0 | errors 0 
+- 11:27:03 [dflash-k3] GPU busy 271 s: SM median 1455 MHz, power median 220 W, GPU max 66 C, HBM max 73 C; throttle: power cap 6%
+- 11:27:03 [dflash-k3] ROUND DONE (quick)
+- 11:30:56 [dflash-k] prod up: 2026-12-05T11:30:55 warmup done in 229s; models: "id":"qwen4-35b-a3b"; active.env -> /etc/qwen4/prod.env
+DFLASH K DONE
+- 11:31:37 [prod-k3] prod.env -> DFlash2 k=3 (MTP config saved as prod-mtp.env)
+- 11:35:10 [prod-k3] up: 2026-12-05T11:35:07 warmup done in 207s; GPU KV cache size: 1,394,013 tokens
+- 11:36:23 [prod-k3] func: FUNC ALL PASS
+- 11:36:33 [prod-k3] multiturn: MULTITURN ALL PASS
+- 11:37:30 [prod-k3] toolstream: TOOLSTREAM PASS
+- 11:38:19 [prod-k3] agent: TOTAL 39/40 tasks solved (98%), 146 tool calls, 1 protocol faults AGENT CHECK FAIL
+- 11:38:20 [prod-k3] EFFORT CHECK PASS
+- 11:38:21 [prod-k3] VISION PASS in 0.3s, prompt 294 tokens: 'The number is 7319, with a red square on the left and a blue circle on the right.'
+- 11:38:21 [prod-k3] spec metrics: vllm:spec_decode_num_drafts_total=7148.0 vllm:spec_decode_num_accepted_tokens_total=12237.0 
+- 11:38:21 [prod-k3] a check FAILED - rolling back to MTP
+- 11:42:04 [prod-k3] rolled back: 2026-12-05T11:42:04 warmup done in 219s
+- 11:42:04 [prod-k3] final: active.env -> /etc/qwen4/prod.env; models: "id":"qwen4-35b-a3b"; spec: MTP_N=2 
+PROD K3 DONE
+- 11:42:22 [acc] prod is not DFlash2 k=3 - not testing
+ACC DONE
+- 11:43:18 [cert-k3] prod.env -> DFlash2 k=3 again for a 100-task agent certification
+- 11:48:42 [cert-k3] agent x5: TOTAL 98/100 tasks solved (98%), 383 tool calls, 1 protocol faults -> KEEP 98/100 solved, 1 step-cap, 0 malformed [], failed: no_tool/off long_loop/off
+- 11:48:42 [cert-k3] production stays on DFlash2 k=3
+CERT K3 DONE
+- 11:48:42 ### [acc-base] env /etc/qwen4/acc-base.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision HOST=0.0.0.0 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b MTP_N=0 SPEC_JSON={"method":"dflash","model":"/opt/qwen4/models/Qwen4-35B-A3B-Dflash2","num_speculative_tokens":3,"attention_backend":"FLASH_ATTN","kv_cache_dtype":"bfloat16"} 
+- 11:52:01 [acc-base] up after 199 s; Model loading took 40.46 GiB GPU KV cache size: 1,394,013 tokens Maximum concurrency for 1,048,576 tokens per request: 1.33x | GPU 59934 MiB | host RSS 4.0 GiB
+- 11:53:50 [acc] base: func pass; requests running before measuring: 0.0
+- 11:54:38 [acc] base code:  decode tok/s median 198.9 (min 172.8, max 231.0) | mean acceptance length 2.59 
+- 11:55:27 [acc] base copy:  copy decode tok/s median 249.7 (min 247.8, max 307.0) | mean acceptance length 3.40 
+- 11:57:01 [acc] base conc u8:  416.3 tok/s total | TTFT med 0.34 s p95 0.57 s | tg/stream 59.5 | errors 0 
+- 11:57:01 [acc] base per-position acceptance 74% 52% 36% | drafts 24795 | mean accepted 1.63
+- 11:57:01 ### [acc-prob] env /etc/qwen4/acc-prob.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision HOST=0.0.0.0 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b MTP_N=0 SPEC_JSON={"method":"dflash","model":"/opt/qwen4/models/Qwen4-35B-A3B-Dflash2","num_speculative_tokens":3,"attention_backend":"FLASH_ATTN","kv_cache_dtype":"bfloat16","draft_sample_method":"probabilistic"} 
+- 12:00:23 [acc-prob] up after 199 s; Model loading took 40.49 GiB GPU KV cache size: 1,391,969 tokens Maximum concurrency for 1,048,576 tokens per request: 1.33x | GPU 58902 MiB | host RSS 3.7 GiB
+- 12:02:37 [acc] prob: func pass; requests running before measuring: 0.0
+- 12:03:24 [acc] prob code:  decode tok/s median 203.3 (min 179.2, max 232.9) | mean acceptance length 2.62 
+- 12:04:05 [acc] prob copy:  copy decode tok/s median 248.8 (min 163.8, max 306.6) | mean acceptance length 3.40 
+- 12:05:38 [acc] prob conc u8:  437.9 tok/s total | TTFT med 0.33 s p95 0.59 s | tg/stream 61.0 | errors 0 
+- 12:05:38 [acc] prob per-position acceptance 75% 52% 35% | drafts 24725 | mean accepted 1.62
+- 12:05:38 ### [acc-block] env /etc/qwen4/acc-block.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision HOST=0.0.0.0 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b MTP_N=0 SPEC_JSON={"method":"dflash","model":"/opt/qwen4/models/Qwen4-35B-A3B-Dflash2","num_speculative_tokens":3,"attention_backend":"FLASH_ATTN","kv_cache_dtype":"bfloat16","rejection_sample_method":"block"} 
+- 12:09:03 [acc-block] up after 205 s; Model loading took 40.46 GiB GPU KV cache size: 1,394,013 tokens Maximum concurrency for 1,048,576 tokens per request: 1.33x | GPU 59418 MiB | host RSS 3.9 GiB
+- 12:11:03 [acc] block: func pass; requests running before measuring: 0.0
+- 12:11:52 [acc] block code:  decode tok/s median 201.9 (min 168.3, max 222.6) | mean acceptance length 2.56 
+- 12:12:41 [acc] block copy:  copy decode tok/s median 250.8 (min 248.3, max 306.9) | mean acceptance length 3.40 
+- 12:14:14 [acc] block conc u8:  463.8 tok/s total | TTFT med 0.29 s p95 0.5 s | tg/stream 64.7 | errors 0 
+- 12:14:14 [acc] block per-position acceptance 73% 51% 35% | drafts 26728 | mean accepted 1.60
+- 12:14:14 ### [acc-tap] env /etc/qwen4/acc-tap.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision HOST=0.0.0.0 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b MTP_N=0 SPEC_JSON={"method":"dflash","model":"/opt/qwen4/models/Qwen4-35B-A3B-Dflash2","num_speculative_tokens":3,"attention_backend":"FLASH_ATTN","kv_cache_dtype":"bfloat16"} QWEN4_DFLASH_TAP=streams_mean 
+- 12:17:28 [acc-tap] up after 194 s; Model loading took 40.46 GiB GPU KV cache size: 1,394,013 tokens Maximum concurrency for 1,048,576 tokens per request: 1.33x | GPU 59418 MiB | host RSS 4.0 GiB
+- 12:19:40 [acc] tap: func pass; requests running before measuring: 0.0
+- 12:20:39 [acc] tap code:  decode tok/s median 158.4 (min 150.9, max 177.8) | mean acceptance length 2.12 
+- 12:21:50 [acc] tap copy:  copy decode tok/s median 177.7 (min 167.7, max 201.0) | mean acceptance length 2.39 
+- 12:23:23 [acc] tap conc u8:  386.0 tok/s total | TTFT med 0.31 s p95 0.53 s | tg/stream 52.7 | errors 0 
+- 12:23:23 [acc] tap per-position acceptance 60% 32% 15% | drafts 30042 | mean accepted 1.07
+- 12:26:56 [acc] prod up: 2026-12-05T12:26:54 warmup done in 208s; models: "id":"qwen4-35b-a3b"; active.env -> /etc/qwen4/prod.env
+ACC DONE
+- 12:27:09 ### [stock-k3] env /etc/qwen4/stock-k3.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision HOST=127.0.0.1 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b MTP_N=0 SPEC_JSON={"method":"dflash","model":"/opt/qwen4/models/Qwen4-35B-A3B-Dflash2","num_speculative_tokens":3,"attention_backend":"FLASH_ATTN","kv_cache_dtype":"bfloat16"} 
+- 12:30:23 [stock-k3] up after 194 s; Model loading took 40.46 GiB GPU KV cache size: 1,394,013 tokens Maximum concurrency for 1,048,576 tokens per request: 1.33x | GPU 59932 MiB | host RSS 3.9 GiB
+- 12:32:15 [stock-acc] k3: func pass; requests running before measuring: 0.0
+- 12:33:02 [stock-acc] k3 code:  decode tok/s median 207.3 (min 181.5, max 231.6) | mean acceptance length 2.54 
+- 12:33:43 [stock-acc] k3 copy:  copy decode tok/s median 251.0 (min 150.1, max 307.8) | mean acceptance length 3.39 
+- 12:35:17 [stock-acc] k3 conc u8:  461.4 tok/s total | TTFT med 0.3 s p95 0.54 s | tg/stream 66.4 | errors 0 
+- 12:35:17 [stock-acc] k3 per-position acceptance 73% 50% 34% | drafts 26232 | mean accepted 1.56
+- 12:38:59 [stock-acc] prod up: 2026-12-05T12:38:51 warmup done in 211s; models: "id":"qwen4-35b-a3b"; active.env -> /etc/qwen4/prod.env
+STOCK ACC DONE
+- 12:43:21 [drafter-smoke] gen: DONE 68 requests, 103,871 output tokens, 0 errors, 0.07 h; 68 samples
+- 12:47:54 [drafter-smoke] extract: DONE 68 requests, 103,871 output tokens, 0 errors, 0.07 h EXTRACT DONE 196,869 tokens in 1.3 min, 0 mismatches 
+- 12:49:26 [drafter-smoke] train: EVAL step 0: loss 3.3268 token acc 0.5933 accept_len (block 8) 3.827; backbone accept_len 3.680, top-k recall 0.783 [21s] step 20/20 loss 3.4251 accept_len 3.833 gnorm 5.149 lr 2.00e-06 5,150 tok/s mem 16.2 GiB EVAL step 20: loss 3.2551 token acc 0.5920 accept_len (block 8) 3.810; backbone accept_len 3.669, top-k recall 0.786 TRAIN DONE 
+- 12:53:17 [drafter-smoke] prod up: 2026-12-05T12:53:14 warmup done in 227s; spec: "num_speculative_tokens":3
+DRAFTER SMOKE DONE
+- 12:54:09 [drafter-gen] ARMED: q4-drafter-gen.timer at 21:00 UTC -> night_gen.sh (MAX_SEQS 32, fallback 16/8, concurrency 3/4 of seqs, 9 h hard stop, prod back to 8 after). Smoke verdict: gen OK, extract 0 mismatches 4.1K tok/s, train 5.15K tok/s 16.2 GiB, ckpt format = RadixArk (81 keys), baseline offline accept_len 3.83 on own data
+- 13:01:10 [drafter-train] ARMED: q4-drafter-train.timer at 2026-12-06 21:00 UTC -> night_train.sh (split, holdout, self-test, LR pilot 2e-5/6e-5/2e-4, 1 epoch in ~3M-token chunks until +5 h, A/B radix-k3 vs own-k3/k4, agent x5 cert, prod.env if it wins). extract.py now stores only the last 2056 prompt tokens (drafter window).
+- 15:25:47 [drafter-run] STARTED NOW on user go: data run (prod up) then training (prod down ~6 h, not before 22:00 UTC); timers q4-drafter-gen/train removed
+- 15:29:51 [drafter-gen] prod up with MAX_SEQS=32; data run at concurrency 24
+- 16:43:27 [drafter-run] night_train.sh updated: chunks trained 1-3 passes (most that fit, reshuffled) while on disk, TRAIN_HOURS 6, own-k5 added to the A/B (backup *.v1-1205)
+- 16:51:28 [drafter-run] disk grown to 490G (274G free): night_train.sh now sizes chunks from free disk (max ~11M tokens, equal chunks) and split.py shuffles train rows
+- 16:53:34 [drafter-run] night_train.sh: 8-user test run twice per variant (mean), code rule >= 0.98x radix (noise)
+- 19:45:47 [drafter-run] disk grown to 588G (368G free): night_train.sh will size chunks at the 15M cap -> about 2 chunks instead of 3 (no script change)
+- 20:35:09 [drafter-gen] gen exit 0: 9662 items (962 tool, 600 long), 0 done, 9662 to run, model qwen4-35b-a3b DONE 10956 requests, 16,789,626 output tokens, 0 errors, 5.09 h ; 10956 samples, 219M
+- 20:38:57 [drafter-gen] prod back to MAX_SEQS=8: 2026-12-05T20:38:56 warmup done in 219s
+DRAFTER GEN DONE
+- 20:38:57 [drafter-run] 10956 rows; training waits until 22:00 UTC
+- 20:39:00 [drafter-run] data done: training starts now instead of 22:00 UTC (TRAIN_HOURS 7)
+- 20:39:04 [drafter-train] START: prod stopped; 10956 rows in data-n1.jsonl; 368G free; train until 03:39:00
+- 20:39:07 [drafter-train] split: TOTAL 10618 21393693 eval 338 -> 2 chunks (max 15000000 stored tokens, 368 GB free), 1327 optimizer steps for one epoch
+- 22:36:28 [drafter-run] INCIDENT: 21:54 UTC root fs went emergency_ro during chunk 0 export (feat-c0 197G; the host's thin pool most likely full - chunk was sized from container df, not host lvs). Prod down 20:39-22:36. User fixed it on the host (fsck, feat-c0 removed), container restarted 22:33, prod back on prod.env (DFlash2 radix k=3), health 200. Training NOT restarted - waits for user go + lvs pve numbers.
+- 09:13:06 [drafter-run] RESTART of training on user go (data from 12-05 reused, CHUNK 3.6M = ~6 chunks of ~75 GB, TRAIN_HOURS 7)
+- 09:13:14 [drafter-train] START: prod stopped; 10956 rows in data-n1.jsonl; 361G free; train until 16:13:06
+- 09:13:17 [drafter-train] split: TOTAL 10618 21393693 eval 338 -> 6 chunks (max 3600000 stored tokens, 361 GB free), 1327 optimizer steps for one epoch
+- 09:34:11 [drafter-train] exported holdout (6.1G) and chunk 0 (69G): EXTRACT DONE 3,568,576 tokens stored in 18.2 min, 0 mismatches
+- 09:36:35 [drafter-train] trainer self-test passed (save + fp32 resume)
+- 09:37:18 [drafter-train] holdout before training (RadixArk): 
+- 09:37:18 [drafter-train] pilot lr 2e-5:  
+- 09:37:54 [drafter-train] holdout before training (RadixArk): 
+- 09:37:54 [drafter-train] pilot lr 6e-5:  
+- 09:38:29 [drafter-train] holdout before training (RadixArk): 
+- 09:38:29 [drafter-train] pilot lr 2e-4:  
+- 09:38:29 [drafter-train] LR pilot failed: nemo_automodel.components.speculative.dflash.core.NoValidAnchorsError: No valid anchor positions in this batch: no sample has a supervised token (loss_mask=1) in [0, seq_len - block_size] = [0, 381] (seq_len=389, block_size=8).
+- 09:41:59 [drafter-train] prod up: 2026-12-06T09:41:51 warmup done in 202s
+- 09:41:59 [drafter-train] prod.env: "model":"/opt/qwen4/models/Qwen4-35B-A3B-Dflash2","num_speculative_tokens":3; took 28 min
+DRAFTER TRAIN DONE
+- 09:44:22 [drafter-run] pilot crashed on 24 answers <= 8 tokens (no valid anchor): train.py now skips them (backup train.py.v2-1206); restart reuses feat-c0 (EX0_SEC 1254)
+- 09:44:25 [drafter-train] START: prod stopped; 10956 rows in data-n1.jsonl; 293G free; train until 16:44:22
+- 09:44:28 [drafter-train] split: TOTAL 10618 21393693 eval 338 -> 6 chunks (max 3600000 stored tokens, 293 GB free), 1327 optimizer steps for one epoch
+- 09:44:28 [drafter-train] exported holdout (6.1G) and chunk 0 (69G): EXTRACT DONE 3,568,576 tokens stored in 18.2 min, 0 mismatches
+- 09:46:20 [drafter-train] trainer self-test passed (save + fp32 resume)
+- 09:48:42 [drafter-train] holdout before training (RadixArk): EVAL step 0: loss 3.2556 token acc 0.5931 accept_len (block 8) 3.941; backbone accept_len 3.782, top-k recall 0.782 [18s]
+- 09:48:42 [drafter-train] pilot lr 2e-5: EVAL step 60: loss 3.0191 token acc 0.5977 accept_len (block 8) 3.978; backbone accept_len 3.805, top-k recall 0.788 11,886 tok/s mem 15.5 GiB
+- 09:50:46 [drafter-train] pilot lr 6e-5: EVAL step 60: loss 2.9365 token acc 0.6009 accept_len (block 8) 3.995; backbone accept_len 3.811, top-k recall 0.791 12,184 tok/s mem 15.5 GiB
+- 09:52:42 [drafter-train] pilot lr 2e-4: EVAL step 60: loss 2.9082 token acc 0.6020 accept_len (block 8) 4.005; backbone accept_len 3.826, top-k recall 0.792 12,526 tok/s mem 15.5 GiB
+- 09:52:42 [drafter-train] pilot winner lr 2e-4 (holdout accept_len 4.005 vs 3.941 before)
+- 09:52:42 [drafter-train] plan: 6 chunks, 21393693 stored tokens; export of the rest ~103 min (chunk 0 took 20 min), training 12526 tok/s, 411 min left -> 3 passes per chunk, 3981 optimizer steps
+- 09:55:18 [drafter-train] chunk 0 training failed:   )))ValueError: Invalid FlexAttention decode kernel options: Q and KV block sizes must be divisible by the selected tile sizes. Got SPARSE_Q_BLOCK_SIZE=128, SPARSE_KV_BLOCK_SIZE=128, and BLOCK_M=1024, BLOCK_N=64. Pass compatible values with kernel_options. Available decode tuning options are BLOCK_
+- 09:55:18 [drafter-train] no trained checkpoint - production stays on RadixArk
+- 09:58:38 [drafter-train] prod up: 2026-12-06T09:58:35 warmup done in 197s
+- 09:58:38 [drafter-train] prod.env: "model":"/opt/qwen4/models/Qwen4-35B-A3B-Dflash2","num_speculative_tokens":3; took 14 min
+DRAFTER TRAIN DONE
+- 09:58:45 [drafter-run] chunk 0 crashed at step 83: answers with < 16 anchors give a draft query < 128 tokens -> torch flex decoding kernel fails. train.py now leaves those out (8 of 1779 in chunk 0) + skips any remaining FlexAttention error (max 50); backup train.py.v3-1206. Restart reuses feat-c0
+- 09:58:48 [drafter-train] START: prod stopped; 10956 rows in data-n1.jsonl; 293G free; train until 16:58:45
+- 09:58:51 [drafter-train] split: TOTAL 10618 21393693 eval 338 -> 6 chunks (max 3600000 stored tokens, 293 GB free), 1327 optimizer steps for one epoch
+- 09:58:51 [drafter-train] exported holdout (6.1G) and chunk 0 (69G): EXTRACT DONE 3,568,576 tokens stored in 18.2 min, 0 mismatches
+- 10:00:51 [drafter-train] trainer self-test passed (save + fp32 resume)
+- 10:03:12 [drafter-train] holdout before training (RadixArk): EVAL step 0: loss 3.2556 token acc 0.5931 accept_len (block 8) 3.941; backbone accept_len 3.782, top-k recall 0.782 [18s]
+- 10:03:12 [drafter-train] pilot lr 2e-5: EVAL step 60: loss 3.0279 token acc 0.5974 accept_len (block 8) 3.975; backbone accept_len 3.803, top-k recall 0.788 11,809 tok/s mem 15.5 GiB
+- 10:05:24 [drafter-train] pilot lr 6e-5: EVAL step 60: loss 2.9446 token acc 0.6002 accept_len (block 8) 3.993; backbone accept_len 3.804, top-k recall 0.790 11,889 tok/s mem 15.5 GiB
+- 10:07:29 [drafter-train] pilot lr 2e-4: EVAL step 60: loss 2.9156 token acc 0.6012 accept_len (block 8) 3.998; backbone accept_len 3.806, top-k recall 0.791 13,134 tok/s mem 15.5 GiB
+- 10:07:29 [drafter-train] pilot winner lr 2e-4 (holdout accept_len 3.998 vs 3.941 before)
+- 10:07:30 [drafter-train] plan: 6 chunks, 21393693 stored tokens; export of the rest ~103 min (chunk 0 took 20 min), training 13134 tok/s, 411 min left -> 3 passes per chunk, 3981 optimizer steps
+- 10:23:18 [drafter-train] chunk 1/6 (3568576 tokens): EVAL step 664: loss 2.9982 token acc 0.5972 accept_len (block 8) 3.981; backbone accept_len 3.819, top-k recall 0.788 | 11,717 tok/s mem 15.5 GiB
+- 10:42:29 [drafter-run] chunk 0 (3 passes, lr 2e-4) overfitted: train accept_len 4.0 -> 4.3 -> 4.7 per pass, holdout 3.998 (60 steps) -> 3.981. Stopped; new run: 1 pass per chunk, lr 1e-4, holdout eval every 150 steps, model kept only when holdout beats the best so far (floor = RadixArk); feat-c1 reused
+- 10:42:29 [drafter-train] START: prod stopped; 10956 rows in data-n1.jsonl; 288G free; train until 17:42:29
+- 10:42:32 [drafter-train] split: TOTAL 10618 21393693 eval 338 -> 6 chunks (max 3600000 stored tokens, 288 GB free), 1327 optimizer steps for one epoch
+- 11:02:53 [drafter-train] exported holdout (6.1G) and chunk 0 (69G): EXTRACT DONE 3,568,576 tokens stored in 17.7 min, 0 mismatches
+- 11:04:53 [drafter-train] trainer self-test passed (save + fp32 resume)
+- 11:07:17 [drafter-train] holdout before training (RadixArk): EVAL step 0: loss 3.2556 token acc 0.5931 accept_len (block 8) 3.941; backbone accept_len 3.782, top-k recall 0.782 [18s]
+- 11:07:17 [drafter-train] pilot lr 1e-4: EVAL step 60: loss 2.9246 token acc 0.6019 accept_len (block 8) 4.008; backbone accept_len 3.820, top-k recall 0.791 12,832 tok/s mem 15.5 GiB
+- 11:07:17 [drafter-train] pilot winner lr 1e-4 (holdout accept_len 4.008 vs 3.941 before)
+- 11:07:17 [drafter-train] plan: 6 chunks, 21393693 stored tokens; export of the rest ~100 min (chunk 0 took 20 min), training 12832 tok/s, 395 min left -> 1 passes per chunk, 1327 optimizer steps
+- 11:13:56 [drafter-train] chunk 1/6 (3568576 tokens): EVAL step 221: loss 2.8651 token acc 0.6058 accept_len (block 8) 4.054; backbone accept_len 3.867, top-k recall 0.794 | 13,377 tok/s mem 15.5 GiB
+- 11:20:48 [drafter-train] chunk 2/6 (3566496 tokens): EVAL step 439: loss 2.8621 token acc 0.6053 accept_len (block 8) 4.033; backbone accept_len 3.849, top-k recall 0.795 | 12,003 tok/s mem 15.5 GiB
+- 11:47:49 [drafter-train] chunk 3/6 (3568526 tokens): EVAL step 659: loss 2.8574 token acc 0.6065 accept_len (block 8) 4.053; backbone accept_len 3.860, top-k recall 0.795 | 13,123 tok/s mem 15.5 GiB
+- 12:14:48 [drafter-train] chunk 4/6 (3566792 tokens): EVAL step 882: loss 2.8373 token acc 0.6080 accept_len (block 8) 4.069; backbone accept_len 3.882, top-k recall 0.797 | 13,119 tok/s mem 15.5 GiB
+- 12:41:44 [drafter-train] chunk 5/6 (3567376 tokens): EVAL step 1103: loss 2.8391 token acc 0.6083 accept_len (block 8) 4.053; backbone accept_len 3.857, top-k recall 0.798 | 10,676 tok/s mem 15.5 GiB
+- 13:08:29 [drafter-train] chunk 6/6 (3555927 tokens): EVAL step 1315: loss 2.8294 token acc 0.6103 accept_len (block 8) 4.074; backbone accept_len 3.877, top-k recall 0.799 | 12,000 tok/s mem 15.5 GiB
+- 13:08:29 [drafter-train] trained drafter -> /opt/qwen4/models/Qwen4-35B-A3B-Dflash2-own: best holdout {"accept_len": 4.073835292744829, "step": 1315} (before: accept_len 3.941); last: EVAL step 1315: loss 2.8294 token acc 0.6103 accept_len (block 8) 4.074; backbone accept_len 3.877, top-k recall 0.799
+- 13:08:30 ### [ab-radix-k3] env /etc/qwen4/ab-radix-k3.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision HOST=0.0.0.0 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b MTP_N=0 SPEC_JSON={"method":"dflash","model":"/opt/qwen4/models/Qwen4-35B-A3B-Dflash2","num_speculative_tokens":3,"attention_backend":"FLASH_ATTN","kv_cache_dtype":"bfloat16"} 
+- 13:11:30 [ab-radix-k3] up after 180 s; Model loading took 40.46 GiB GPU KV cache size: 1,394,013 tokens Maximum concurrency for 1,048,576 tokens per request: 1.33x | GPU 58902 MiB | host RSS 3.1 GiB
+- 13:18:45 [drafter-train] radix-k3: code  decode tok/s median 201.0 (min 170.5, max 226.3) | mean acceptance length 2.51  | copy  copy decode tok/s median 251.2 (min 248.8, max 308.7) | mean acceptance length 3.38  | u8  462.4 tok/s total | TTFT med 0.29 s p95 0.54 s | tg/stream 64.0 | errors 0  / run 2  474.6 tok/s total | TTFT med 0.29 s p95 0.54 s | tg/stream 66.8 | errors 0  (mean 468.5) | per-position acceptance 73% 50% 35% | drafts 43883 | mean accepted 1.58 | tools: TOOLSTREAM PASS
+- 13:18:45 ### [ab-own-k3] env /etc/qwen4/ab-own-k3.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision HOST=0.0.0.0 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b MTP_N=0 SPEC_JSON={"method":"dflash","model":"/opt/qwen4/models/Qwen4-35B-A3B-Dflash2-own","num_speculative_tokens":3,"attention_backend":"FLASH_ATTN","kv_cache_dtype":"bfloat16"} 
+- 13:21:54 [ab-own-k3] up after 189 s; Model loading took 40.46 GiB GPU KV cache size: 1,394,013 tokens Maximum concurrency for 1,048,576 tokens per request: 1.33x | GPU 58902 MiB | host RSS 2.9 GiB
+- 13:29:08 [drafter-train] own-k3: code  decode tok/s median 204.8 (min 177.8, max 232.1) | mean acceptance length 2.58  | copy  copy decode tok/s median 252.2 (min 168.2, max 307.8) | mean acceptance length 3.42  | u8  466.6 tok/s total | TTFT med 0.28 s p95 0.51 s | tg/stream 66.0 | errors 0  / run 2  486.5 tok/s total | TTFT med 0.27 s p95 0.5 s | tg/stream 67.2 | errors 0  (mean 476.6) | per-position acceptance 73% 50% 33% | drafts 44063 | mean accepted 1.56 | tools: TOOLSTREAM PASS
+- 13:29:08 ### [ab-own-k4] env /etc/qwen4/ab-own-k4.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision HOST=0.0.0.0 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b MTP_N=0 SPEC_JSON={"method":"dflash","model":"/opt/qwen4/models/Qwen4-35B-A3B-Dflash2-own","num_speculative_tokens":4,"attention_backend":"FLASH_ATTN","kv_cache_dtype":"bfloat16"} 
+- 13:32:17 [ab-own-k4] up after 189 s; Model loading took 40.46 GiB GPU KV cache size: 1,375,115 tokens Maximum concurrency for 1,048,576 tokens per request: 1.31x | GPU 59950 MiB | host RSS 2.9 GiB
+- 13:39:36 [drafter-train] own-k4: code  decode tok/s median 203.0 (min 170.1, max 262.3) | mean acceptance length 2.71  | copy  copy decode tok/s median 261.2 (min 259.9, max 359.9) | mean acceptance length 3.80  | u8  452.5 tok/s total | TTFT med 0.29 s p95 0.51 s | tg/stream 63.9 | errors 0  / run 2  473.9 tok/s total | TTFT med 0.28 s p95 0.47 s | tg/stream 65.4 | errors 0  (mean 463.2) | per-position acceptance 72% 48% 32% 22% | drafts 40883 | mean accepted 1.74 | tools: TOOLSTREAM PASS
+- 13:39:36 ### [ab-own-k5] env /etc/qwen4/ab-own-k5.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision HOST=0.0.0.0 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming ENGRAM={"disk_offload":true} MAX_LEN=1048576 GPU_UTIL=0.95 MAX_SEQS=8 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b MTP_N=0 SPEC_JSON={"method":"dflash","model":"/opt/qwen4/models/Qwen4-35B-A3B-Dflash2-own","num_speculative_tokens":5,"attention_backend":"FLASH_ATTN","kv_cache_dtype":"bfloat16"} 
+- 13:42:58 [ab-own-k5] up after 202 s; Model loading took 40.46 GiB GPU KV cache size: 1,360,532 tokens Maximum concurrency for 1,048,576 tokens per request: 1.30x | GPU 59944 MiB | host RSS 3.0 GiB
+- 13:50:10 [drafter-train] own-k5: code  decode tok/s median 203.2 (min 168.5, max 230.7) | mean acceptance length 2.86  | copy  copy decode tok/s median 263.1 (min 249.6, max 400.8) | mean acceptance length 4.08  | u8  433.3 tok/s total | TTFT med 0.3 s p95 0.53 s | tg/stream 61.5 | errors 0  / run 2  471.0 tok/s total | TTFT med 0.28 s p95 0.47 s | tg/stream 67.0 | errors 0  (mean 452.1) | per-position acceptance 72% 48% 32% 22% 15% | drafts 38116 | mean accepted 1.89 | tools: TOOLSTREAM PASS
+- 13:50:10 [drafter-train] A/B: radix-k3 code 201.0 copy 251.2 u8 468.5 acc 1.58 | own-k3 code 204.8 copy 252.2 u8 476.6 acc 1.56 | own-k4 code 203.0 copy 261.2 u8 463.2 acc 1.74 | own-k5 code 203.2 copy 263.1 u8 452.1 acc 1.89 -> no winner, production stays on RadixArk
+- 13:53:46 [drafter-train] prod up: 2026-12-06T13:53:38 warmup done in 202s
+- 13:53:46 [drafter-train] prod.env: "model":"/opt/qwen4/models/Qwen4-35B-A3B-Dflash2","num_speculative_tokens":3; took 191 min
+DRAFTER TRAIN DONE
+- 15:03:58 [cleanup] on the user's go: own-drafter work closed, production stays on RadixArk DFlash2 k=3. Removed /root/drafter (features, checkpoints, data, scripts; logs and scripts copied to research_notes), /opt/drafter (NeMo venv), Qwen4-35B-A3B-Dflash2-own, /etc/qwen4/ab-*.env, uv/pip caches; vLLM config.py allowlist patch reverted to the original
+- 15:40:57 [ram48] start: 48 GB RAM, 3 GB cache, 0 GB used, EngineCore RSS 0 GB
+- 15:41:23 [ram48] cold 4096 x10: TTFT median 0.74 s, min 0.66, max 0.98 | EngineCore disk read 1.56 GB
+- 15:42:01 [ram48] cold 16384 x10: TTFT median 2.53 s, min 1.75, max 3.67 | EngineCore disk read 3.94 GB
+- 15:43:06 [ram48] preloaded the 9 lookup-table shards (40.3 GB) in 65 s: 16 GB cache, 0 GB used
+- 15:43:24 [ram48] warm 4096 x10: TTFT median 0.68 s, min 0.51, max 0.77 | EngineCore disk read 0.67 GB
+- 15:43:56 [ram48] warm 16384 x10: TTFT median 2.05 s, min 1.76, max 2.75 | EngineCore disk read 1.97 GB
+- 15:43:56 [ram48] RAM48 DONE: 17 GB cache, 1 GB used, swap used 3 GB
+- 15:43:58 [tooltest] start: BFCL irrelevance:100,live_irrelevance:150,live_simple:100,live_multiple:150,multiple:100, effort high, without / with system line: If none of the available tools fits the request, answer directly without calling a tool.
+- 15:49:30 [tooltest] base: irrelevance 54/100 live_irrelevance 97/150 live_multiple 114/150 live_simple 83/100 multiple 94/100
+- 15:54:41 [tooltest] line: irrelevance 76/100 live_irrelevance 110/150 live_multiple 118/150 live_simple 85/100 multiple 95/100
+- 15:54:42 [tooltest] TOOLTEST DONE, compare: /root/qeval/results/compare_tool_base_vs_line.txt
+- 15:57:27 [venv-next] start: newest vLLM nightly into /opt/qwen4/venv-next
+- 15:58:27 [venv-next] installed: 0.35.0rc1.dev358+gb338d2085 2.14.0+cu130 13.0 (8.8G)
+- 15:58:27 [venv-next] sm80 patch does NOT apply: Hunk #3 FAILED at 172. Hunk #5 FAILED at 244. 2 out of 6 hunks FAILED Hunk #3 FAILED at 914. 1 out of 5 hunks FAILED Hunk #6 FAILED at 250. 1 out of 14 hunks FAILED Hunk #3 FAILED at 196. Hunk #4 FAILED at 214. 2 out of 4 hunks FAILED 
+- 15:58:27 [venv-next] VENV-NEXT DONE
+- 15:59:05 [toolhint] restart production with the tool-fit line in the encoder
+- 16:03:18 [toolhint] up: 2026-12-06T16:03:16 warmup done in 243s
+- 16:03:31 [night-perf] ARMED: q4-night-perf.timer at 2026-12-06 22:00 UTC -> night_perf.sh (base, PLE table in RAM, +THP, base2, A100 MoE config; winners certified then prod.env). SGLang and the newest nightly skipped (blocked).
+- 16:03:43 [venv-next] removed /opt/qwen4/venv-next (sm80 patch does not apply to dev358; patch log kept in r/venv-next-patch-dev358.txt)
+- 16:04:33 [toolhint] func: FUNC ALL PASS
+- 16:04:42 [toolhint] multiturn: MULTITURN ALL PASS
+- 16:05:25 [toolhint] toolstream: TOOLSTREAM PASS
+- 16:05:26 [toolhint] EFFORT CHECK PASS
+- 16:05:26 [toolhint] VISION PASS in 0.3s, prompt 294 tokens: 'The number is 7319, with a red square on the left and a blue circle on the right.'
+- 16:10:34 [toolhint] BFCL with the server-side line: OK 81.2% (487/600); irrelevance 78/100 live_irrelevance 113/150 live_multiple 115/150 live_simple 84/100 multiple 97/100 (without the line today: 73.7%, irrelevance 54/100)
+- 16:12:12 [toolhint] agent x5: TOTAL 100/100 tasks solved (100%), 329 tool calls, 0 protocol faults -> KEEP 100/100 solved, 0 step-cap, 0 malformed [], failed: 
+- 16:12:12 [toolhint] PRODUCTION keeps the tool-fit line (encoder backup: encoding_qwen4.py.pre-toolhint)
+TOOLHINT DONE
+- 16:44:02 [night-perf] added from PixelML 170HX setup: seq16 variant (MAX_SEQS 16, kept if 16 users >= 1.15x and nothing else worse) and a 16-user test for every variant

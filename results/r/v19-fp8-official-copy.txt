@@ -1,0 +1,8 @@
+{"prompt": 2456, "gen": 2396, "ttft": 0.59, "tg": 212.7}
+{"prompt": 1589, "gen": 1531, "ttft": 0.36, "tg": 212.1}
+{"prompt": 2145, "gen": 2154, "ttft": 0.43, "tg": 202.4}
+{"prompt": 2456, "gen": 2396, "ttft": 0.19, "tg": 212.0}
+{"prompt": 1589, "gen": 1531, "ttft": 0.24, "tg": 212.4}
+{"prompt": 2145, "gen": 2174, "ttft": 0.29, "tg": 204.2}
+| v19-fp8-official | copy decode tok/s median 212.1 (min 202.4, max 212.7) | mean acceptance length 2.76 | 12182 tokens |
+COPY DONE

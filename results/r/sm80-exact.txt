@@ -1,0 +1,24 @@
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1514741 > 1048576). Running this sequence through the model will result in indexing errors
+{"size": 1024, "prompt": 1049, "ttft": 0.224, "pp": 4680, "gen": 256, "tg": 188.6}
+{"size": 1024, "prompt": 1050, "ttft": 0.266, "pp": 3949, "gen": 256, "tg": 188.8}
+{"size": 4096, "prompt": 4121, "ttft": 0.516, "pp": 7988, "gen": 256, "tg": 177.2}
+{"size": 4096, "prompt": 4122, "ttft": 0.669, "pp": 6158, "gen": 256, "tg": 171.0}
+{"size": 16384, "prompt": 16411, "ttft": 2.569, "pp": 6387, "gen": 256, "tg": 187.4}
+{"size": 16384, "prompt": 16412, "ttft": 2.586, "pp": 6347, "gen": 256, "tg": 179.9}
+{"size": 65536, "prompt": 65563, "ttft": 10.518, "pp": 6234, "gen": 256, "tg": 165.2}
+{"size": 65536, "prompt": 65563, "ttft": 8.595, "pp": 7628, "gen": 256, "tg": 187.1}
+{"size": 131072, "prompt": 131098, "ttft": 16.663, "pp": 7867, "gen": 256, "tg": 180.2}
+{"size": 131072, "prompt": 131112, "ttft": 19.586, "pp": 6694, "gen": 256, "tg": 180.8}
+{"size": 250000, "prompt": 250027, "ttft": 33.581, "pp": 7445, "gen": 256, "tg": 154.0}
+{"size": 250000, "prompt": 250058, "ttft": 33.761, "pp": 7407, "gen": 256, "tg": 172.9}
+
+| sm80 | prompt | TTFT (median) | prefill tok/s (median, min-max) | decode tok/s (median) |
+|---|---|---|---|---|
+| | 1,050 | 0.24 s | 4,314 (3,949-4,680) | 188.7 |
+| | 4,122 | 0.59 s | 7,073 (6,158-7,988) | 174.1 |
+| | 16,412 | 2.58 s | 6,367 (6,347-6,387) | 183.7 |
+| | 65,563 | 9.56 s | 6,931 (6,234-7,628) | 176.1 |
+| | 131,105 | 18.12 s | 7,280 (6,694-7,867) | 180.5 |
+| | 250,042 | 33.67 s | 7,426 (7,407-7,445) | 163.4 |
+EXACT DONE

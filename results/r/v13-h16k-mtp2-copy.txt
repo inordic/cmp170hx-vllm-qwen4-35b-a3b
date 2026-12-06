@@ -1,0 +1,8 @@
+{"prompt": 2456, "gen": 2396, "ttft": 0.73, "tg": 210.0}
+{"prompt": 1589, "gen": 1531, "ttft": 0.49, "tg": 210.4}
+{"prompt": 2145, "gen": 2166, "ttft": 0.53, "tg": 202.4}
+{"prompt": 2456, "gen": 2396, "ttft": 0.23, "tg": 205.0}
+{"prompt": 1589, "gen": 1531, "ttft": 0.26, "tg": 209.5}
+{"prompt": 2145, "gen": 2165, "ttft": 0.5, "tg": 200.4}
+| v13-h16k-mtp2 | copy decode tok/s median 207.2 (min 200.4, max 210.4) | mean acceptance length 2.76 | 12185 tokens |
+COPY DONE

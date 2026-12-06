@@ -1,0 +1,2 @@
+| dflash-k3 | u4-1024 | 4 users | 302.5 tok/s total | 109 req | TTFT med 0.32 s p95 0.59 s | tg/stream 89.7 | errors 0 |
+| dflash-k3 | u8-1024 | 8 users | 430.5 tok/s total | 155 req | TTFT med 0.33 s p95 0.67 s | tg/stream 62.0 | errors 0 |

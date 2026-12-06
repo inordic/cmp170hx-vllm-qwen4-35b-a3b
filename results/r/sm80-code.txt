@@ -1,0 +1,14 @@
+{"gen": 768, "tg": 170.6}
+{"gen": 768, "tg": 180.4}
+{"gen": 768, "tg": 181.6}
+{"gen": 768, "tg": 178.1}
+{"gen": 768, "tg": 192.3}
+{"gen": 768, "tg": 173.5}
+{"gen": 768, "tg": 176.7}
+{"gen": 768, "tg": 187.6}
+{"gen": 768, "tg": 183.4}
+{"gen": 768, "tg": 191.3}
+{"gen": 768, "tg": 188.1}
+{"gen": 768, "tg": 180.9}
+| sm80 | decode tok/s median 181.2 (min 170.6, max 192.3) | mean acceptance length 2.17 | 9216 tokens |
+DECODE DONE

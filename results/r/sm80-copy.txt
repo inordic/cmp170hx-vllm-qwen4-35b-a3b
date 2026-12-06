@@ -1,0 +1,8 @@
+{"prompt": 2456, "gen": 2396, "ttft": 0.35, "tg": 232.0}
+{"prompt": 1589, "gen": 1531, "ttft": 0.3, "tg": 233.3}
+{"prompt": 2145, "gen": 2180, "ttft": 0.3, "tg": 224.5}
+{"prompt": 2456, "gen": 2396, "ttft": 0.24, "tg": 232.4}
+{"prompt": 1589, "gen": 1531, "ttft": 0.25, "tg": 231.6}
+{"prompt": 2145, "gen": 2190, "ttft": 0.29, "tg": 222.7}
+| sm80 | copy decode tok/s median 231.8 (min 222.7, max 233.3) | mean acceptance length 2.76 | 12224 tokens |
+COPY DONE

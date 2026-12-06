@@ -1,0 +1,14 @@
+{"gen": 768, "tg": 146.1}
+{"gen": 768, "tg": 188.2}
+{"gen": 768, "tg": 194.3}
+{"gen": 768, "tg": 220.0}
+{"gen": 768, "tg": 236.5}
+{"gen": 768, "tg": 165.9}
+{"gen": 768, "tg": 185.3}
+{"gen": 768, "tg": 179.4}
+{"gen": 768, "tg": 235.1}
+{"gen": 768, "tg": 182.1}
+{"gen": 768, "tg": 232.8}
+{"gen": 768, "tg": 172.8}
+| dflash-fa2 | decode tok/s median 186.8 (min 146.1, max 236.5) | mean acceptance length 2.98 | 9216 tokens |
+DECODE DONE

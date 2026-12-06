@@ -1,0 +1,18 @@
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1514741 > 1048576). Running this sequence through the model will result in indexing errors
+{"size": 1024, "prompt": 1052, "ttft": 0.257, "pp": 4087, "gen": 256, "tg": 141.7}
+{"size": 1024, "prompt": 1053, "ttft": 0.299, "pp": 3524, "gen": 256, "tg": 145.3}
+{"size": 4096, "prompt": 4126, "ttft": 0.806, "pp": 5119, "gen": 256, "tg": 142.8}
+{"size": 4096, "prompt": 4125, "ttft": 0.764, "pp": 5400, "gen": 256, "tg": 142.9}
+{"size": 16384, "prompt": 16414, "ttft": 2.668, "pp": 6153, "gen": 256, "tg": 149.1}
+{"size": 16384, "prompt": 16415, "ttft": 2.345, "pp": 7001, "gen": 256, "tg": 140.9}
+{"size": 65536, "prompt": 66003, "ttft": 21.772, "pp": 3032, "gen": 256, "tg": 145.7}
+{"size": 65536, "prompt": 65692, "ttft": 13.582, "pp": 4837, "gen": 256, "tg": 143.8}
+
+| v11-h32k | prompt | TTFT (median) | prefill tok/s (median, min-max) | decode tok/s (median) |
+|---|---|---|---|---|
+| | 1,052 | 0.28 s | 3,806 (3,524-4,087) | 143.5 |
+| | 4,126 | 0.79 s | 5,260 (5,119-5,400) | 142.9 |
+| | 16,414 | 2.51 s | 6,577 (6,153-7,001) | 145.0 |
+| | 65,848 | 17.68 s | 3,934 (3,032-4,837) | 144.8 |
+EXACT DONE

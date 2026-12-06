@@ -1,0 +1,9 @@
+[math] '391' in 0.1s, reasoning 14 chars, 17 tok -> PASS
+[tool] [('get_weather', '{"city": "Piteå"}')] in 0.4s -> PASS
+[needle 33,636 tok @ 10%] '890113' in 3.8s -> PASS
+[needle 35,986 tok @ 50%] '330364' in 4.4s -> PASS
+[needle 27,839 tok @ 90%] '938295' in 3.4s -> PASS
+[needle 124,421 tok @ 10%] '809179' in 15.9s -> PASS
+[needle 132,110 tok @ 50%] '875680' in 18.2s -> PASS
+[needle 135,609 tok @ 90%] '655093' in 16.8s -> PASS
+FUNC ALL PASS

@@ -1,0 +1,2 @@
+| v8-humming-8k | u4-1024 | 4 users | 266.7 tok/s total | 96 req | TTFT med 0.35 s p95 0.55 s | tg/stream 76.8 | errors 0 |
+| v8-humming-8k | u8-1024 | 8 users | 354.8 tok/s total | 129 req | TTFT med 0.37 s p95 0.65 s | tg/stream 51.2 | errors 0 |

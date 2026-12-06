@@ -1,0 +1,11 @@
+[Unit]
+Description=Point qwen4-server at the production config at boot (a test interrupted by a reboot must not stay active)
+Before=qwen4-server.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/ln -sfn /etc/qwen4/prod.env /etc/qwen4/active.env
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

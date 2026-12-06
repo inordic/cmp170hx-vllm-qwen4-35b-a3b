@@ -1,0 +1,14 @@
+{"gen": 768, "tg": 154.0}
+{"gen": 768, "tg": 180.3}
+{"gen": 768, "tg": 174.3}
+{"gen": 768, "tg": 170.6}
+{"gen": 768, "tg": 169.2}
+{"gen": 768, "tg": 156.4}
+{"gen": 768, "tg": 154.3}
+{"gen": 768, "tg": 181.0}
+{"gen": 768, "tg": 175.0}
+{"gen": 768, "tg": 153.5}
+{"gen": 768, "tg": 173.2}
+{"gen": 768, "tg": 152.3}
+| v20-fp8ple | decode tok/s median 169.9 (min 152.3, max 181.0) | mean acceptance length 2.24 | 9216 tokens |
+DECODE DONE

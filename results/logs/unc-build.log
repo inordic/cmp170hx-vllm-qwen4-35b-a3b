@@ -1,0 +1,146 @@
+08:57:47 verify L35 35.self_attn.o_proj.weight: shape (2048, 4096) equal=True
+08:57:49 verify L35 35.mlp.shared_expert.down_proj.weight: shape (2048, 512) equal=True
+08:58:01 verify L35 experts: OU (256, 2048, 512) torch.bfloat16; base scale dtype torch.float32
+08:58:01   variant scale=torch.bfloat16 div=127.5 calc=bf16: int8 equal 90.614235%, scale equal 0.0000%
+08:58:01   variant scale=torch.bfloat16 div=127.5 calc=f32: int8 equal 92.318821%, scale equal 0.0000%
+08:58:01   variant scale=torch.bfloat16 div=127.0 calc=bf16: int8 equal 91.008347%, scale equal 0.1831%
+08:58:01   variant scale=torch.bfloat16 div=127.0 calc=f32: int8 equal 94.196332%, scale equal 0.1831%
+08:58:01   variant scale=torch.float32 div=127.5 calc=bf16: int8 equal 90.614235%, scale equal 0.0000%
+08:58:01   variant scale=torch.float32 div=127.5 calc=f32: int8 equal 88.239568%, scale equal 0.0000%
+08:58:01   variant scale=torch.float32 div=127.0 calc=bf16: int8 equal 91.008347%, scale equal 0.1831%
+08:58:02   variant scale=torch.float32 div=127.0 calc=f32: int8 equal 98.917025%, scale equal 93.2465%
+08:58:02 best variant (torch.float32, 127.0, 'f32'): int8 98.917025%, scale 93.2465%
+08:59:09 verify L35 35.self_attn.o_proj.weight: shape (2048, 4096) equal=True
+08:59:10 verify L35 35.mlp.shared_expert.down_proj.weight: shape (2048, 512) equal=True
+08:59:11 verify L35 experts: OU (256, 2048, 512) torch.bfloat16; base scale dtype torch.float32
+08:59:12   variant grid=(1.0, 0.98) form=amax*r/127: int8 equal 90.961583%, scale equal 79.0314%
+08:59:12   variant grid=(1.0, 0.98) form=amax/127*r: int8 equal 90.961583%, scale equal 78.2806%
+08:59:13   variant grid=(1.0, 0.98, 0.96, 0.94, 0.92, 0.9, 0.88, 0.86, 0.84, 0.82, 0.8) form=amax*r/127: int8 equal 90.961583%, scale equal 79.0314%
+08:59:14   variant grid=(1.0, 0.98, 0.96, 0.94, 0.92, 0.9, 0.88, 0.86, 0.84, 0.82, 0.8) form=amax/127*r: int8 equal 90.961583%, scale equal 78.2806%
+08:59:14   variant grid=(1.0, 0.99, 0.98, 0.97, 0.96, 0.95, 0.94, 0.93, 0.92, 0.91, 0.9) form=amax*r/127: int8 equal 83.073275%, scale equal 45.7588%
+08:59:15   variant grid=(1.0, 0.99, 0.98, 0.97, 0.96, 0.95, 0.94, 0.93, 0.92, 0.91, 0.9) form=amax/127*r: int8 equal 83.073024%, scale equal 45.4208%
+08:59:15 best variant ((1.0, 0.98), 'amax*r/127'): int8 90.961583%, scale 79.0314%
+09:00:41 quantizer: MSE grid (1.0, 0.98), weight error 0.008196 vs Beling86 0.008223 on layer 35
+09:00:50   L8 out_proj: rel change 0.0485, rank-2 part 0.0485, residual 0.00165
+09:00:50   L8 down_proj: rel change 0.0498, rank-2 part 0.0498, residual 0.00165
+09:01:04   L8 experts INT8 requantized, max rel change vs base (sampled) 0.0582
+09:01:04 L8 done: 514 tensors in 21s
+09:01:10   L9 out_proj: rel change 0.0469, rank-2 part 0.0469, residual 0.00165
+09:01:11   L9 down_proj: rel change 0.0478, rank-2 part 0.0478, residual 0.00164
+09:01:23   L9 experts INT8 requantized, max rel change vs base (sampled) 0.0673
+09:01:24 L9 done: 514 tensors in 19s
+09:01:28   L10 out_proj: rel change 0.0509, rank-2 part 0.0509, residual 0.00165
+09:01:29   L10 down_proj: rel change 0.0488, rank-2 part 0.0488, residual 0.00164
+09:01:42   L10 experts INT8 requantized, max rel change vs base (sampled) 0.0671
+09:01:42 L10 done: 514 tensors in 18s
+09:01:47   L11 o_proj: rel change 0.0484, rank-2 part 0.0484, residual 0.00165
+09:01:48   L11 down_proj: rel change 0.0456, rank-2 part 0.0456, residual 0.00164
+09:02:01   L11 experts INT8 requantized, max rel change vs base (sampled) 0.0576
+09:02:01 L11 done: 514 tensors in 19s
+09:02:08   L12 out_proj: rel change 0.0505, rank-2 part 0.0505, residual 0.00165
+09:02:09   L12 down_proj: rel change 0.0450, rank-2 part 0.0450, residual 0.00165
+09:02:21   L12 experts INT8 requantized, max rel change vs base (sampled) 0.0516
+09:02:21 L12 done: 514 tensors in 20s
+09:02:26   L13 out_proj: rel change 0.0479, rank-2 part 0.0479, residual 0.00165
+09:02:26   L13 down_proj: rel change 0.0483, rank-2 part 0.0483, residual 0.00164
+09:02:39   L13 experts INT8 requantized, max rel change vs base (sampled) 0.0509
+09:02:40 L13 done: 514 tensors in 18s
+09:02:46   L14 out_proj: rel change 0.0491, rank-2 part 0.0491, residual 0.00163
+09:02:46   L14 down_proj: rel change 0.0547, rank-2 part 0.0547, residual 0.00162
+09:03:00   L14 experts INT8 requantized, max rel change vs base (sampled) 0.0614
+09:03:00 L14 done: 514 tensors in 21s
+09:03:06   L15 o_proj: rel change 0.0449, rank-2 part 0.0450, residual 0.00163
+09:03:07   L15 down_proj: rel change 0.0495, rank-2 part 0.0495, residual 0.00165
+09:03:23   L15 experts INT8 requantized, max rel change vs base (sampled) 0.0579
+09:03:23 L15 done: 514 tensors in 23s
+09:03:29   L16 out_proj: rel change 0.0508, rank-2 part 0.0508, residual 0.00165
+09:03:30   L16 down_proj: rel change 0.0438, rank-2 part 0.0437, residual 0.00164
+09:03:45   L16 experts INT8 requantized, max rel change vs base (sampled) 0.0611
+09:03:45 L16 done: 514 tensors in 22s
+09:03:52   L17 out_proj: rel change 0.0482, rank-2 part 0.0482, residual 0.00165
+09:03:53   L17 down_proj: rel change 0.0431, rank-2 part 0.0431, residual 0.00164
+09:04:09   L17 experts INT8 requantized, max rel change vs base (sampled) 0.0535
+09:04:09 L17 done: 514 tensors in 24s
+09:04:14   L18 out_proj: rel change 0.0502, rank-2 part 0.0503, residual 0.00163
+09:04:15   L18 down_proj: rel change 0.0489, rank-2 part 0.0489, residual 0.00164
+09:04:30   L18 experts INT8 requantized, max rel change vs base (sampled) 0.0489
+09:04:30 L18 done: 514 tensors in 21s
+09:04:36   L19 o_proj: rel change 0.0474, rank-2 part 0.0474, residual 0.00165
+09:04:36   L19 down_proj: rel change 0.0498, rank-2 part 0.0498, residual 0.00165
+09:04:50   L19 experts INT8 requantized, max rel change vs base (sampled) 0.0621
+09:04:50 L19 done: 514 tensors in 20s
+09:04:55   L20 out_proj: rel change 0.0518, rank-2 part 0.0518, residual 0.00165
+09:04:56   L20 down_proj: rel change 0.0483, rank-2 part 0.0483, residual 0.00165
+09:05:08   L20 experts INT8 requantized, max rel change vs base (sampled) 0.0604
+09:05:09 L20 done: 514 tensors in 19s
+09:05:14   L21 out_proj: rel change 0.0494, rank-2 part 0.0495, residual 0.00165
+09:05:14   L21 down_proj: rel change 0.0496, rank-2 part 0.0496, residual 0.00165
+09:05:29   L21 experts INT8 requantized, max rel change vs base (sampled) 0.0519
+09:05:29 L21 done: 514 tensors in 20s
+09:05:35   L22 out_proj: rel change 0.0479, rank-2 part 0.0479, residual 0.00164
+09:05:35   L22 down_proj: rel change 0.0533, rank-2 part 0.0533, residual 0.00164
+09:06:46   L22 out_proj: rel change 0.0479, rank-2 part 0.0479, residual 0.00164
+09:06:48   L22 down_proj: rel change 0.0533, rank-2 part 0.0533, residual 0.00164
+09:07:00   L22 expert 0: rel change 0.0464, rank-2 part 0.0464, residual 0.00165
+09:07:00   L22 expert 97: rel change 0.0462, rank-2 part 0.0462, residual 0.00165
+09:07:00   L22 expert 255: rel change 0.0500, rank-2 part 0.0500, residual 0.00165
+09:07:00   L22 experts kept BF16 (hot layer)
+09:07:05 L22 done: 3 tensors in 25s
+09:07:11   L23 o_proj: rel change 0.0447, rank-2 part 0.0447, residual 0.00163
+09:07:11   L23 down_proj: rel change 0.0542, rank-2 part 0.0542, residual 0.00165
+09:07:24   L23 experts INT8 requantized, max rel change vs base (sampled) 0.0533
+09:07:25 L23 done: 514 tensors in 19s
+09:07:30   L24 out_proj: rel change 0.0494, rank-2 part 0.0495, residual 0.00165
+09:07:31   L24 down_proj: rel change 0.0549, rank-2 part 0.0549, residual 0.00165
+09:07:44   L24 experts INT8 requantized, max rel change vs base (sampled) 0.0522
+09:07:44 L24 done: 514 tensors in 19s
+09:07:49   L25 out_proj: rel change 0.0473, rank-2 part 0.0473, residual 0.00162
+09:07:49   L25 down_proj: rel change 0.0498, rank-2 part 0.0498, residual 0.00164
+09:08:03   L25 experts INT8 requantized, max rel change vs base (sampled) 0.0565
+09:08:03 L25 done: 514 tensors in 19s
+09:08:07   L26 out_proj: rel change 0.0476, rank-2 part 0.0476, residual 0.00165
+09:08:08   L26 down_proj: rel change 0.0527, rank-2 part 0.0527, residual 0.00164
+09:08:21   L26 experts INT8 requantized, max rel change vs base (sampled) 0.0494
+09:08:21 L26 done: 514 tensors in 18s
+09:08:26   L27 o_proj: rel change 0.0458, rank-2 part 0.0458, residual 0.00165
+09:08:26   L27 down_proj: rel change 0.0491, rank-2 part 0.0491, residual 0.00164
+09:08:40   L27 experts INT8 requantized, max rel change vs base (sampled) 0.0497
+09:08:41 L27 done: 514 tensors in 19s
+09:08:45   L28 out_proj: rel change 0.0479, rank-2 part 0.0479, residual 0.00165
+09:08:46   L28 down_proj: rel change 0.0490, rank-2 part 0.0490, residual 0.00165
+09:08:59   L28 experts INT8 requantized, max rel change vs base (sampled) 0.0567
+09:08:59 L28 done: 514 tensors in 19s
+09:09:04   L29 out_proj: rel change 0.0443, rank-2 part 0.0443, residual 0.00164
+09:09:05   L29 down_proj: rel change 0.0505, rank-2 part 0.0505, residual 0.00165
+09:09:18   L29 experts INT8 requantized, max rel change vs base (sampled) 0.0489
+09:09:18 L29 done: 514 tensors in 18s
+09:09:22   L30 out_proj: rel change 0.0486, rank-2 part 0.0486, residual 0.00165
+09:09:23   L30 down_proj: rel change 0.0493, rank-2 part 0.0493, residual 0.00165
+09:09:36   L30 experts INT8 requantized, max rel change vs base (sampled) 0.0494
+09:09:37 L30 done: 514 tensors in 19s
+09:09:42   L31 o_proj: rel change 0.0444, rank-2 part 0.0444, residual 0.00163
+09:09:43   L31 down_proj: rel change 0.0512, rank-2 part 0.0512, residual 0.00165
+09:09:57   L31 experts INT8 requantized, max rel change vs base (sampled) 0.0473
+09:09:58 L31 done: 514 tensors in 21s
+09:10:03   L32 out_proj: rel change 0.0454, rank-2 part 0.0455, residual 0.00165
+09:10:04   L32 down_proj: rel change 0.0508, rank-2 part 0.0508, residual 0.00165
+09:10:17   L32 experts INT8 requantized, max rel change vs base (sampled) 0.0494
+09:10:17 L32 done: 514 tensors in 20s
+09:10:22   L33 out_proj: rel change 0.0494, rank-2 part 0.0494, residual 0.00164
+09:10:23   L33 down_proj: rel change 0.0462, rank-2 part 0.0462, residual 0.00163
+09:10:38   L33 experts INT8 requantized, max rel change vs base (sampled) 0.0503
+09:10:38 L33 done: 514 tensors in 21s
+09:10:38 PHASE edits DONE
+09:10:41 replacement tensors: 12853
+09:10:41 shards to rewrite: ['model-00003-of-00020.safetensors', 'model-00004-of-00020.safetensors', 'model-00005-of-00020.safetensors', 'model-00006-of-00020.safetensors', 'model-00007-of-00020.safetensors', 'model-00008-of-00020.safetensors']
+09:10:50   wrote model-00003-of-00020.safetensors: 1110 tensors replaced (4.80 GB)
+09:11:13   wrote model-00004-of-00020.safetensors: 2772 tensors replaced (4.80 GB)
+09:11:38   wrote model-00005-of-00020.safetensors: 2764 tensors replaced (4.80 GB)
+09:12:12   wrote model-00006-of-00020.safetensors: 1747 tensors replaced (4.80 GB)
+09:12:34   wrote model-00007-of-00020.safetensors: 2766 tensors replaced (4.80 GB)
+09:12:59   wrote model-00008-of-00020.safetensors: 1694 tensors replaced (4.80 GB)
+09:12:59 all 12853 replacements written
+09:12:59 PHASE shards DONE
+09:13:03 assembled /opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc and /opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision; vision dir links 6 rewritten shards
+09:13:03 PHASE assemble DONE
+UNC BUILD DONE

@@ -1,0 +1,2 @@
+| final | u4-1024 | 4 users | 294.3 tok/s total | 105 req | TTFT med 0.31 s p95 0.45 s | tg/stream 83.0 | errors 0 |
+| final | u8-1024 | 8 users | 389.3 tok/s total | 141 req | TTFT med 0.32 s p95 0.55 s | tg/stream 54.6 | errors 0 |

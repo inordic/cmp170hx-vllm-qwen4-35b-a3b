@@ -1,0 +1,2 @@
+| v18-1m-vision | u4-1024 | 4 users | 293.5 tok/s total | 106 req | TTFT med 0.3 s p95 0.52 s | tg/stream 85.2 | errors 0 |
+| v18-1m-vision | u8-1024 | 8 users | 407.9 tok/s total | 147 req | TTFT med 0.32 s p95 0.63 s | tg/stream 56.3 | errors 0 |

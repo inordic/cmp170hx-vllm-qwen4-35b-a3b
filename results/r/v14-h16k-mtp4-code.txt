@@ -1,0 +1,14 @@
+{"gen": 768, "tg": 132.8}
+{"gen": 768, "tg": 139.7}
+{"gen": 768, "tg": 141.4}
+{"gen": 768, "tg": 134.6}
+{"gen": 768, "tg": 150.9}
+{"gen": 768, "tg": 123.3}
+{"gen": 768, "tg": 138.3}
+{"gen": 768, "tg": 166.6}
+{"gen": 768, "tg": 149.6}
+{"gen": 768, "tg": 145.4}
+{"gen": 768, "tg": 150.9}
+{"gen": 768, "tg": 125.1}
+| v14-h16k-mtp4 | decode tok/s median 140.6 (min 123.3, max 166.6) | mean acceptance length 2.40 | 9216 tokens |
+DECODE DONE

@@ -1,0 +1,8 @@
+{"prompt": 2456, "gen": 2396, "ttft": 0.42, "tg": 209.5}
+{"prompt": 1589, "gen": 1531, "ttft": 0.32, "tg": 208.2}
+{"prompt": 2145, "gen": 2159, "ttft": 0.33, "tg": 200.8}
+{"prompt": 2456, "gen": 2396, "ttft": 0.23, "tg": 210.4}
+{"prompt": 1589, "gen": 1531, "ttft": 0.26, "tg": 209.8}
+{"prompt": 2145, "gen": 2156, "ttft": 0.3, "tg": 201.8}
+| final | copy decode tok/s median 208.8 (min 200.8, max 210.4) | mean acceptance length 2.77 | 12169 tokens |
+COPY DONE

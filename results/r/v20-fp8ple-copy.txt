@@ -1,0 +1,8 @@
+{"prompt": 2456, "gen": 2396, "ttft": 0.34, "tg": 207.8}
+{"prompt": 1589, "gen": 1531, "ttft": 0.28, "tg": 211.8}
+{"prompt": 2145, "gen": 2171, "ttft": 0.4, "tg": 201.3}
+{"prompt": 2456, "gen": 2396, "ttft": 0.19, "tg": 209.7}
+{"prompt": 1589, "gen": 1531, "ttft": 0.22, "tg": 209.5}
+{"prompt": 2145, "gen": 109, "ttft": 0.29, "tg": 119.0}
+| v20-fp8ple | copy decode tok/s median 208.7 (min 119.0, max 211.8) | mean acceptance length 2.77 | 10134 tokens |
+COPY DONE

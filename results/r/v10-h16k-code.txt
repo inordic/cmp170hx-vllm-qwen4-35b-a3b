@@ -1,0 +1,14 @@
+{"gen": 768, "tg": 146.7}
+{"gen": 768, "tg": 161.9}
+{"gen": 768, "tg": 156.0}
+{"gen": 768, "tg": 144.6}
+{"gen": 768, "tg": 149.0}
+{"gen": 768, "tg": 142.0}
+{"gen": 768, "tg": 145.3}
+{"gen": 768, "tg": 172.5}
+{"gen": 768, "tg": 155.7}
+{"gen": 768, "tg": 151.3}
+{"gen": 768, "tg": 157.9}
+{"gen": 768, "tg": 142.7}
+| v10-h16k | decode tok/s median 150.2 (min 142.0, max 172.5) | mean acceptance length 2.35 | 9216 tokens |
+DECODE DONE

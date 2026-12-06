@@ -1,0 +1,43 @@
+checking file vllm/model_executor/kernels/linear/cute_dsl/_skinny_gemm.py
+checking file vllm/model_executor/models/config.py
+Hunk #1 succeeded at 1664 (offset 31 lines).
+checking file vllm/model_executor/models/qwen3_dflash2.py
+checking file vllm/models/qwen4_exp/nvidia/hyperconnection.py
+Hunk #3 FAILED at 172.
+Hunk #4 succeeded at 195 (offset 1 line).
+Hunk #5 FAILED at 244.
+Hunk #6 succeeded at 272 with fuzz 2 (offset 11 lines).
+2 out of 6 hunks FAILED
+checking file vllm/models/qwen4_exp/nvidia/low_latency_gemm.py
+Hunk #1 succeeded at 24 (offset 2 lines).
+Hunk #2 succeeded at 1307 with fuzz 2 (offset 441 lines).
+Hunk #3 FAILED at 914.
+Hunk #4 succeeded at 1403 (offset 462 lines).
+Hunk #5 succeeded at 1523 (offset 463 lines).
+1 out of 5 hunks FAILED
+checking file vllm/models/qwen4_exp/nvidia/model.py
+Hunk #6 FAILED at 250.
+Hunk #7 succeeded at 289 (offset 1 line).
+Hunk #8 succeeded at 416 (offset 1 line).
+Hunk #9 succeeded at 450 (offset 1 line).
+Hunk #10 succeeded at 537 (offset 1 line).
+Hunk #11 succeeded at 717 (offset 1 line).
+Hunk #12 succeeded at 737 (offset 1 line).
+Hunk #13 succeeded at 809 (offset 1 line).
+Hunk #14 succeeded at 867 (offset 1 line).
+1 out of 14 hunks FAILED
+checking file vllm/models/qwen4_exp/nvidia/ops/cute_dsl/_hc_down_silu_fma.py
+checking file vllm/models/qwen4_exp/nvidia/ops/cute_dsl/hc_down_silu.py
+Hunk #3 FAILED at 196.
+Hunk #4 FAILED at 214.
+2 out of 4 hunks FAILED
+checking file vllm/models/qwen4_exp/nvidia/ops/hc.py
+Hunk #1 succeeded at 375 (offset 2 lines).
+Hunk #2 succeeded at 399 (offset 2 lines).
+Hunk #3 succeeded at 652 (offset -1 lines).
+checking file vllm/models/qwen4_exp/nvidia/ops/qsa.py
+Hunk #1 succeeded at 653 (offset -2 lines).
+Hunk #2 succeeded at 700 (offset -2 lines).
+Hunk #3 succeeded at 738 (offset -2 lines).
+Hunk #4 succeeded at 866 (offset -2 lines).
+Hunk #5 succeeded at 907 (offset -2 lines).

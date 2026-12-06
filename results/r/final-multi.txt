@@ -1,0 +1,12 @@
+conv 0 turn 1: prompt 21,883 tok, TTFT  3.04s, total   3.1s, answer '444682' -> PASS
+conv 0 turn 2: prompt 21,915 tok, TTFT  0.19s, total   0.3s, answer '160619' -> PASS
+conv 0 turn 3: prompt 21,948 tok, TTFT  0.20s, total   0.4s, answer '455660' -> PASS
+conv 0 turn 4: prompt 21,980 tok, TTFT  0.19s, total   0.3s, answer '420604' -> PASS
+conv 0 turn 5: prompt 22,012 tok, TTFT  0.19s, total   0.4s, answer '118942' -> PASS
+conv 1 turn 1: prompt 21,017 tok, TTFT  3.41s, total   3.9s, answer '902331' -> PASS
+conv 1 turn 2: prompt 21,049 tok, TTFT  0.27s, total   0.4s, answer '183243' -> PASS
+conv 1 turn 3: prompt 21,082 tok, TTFT  0.25s, total   0.4s, answer '467676' -> PASS
+conv 1 turn 4: prompt 21,114 tok, TTFT  0.24s, total   0.4s, answer '477661' -> PASS
+conv 1 turn 5: prompt 21,146 tok, TTFT  0.25s, total   0.4s, answer '419384' -> PASS
+prefix cache: 165,376 of 215,146 queried tokens were hits (77%)
+MULTITURN ALL PASS

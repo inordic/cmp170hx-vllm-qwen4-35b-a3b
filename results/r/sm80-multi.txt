@@ -1,0 +1,12 @@
+conv 0 turn 1: prompt 17,432 tok, TTFT  2.41s, total   2.5s, answer '706931' -> PASS
+conv 0 turn 2: prompt 17,464 tok, TTFT  0.20s, total   0.3s, answer '353985' -> PASS
+conv 0 turn 3: prompt 17,497 tok, TTFT  0.20s, total   0.4s, answer '639969' -> PASS
+conv 0 turn 4: prompt 17,529 tok, TTFT  0.20s, total   0.3s, answer '366278' -> PASS
+conv 0 turn 5: prompt 17,561 tok, TTFT  0.19s, total   0.3s, answer '641801' -> PASS
+conv 1 turn 1: prompt 17,612 tok, TTFT  2.08s, total   2.2s, answer '602523' -> PASS
+conv 1 turn 2: prompt 17,644 tok, TTFT  0.20s, total   0.3s, answer '952524' -> PASS
+conv 1 turn 3: prompt 17,677 tok, TTFT  0.20s, total   0.3s, answer '838328' -> PASS
+conv 1 turn 4: prompt 17,709 tok, TTFT  0.19s, total   0.3s, answer '472415' -> PASS
+conv 1 turn 5: prompt 17,741 tok, TTFT  0.18s, total   0.3s, answer '667436' -> PASS
+prefix cache: 139,264 of 175,866 queried tokens were hits (79%)
+MULTITURN ALL PASS

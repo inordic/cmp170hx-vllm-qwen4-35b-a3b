@@ -1,0 +1,21 @@
+W1206 11:07:23.227000 1789464 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1206 11:07:23.272000 1789464 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+1771 train samples, 149 eval samples (left out < 16 anchors: train 8, eval 1)
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'use_fope'}
+training 221 optimizer steps (run step 0 -> 221 of 1327) x 8 samples, lr 0.0001, anchors 256
+step 20/1327 loss 3.4481 accept_len 3.754 gnorm 1.584 lr 5.38e-05 10,558 tok/s mem 15.5 GiB
+step 40/1327 loss 3.0467 accept_len 3.984 gnorm 0.948 lr 9.98e-05 12,349 tok/s mem 15.5 GiB
+step 60/1327 loss 2.7675 accept_len 4.228 gnorm 0.671 lr 9.95e-05 13,256 tok/s mem 15.5 GiB
+step 80/1327 loss 3.0262 accept_len 4.000 gnorm 0.663 lr 9.92e-05 10,920 tok/s mem 15.5 GiB
+step 100/1327 loss 3.0917 accept_len 3.967 gnorm 0.739 lr 9.87e-05 12,020 tok/s mem 15.5 GiB
+step 120/1327 loss 3.0021 accept_len 4.008 gnorm 0.811 lr 9.82e-05 12,331 tok/s mem 15.5 GiB
+step 140/1327 loss 2.9583 accept_len 4.083 gnorm 0.631 lr 9.76e-05 13,177 tok/s mem 15.5 GiB
+EVAL step 150: loss 2.8910 token acc 0.6041 accept_len (block 8) 4.023; backbone accept_len 3.829, top-k recall 0.793
+saved /root/drafter/ckpt-n1 at step 150: model + train state (best holdout so far)
+step 160/1327 loss 2.9344 accept_len 4.070 gnorm 0.562 lr 9.68e-05 4,706 tok/s mem 15.5 GiB
+step 180/1327 loss 3.1085 accept_len 3.932 gnorm 0.588 lr 9.60e-05 12,553 tok/s mem 15.5 GiB
+step 200/1327 loss 3.0838 accept_len 3.923 gnorm 0.602 lr 9.50e-05 10,804 tok/s mem 15.5 GiB
+step 220/1327 loss 2.9539 accept_len 4.059 gnorm 0.831 lr 9.40e-05 13,377 tok/s mem 15.5 GiB
+EVAL step 221: loss 2.8651 token acc 0.6058 accept_len (block 8) 4.054; backbone accept_len 3.867, top-k recall 0.794
+saved /root/drafter/ckpt-n1 at step 221: model + train state (best holdout so far)
+TRAIN DONE step 221/1327 (skipped 0 samples in training)

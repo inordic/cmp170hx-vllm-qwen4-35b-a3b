@@ -1,0 +1,2 @@
+| v19-fp8-official | u4-1024 | 4 users | 314.2 tok/s total | 113 req | TTFT med 0.29 s p95 0.52 s | tg/stream 88.8 | errors 0 |
+| v19-fp8-official | u8-1024 | 8 users | 431.2 tok/s total | 154 req | TTFT med 0.3 s p95 0.57 s | tg/stream 59.4 | errors 0 |

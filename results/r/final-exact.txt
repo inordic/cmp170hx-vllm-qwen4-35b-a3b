@@ -1,0 +1,24 @@
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1514741 > 1048576). Running this sequence through the model will result in indexing errors
+{"size": 1024, "prompt": 1047, "ttft": 0.215, "pp": 4877, "gen": 256, "tg": 155.5}
+{"size": 1024, "prompt": 1047, "ttft": 0.291, "pp": 3603, "gen": 256, "tg": 171.7}
+{"size": 4096, "prompt": 4119, "ttft": 0.659, "pp": 6252, "gen": 256, "tg": 153.8}
+{"size": 4096, "prompt": 4120, "ttft": 0.649, "pp": 6351, "gen": 256, "tg": 163.0}
+{"size": 16384, "prompt": 16407, "ttft": 2.499, "pp": 6567, "gen": 256, "tg": 174.8}
+{"size": 16384, "prompt": 16409, "ttft": 1.82, "pp": 9017, "gen": 256, "tg": 155.9}
+{"size": 65536, "prompt": 65561, "ttft": 9.456, "pp": 6933, "gen": 256, "tg": 169.6}
+{"size": 65536, "prompt": 65559, "ttft": 8.411, "pp": 7795, "gen": 256, "tg": 157.1}
+{"size": 131072, "prompt": 131099, "ttft": 16.094, "pp": 8146, "gen": 256, "tg": 159.8}
+{"size": 131072, "prompt": 131224, "ttft": 24.577, "pp": 5339, "gen": 256, "tg": 148.9}
+{"size": 250000, "prompt": 250026, "ttft": 36.539, "pp": 6843, "gen": 256, "tg": 150.0}
+{"size": 250000, "prompt": 250025, "ttft": 37.774, "pp": 6619, "gen": 256, "tg": 137.3}
+
+| final | prompt | TTFT (median) | prefill tok/s (median, min-max) | decode tok/s (median) |
+|---|---|---|---|---|
+| | 1,047 | 0.25 s | 4,240 (3,603-4,877) | 163.6 |
+| | 4,120 | 0.65 s | 6,302 (6,252-6,351) | 158.4 |
+| | 16,408 | 2.16 s | 7,792 (6,567-9,017) | 165.4 |
+| | 65,560 | 8.93 s | 7,364 (6,933-7,795) | 163.3 |
+| | 131,162 | 20.34 s | 6,742 (5,339-8,146) | 154.4 |
+| | 250,026 | 37.16 s | 6,731 (6,619-6,843) | 143.7 |
+EXACT DONE

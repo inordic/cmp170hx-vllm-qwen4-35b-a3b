@@ -1,0 +1,34 @@
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1514741 > 1048576). Running this sequence through the model will result in indexing errors
+{"size": 4096, "prompt": 4124, "ttft": 0.666, "pp": 6191, "gen": 16, "tg": 257.7}
+{"size": 4096, "prompt": 4124, "ttft": 0.675, "pp": 6113, "gen": 16, "tg": 139.8}
+{"size": 4096, "prompt": 4126, "ttft": 0.505, "pp": 8175, "gen": 16, "tg": 249.9}
+{"size": 4096, "prompt": 4123, "ttft": 0.697, "pp": 5915, "gen": 16, "tg": 205.7}
+{"size": 4096, "prompt": 4123, "ttft": 0.772, "pp": 5340, "gen": 16, "tg": 252.3}
+{"size": 4096, "prompt": 4123, "ttft": 0.581, "pp": 7100, "gen": 16, "tg": 184.4}
+{"size": 4096, "prompt": 4122, "ttft": 0.671, "pp": 6139, "gen": 16, "tg": 255.9}
+{"size": 4096, "prompt": 4123, "ttft": 0.765, "pp": 5388, "gen": 16, "tg": 218.8}
+{"size": 4096, "prompt": 4123, "ttft": 0.692, "pp": 5961, "gen": 16, "tg": 221.4}
+{"size": 4096, "prompt": 4124, "ttft": 0.723, "pp": 5701, "gen": 16, "tg": 181.3}
+
+| ram48-warm | prompt | TTFT (median) | prefill tok/s (median, min-max) | decode tok/s (median) |
+|---|---|---|---|---|
+| | 4,123 | 0.68 s | 6,037 (5,340-8,175) | 220.1 |
+EXACT DONE
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1514741 > 1048576). Running this sequence through the model will result in indexing errors
+{"size": 16384, "prompt": 16412, "ttft": 2.111, "pp": 7774, "gen": 16, "tg": 167.1}
+{"size": 16384, "prompt": 16412, "ttft": 2.097, "pp": 7827, "gen": 16, "tg": 171.4}
+{"size": 16384, "prompt": 16506, "ttft": 2.747, "pp": 6010, "gen": 16, "tg": 140.0}
+{"size": 16384, "prompt": 16412, "ttft": 1.759, "pp": 9332, "gen": 16, "tg": 286.0}
+{"size": 16384, "prompt": 16412, "ttft": 1.911, "pp": 8590, "gen": 16, "tg": 178.6}
+{"size": 16384, "prompt": 16413, "ttft": 1.982, "pp": 8280, "gen": 16, "tg": 256.9}
+{"size": 16384, "prompt": 16412, "ttft": 2.026, "pp": 8099, "gen": 16, "tg": 162.5}
+{"size": 16384, "prompt": 16412, "ttft": 1.998, "pp": 8215, "gen": 16, "tg": 290.6}
+{"size": 16384, "prompt": 16426, "ttft": 2.382, "pp": 6895, "gen": 16, "tg": 189.4}
+{"size": 16384, "prompt": 16412, "ttft": 2.068, "pp": 7934, "gen": 16, "tg": 216.6}
+
+| ram48-warm | prompt | TTFT (median) | prefill tok/s (median, min-max) | decode tok/s (median) |
+|---|---|---|---|---|
+| | 16,412 | 2.05 s | 8,016 (6,010-9,332) | 184.0 |
+EXACT DONE

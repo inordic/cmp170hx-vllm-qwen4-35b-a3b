@@ -1,0 +1,25 @@
+[sandbox] mode=nobody+netns python=/usr/bin/python3 base=/tmp/qeval-sbx-1008512
+02:58:20 [evalplus] 542 items x 1 repeats; 0 already done; 542 to run; concurrency=8; budget=1800s
+02:59:08 [evalplus] 25/542 done, acc so far 19/25, runaway 0, errors 0, 48s
+02:59:46 [evalplus] 50/542 done, acc so far 38/50, runaway 0, errors 0, 86s
+03:00:52 [evalplus] 75/542 done, acc so far 57/75, runaway 0, errors 0, 152s
+03:01:51 [evalplus] 100/542 done, acc so far 73/100, runaway 1, errors 0, 212s
+03:02:28 [evalplus] 125/542 done, acc so far 92/125, runaway 1, errors 0, 249s
+03:03:27 [evalplus] 150/542 done, acc so far 112/150, runaway 1, errors 0, 307s
+03:04:21 [evalplus] 175/542 done, acc so far 133/175, runaway 1, errors 0, 361s
+03:05:24 [evalplus] 200/542 done, acc so far 151/200, runaway 1, errors 0, 424s
+03:06:12 [evalplus] 225/542 done, acc so far 166/225, runaway 2, errors 0, 473s
+03:07:04 [evalplus] 250/542 done, acc so far 185/250, runaway 2, errors 0, 524s
+03:07:50 [evalplus] 275/542 done, acc so far 206/275, runaway 2, errors 0, 571s
+03:08:32 [evalplus] 300/542 done, acc so far 225/300, runaway 3, errors 0, 613s
+03:09:23 [evalplus] 325/542 done, acc so far 245/325, runaway 3, errors 0, 663s
+03:10:02 [evalplus] 350/542 done, acc so far 263/350, runaway 3, errors 0, 702s
+03:10:50 [evalplus] 375/542 done, acc so far 282/375, runaway 3, errors 0, 751s
+03:11:33 [evalplus] 400/542 done, acc so far 300/400, runaway 3, errors 0, 794s
+03:12:36 [evalplus] 425/542 done, acc so far 318/425, runaway 3, errors 0, 857s
+03:13:38 [evalplus] 450/542 done, acc so far 338/450, runaway 3, errors 0, 918s
+03:14:28 [evalplus] 475/542 done, acc so far 356/475, runaway 4, errors 0, 969s
+03:15:09 [evalplus] 500/542 done, acc so far 377/500, runaway 4, errors 0, 1010s
+03:15:41 [evalplus] 525/542 done, acc so far 398/525, runaway 4, errors 0, 1042s
+03:16:07 [evalplus] 542/542 done, acc so far 407/542, runaway 4, errors 0, 1068s
+03:16:07 [evalplus] summary: {"n": 542, "acc": 0.7509, "ci95": [0.7128, 0.7855], "runaway_rate": 0.0074}

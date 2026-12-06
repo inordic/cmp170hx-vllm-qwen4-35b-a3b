@@ -1,0 +1,2 @@
+| v15-h16k-kvbf16 | u4-1024 | 4 users | 287.7 tok/s total | 103 req | TTFT med 0.3 s p95 0.54 s | tg/stream 83.0 | errors 0 |
+| v15-h16k-kvbf16 | u8-1024 | 8 users | 389.1 tok/s total | 141 req | TTFT med 0.31 s p95 0.55 s | tg/stream 53.7 | errors 0 |

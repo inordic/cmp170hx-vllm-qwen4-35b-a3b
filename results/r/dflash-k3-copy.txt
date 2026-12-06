@@ -1,0 +1,8 @@
+{"prompt": 2456, "gen": 2396, "ttft": 0.65, "tg": 250.2}
+{"prompt": 1589, "gen": 1531, "ttft": 0.47, "tg": 304.6}
+{"prompt": 2145, "gen": 2426, "ttft": 0.38, "tg": 250.7}
+{"prompt": 2456, "gen": 2396, "ttft": 0.25, "tg": 240.1}
+{"prompt": 1589, "gen": 1531, "ttft": 0.23, "tg": 306.5}
+{"prompt": 2145, "gen": 2185, "ttft": 0.3, "tg": 245.1}
+| dflash-k3 | copy decode tok/s median 250.4 (min 240.1, max 306.5) | mean acceptance length 3.40 | 12465 tokens |
+COPY DONE

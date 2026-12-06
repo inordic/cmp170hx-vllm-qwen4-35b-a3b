@@ -1,0 +1,8 @@
+{"prompt": 2456, "gen": 2396, "ttft": 0.62, "tg": 215.9}
+{"prompt": 1589, "gen": 1531, "ttft": 0.38, "tg": 212.9}
+{"prompt": 2145, "gen": 88, "ttft": 0.5, "tg": 138.0}
+{"prompt": 2456, "gen": 2396, "ttft": 0.18, "tg": 216.4}
+{"prompt": 1589, "gen": 1531, "ttft": 0.21, "tg": 215.7}
+{"prompt": 2145, "gen": 111, "ttft": 0.25, "tg": 145.2}
+| v15-h16k-kvbf16 | copy decode tok/s median 214.3 (min 138.0, max 216.4) | mean acceptance length 3.05 | 8053 tokens |
+COPY DONE

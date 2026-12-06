@@ -1,0 +1,18 @@
+[Unit]
+Description=Qwen4-35B-A3B on vLLM (CMP 170HX)
+After=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/qwen4/active.env
+Environment=CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:False HOME=/root
+ExecStart=/opt/qwen4/start.sh
+StandardOutput=append:/var/log/qwen4-server.log
+StandardError=append:/var/log/qwen4-server.log
+Restart=no
+TimeoutStopSec=60
+LimitMEMLOCK=infinity
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

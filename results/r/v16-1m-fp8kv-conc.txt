@@ -1,0 +1,2 @@
+| v16-1m-fp8kv | u4-1024 | 4 users | 298.5 tok/s total | 107 req | TTFT med 0.29 s p95 0.37 s | tg/stream 84.5 | errors 0 |
+| v16-1m-fp8kv | u8-1024 | 8 users | 427.8 tok/s total | 155 req | TTFT med 0.3 s p95 0.54 s | tg/stream 59.5 | errors 0 |

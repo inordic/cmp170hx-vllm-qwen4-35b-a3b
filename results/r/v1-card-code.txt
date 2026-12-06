@@ -1,0 +1,14 @@
+{"gen": 768, "tg": 153.7}
+{"gen": 768, "tg": 147.0}
+{"gen": 768, "tg": 155.6}
+{"gen": 768, "tg": 162.4}
+{"gen": 768, "tg": 155.3}
+{"gen": 768, "tg": 148.7}
+{"gen": 768, "tg": 144.9}
+{"gen": 768, "tg": 160.5}
+{"gen": 768, "tg": 151.2}
+{"gen": 768, "tg": 150.3}
+{"gen": 768, "tg": 153.1}
+{"gen": 768, "tg": 140.3}
+| v1-card | decode tok/s median 152.1 (min 140.3, max 162.4) | mean acceptance length 2.34 | 9216 tokens |
+DECODE DONE

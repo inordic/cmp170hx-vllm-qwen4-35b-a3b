@@ -1,0 +1,8 @@
+{"prompt": 2456, "gen": 2396, "ttft": 0.56, "tg": 210.9}
+{"prompt": 1589, "gen": 1531, "ttft": 0.4, "tg": 210.9}
+{"prompt": 2145, "gen": 2171, "ttft": 0.45, "tg": 200.3}
+{"prompt": 2456, "gen": 2396, "ttft": 0.2, "tg": 210.3}
+{"prompt": 1589, "gen": 1531, "ttft": 0.24, "tg": 209.9}
+{"prompt": 2145, "gen": 123, "ttft": 0.29, "tg": 140.5}
+| v16-1m-fp8kv | copy decode tok/s median 210.1 (min 140.5, max 210.9) | mean acceptance length 2.76 | 10148 tokens |
+COPY DONE

@@ -1,0 +1,14 @@
+{"gen": 768, "tg": 137.0}
+{"gen": 768, "tg": 142.2}
+{"gen": 768, "tg": 153.3}
+{"gen": 768, "tg": 139.3}
+{"gen": 768, "tg": 159.9}
+{"gen": 768, "tg": 126.9}
+{"gen": 768, "tg": 137.1}
+{"gen": 768, "tg": 141.4}
+{"gen": 768, "tg": 147.7}
+{"gen": 768, "tg": 161.3}
+{"gen": 768, "tg": 159.8}
+{"gen": 768, "tg": 144.3}
+| v9-triton-8k | decode tok/s median 143.2 (min 126.9, max 161.3) | mean acceptance length 2.38 | 9216 tokens |
+DECODE DONE

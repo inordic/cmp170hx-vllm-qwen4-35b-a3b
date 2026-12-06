@@ -1,0 +1,24 @@
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1514741 > 1048576). Running this sequence through the model will result in indexing errors
+{"size": 1024, "prompt": 1052, "ttft": 0.232, "pp": 4532, "gen": 256, "tg": 188.9}
+{"size": 1024, "prompt": 1052, "ttft": 0.292, "pp": 3600, "gen": 256, "tg": 164.1}
+{"size": 4096, "prompt": 4123, "ttft": 0.523, "pp": 7881, "gen": 256, "tg": 122.4}
+{"size": 4096, "prompt": 4124, "ttft": 0.657, "pp": 6277, "gen": 256, "tg": 116.2}
+{"size": 16384, "prompt": 16412, "ttft": 2.372, "pp": 6920, "gen": 256, "tg": 140.4}
+{"size": 16384, "prompt": 16412, "ttft": 1.869, "pp": 8779, "gen": 256, "tg": 153.1}
+{"size": 65536, "prompt": 65565, "ttft": 8.46, "pp": 7750, "gen": 256, "tg": 133.3}
+{"size": 65536, "prompt": 65567, "ttft": 9.546, "pp": 6869, "gen": 256, "tg": 126.8}
+{"size": 131072, "prompt": 131120, "ttft": 17.942, "pp": 7308, "gen": 256, "tg": 161.9}
+{"size": 131072, "prompt": 131101, "ttft": 17.373, "pp": 7546, "gen": 256, "tg": 128.2}
+{"size": 250000, "prompt": 250030, "ttft": 33.044, "pp": 7567, "gen": 256, "tg": 164.2}
+{"size": 250000, "prompt": 250029, "ttft": 26.751, "pp": 9346, "gen": 256, "tg": 155.9}
+
+| dflash-fa2 | prompt | TTFT (median) | prefill tok/s (median, min-max) | decode tok/s (median) |
+|---|---|---|---|---|
+| | 1,052 | 0.26 s | 4,066 (3,600-4,532) | 176.5 |
+| | 4,124 | 0.59 s | 7,079 (6,277-7,881) | 119.3 |
+| | 16,412 | 2.12 s | 7,850 (6,920-8,779) | 146.8 |
+| | 65,566 | 9.00 s | 7,310 (6,869-7,750) | 130.1 |
+| | 131,110 | 17.66 s | 7,427 (7,308-7,546) | 145.1 |
+| | 250,030 | 29.90 s | 8,456 (7,567-9,346) | 160.1 |
+EXACT DONE

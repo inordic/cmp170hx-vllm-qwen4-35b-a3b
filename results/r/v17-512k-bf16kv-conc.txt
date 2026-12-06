@@ -1,0 +1,2 @@
+| v17-512k-bf16kv | u4-1024 | 4 users | 309.0 tok/s total | 111 req | TTFT med 0.28 s p95 0.36 s | tg/stream 87.2 | errors 0 |
+| v17-512k-bf16kv | u8-1024 | 8 users | 414.0 tok/s total | 150 req | TTFT med 0.31 s p95 0.5 s | tg/stream 58.4 | errors 0 |

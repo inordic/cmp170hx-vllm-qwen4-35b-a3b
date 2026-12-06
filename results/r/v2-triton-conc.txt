@@ -1,0 +1,2 @@
+| v2-triton | u4-1024 | 4 users | 211.0 tok/s total | 76 req | TTFT med 0.38 s p95 0.67 s | tg/stream 70.6 | errors 0 |
+| v2-triton | u8-1024 | 8 users | 297.5 tok/s total | 110 req | TTFT med 0.39 s p95 0.87 s | tg/stream 45.1 | errors 0 |

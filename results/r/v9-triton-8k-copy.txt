@@ -1,0 +1,8 @@
+{"prompt": 2456, "gen": 2396, "ttft": 0.64, "tg": 198.3}
+{"prompt": 1589, "gen": 1531, "ttft": 0.41, "tg": 194.4}
+{"prompt": 2145, "gen": 2156, "ttft": 0.47, "tg": 187.7}
+{"prompt": 2456, "gen": 2396, "ttft": 0.22, "tg": 199.7}
+{"prompt": 1589, "gen": 1531, "ttft": 0.27, "tg": 200.6}
+{"prompt": 2145, "gen": 2153, "ttft": 0.32, "tg": 190.3}
+| v9-triton-8k | copy decode tok/s median 196.4 (min 187.7, max 200.6) | mean acceptance length 3.06 | 12163 tokens |
+COPY DONE

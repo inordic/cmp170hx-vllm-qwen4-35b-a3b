@@ -1,0 +1,2 @@
+| v10-h16k | u4-1024 | 4 users | 269.7 tok/s total | 96 req | TTFT med 0.32 s p95 0.56 s | tg/stream 78.1 | errors 0 |
+| v10-h16k | u8-1024 | 8 users | 383.4 tok/s total | 140 req | TTFT med 0.33 s p95 0.63 s | tg/stream 53.4 | errors 0 |

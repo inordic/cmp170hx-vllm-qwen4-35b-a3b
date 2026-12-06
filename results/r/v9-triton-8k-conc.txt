@@ -1,0 +1,2 @@
+| v9-triton-8k | u4-1024 | 4 users | 272.7 tok/s total | 98 req | TTFT med 0.33 s p95 0.59 s | tg/stream 77.5 | errors 0 |
+| v9-triton-8k | u8-1024 | 8 users | 354.9 tok/s total | 129 req | TTFT med 0.37 s p95 0.73 s | tg/stream 50.2 | errors 0 |

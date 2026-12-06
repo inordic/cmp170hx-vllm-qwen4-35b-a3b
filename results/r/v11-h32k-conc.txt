@@ -1,0 +1,2 @@
+| v11-h32k | u4-1024 | 4 users | 264.0 tok/s total | 96 req | TTFT med 0.34 s p95 0.41 s | tg/stream 75.4 | errors 0 |
+| v11-h32k | u8-1024 | 8 users | 367.4 tok/s total | 132 req | TTFT med 0.34 s p95 0.62 s | tg/stream 51.4 | errors 0 |

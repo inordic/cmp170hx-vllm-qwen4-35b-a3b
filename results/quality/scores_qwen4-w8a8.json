@@ -1,0 +1,435 @@
+{
+ "labels": [
+  "qwen4-w8a8"
+ ],
+ "dirs": [
+  "results/qwen4-w8a8/high"
+ ],
+ "benches": {
+  "bfcl": {
+   "n_common_items": 1130,
+   "models": {
+    "qwen4-w8a8": {
+     "common": {
+      "n": 1130,
+      "correct": 879,
+      "acc": 0.7779,
+      "ci95": [
+       0.7527,
+       0.8011
+      ],
+      "runaway": 0,
+      "runaway_rate": 0.0,
+      "runaway_ci95": [
+       0.0,
+       0.0034
+      ],
+      "runaway_no_answer": 0,
+      "looping": 0,
+      "acc_excl_runaway": 0.7779,
+      "errors_api": 0,
+      "errors_harness": 0,
+      "raw_tool_markup": 0,
+      "tokens_mean": 463.8,
+      "tokens_median": 183.0,
+      "tokens_p90": 1349.6,
+      "reasoning_tokens_mean": 211.4,
+      "prompt_tokens_mean": 12479.6,
+      "calls_mean": 2.85,
+      "latency_median_s": 3.808,
+      "latency_p90_s": 30.642,
+      "ttft_median_s": 0.268,
+      "t_answer_median_s": 1.204,
+      "acc_at_cap": {
+       "2048": 0.7743,
+       "4096": 0.7761,
+       "8192": 0.7779,
+       "12288": 0.7779,
+       "16384": 0.7779,
+       "24576": 0.7779,
+       "32768": 0.7779
+      }
+     },
+     "by_subset": {
+      "irrelevance": {
+       "n": 100,
+       "acc": 0.74,
+       "ci95": [
+        0.6463,
+        0.816
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 381.6
+      },
+      "live_irrelevance": {
+       "n": 150,
+       "acc": 0.7733,
+       "ci95": [
+        0.7,
+        0.833
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 360.2
+      },
+      "live_multiple": {
+       "n": 150,
+       "acc": 0.7533,
+       "ci95": [
+        0.6786,
+        0.8154
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 138.5
+      },
+      "live_parallel": {
+       "n": 16,
+       "acc": 0.75,
+       "ci95": [
+        0.505,
+        0.8982
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 170.4
+      },
+      "live_parallel_multiple": {
+       "n": 24,
+       "acc": 0.625,
+       "ci95": [
+        0.4271,
+        0.7884
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 185.9
+      },
+      "live_simple": {
+       "n": 100,
+       "acc": 0.84,
+       "ci95": [
+        0.7558,
+        0.899
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 112.6
+      },
+      "multi_turn_base": {
+       "n": 100,
+       "acc": 0.69,
+       "ci95": [
+        0.5937,
+        0.7722
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 1438.6
+      },
+      "multi_turn_long_context": {
+       "n": 30,
+       "acc": 0.6,
+       "ci95": [
+        0.4232,
+        0.7541
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 2073.2
+      },
+      "multi_turn_miss_func": {
+       "n": 30,
+       "acc": 0.5333,
+       "ci95": [
+        0.3614,
+        0.6977
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 2368.7
+      },
+      "multi_turn_miss_param": {
+       "n": 30,
+       "acc": 0.5333,
+       "ci95": [
+        0.3614,
+        0.6977
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 1750.1
+      },
+      "multiple": {
+       "n": 100,
+       "acc": 0.91,
+       "ci95": [
+        0.8377,
+        0.9519
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 93.8
+      },
+      "parallel": {
+       "n": 100,
+       "acc": 0.89,
+       "ci95": [
+        0.8137,
+        0.9375
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 200.3
+      },
+      "parallel_multiple": {
+       "n": 100,
+       "acc": 0.77,
+       "ci95": [
+        0.6785,
+        0.8416
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 240.2
+      },
+      "simple_python": {
+       "n": 100,
+       "acc": 0.89,
+       "ci95": [
+        0.8137,
+        0.9375
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 96.6
+      }
+     },
+     "n_total_run": 1130
+    }
+   },
+   "pairs": {}
+  },
+  "evalplus": {
+   "n_common_items": 542,
+   "models": {
+    "qwen4-w8a8": {
+     "common": {
+      "n": 542,
+      "correct": 407,
+      "acc": 0.7509,
+      "ci95": [
+       0.7128,
+       0.7855
+      ],
+      "runaway": 5,
+      "runaway_rate": 0.0092,
+      "runaway_ci95": [
+       0.0039,
+       0.0214
+      ],
+      "runaway_no_answer": 5,
+      "looping": 0,
+      "acc_excl_runaway": 0.7579,
+      "errors_api": 0,
+      "errors_harness": 0,
+      "raw_tool_markup": 0,
+      "tokens_mean": 1388.0,
+      "tokens_median": 945.0,
+      "tokens_p90": 2179.1,
+      "reasoning_tokens_mean": 683.8,
+      "prompt_tokens_mean": 125.2,
+      "calls_mean": 1,
+      "latency_median_s": 10.659,
+      "latency_p90_s": 25.996,
+      "ttft_median_s": 0.243,
+      "t_answer_median_s": 2.724,
+      "acc_at_cap": {
+       "2048": 0.7048,
+       "4096": 0.7417,
+       "8192": 0.7491,
+       "12288": 0.7509,
+       "16384": 0.7509,
+       "24576": 0.7509,
+       "32768": 0.7509
+      }
+     },
+     "by_subset": {
+      "humaneval+": {
+       "n": 164,
+       "acc": 0.8902,
+       "ci95": [
+        0.8332,
+        0.9294
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 1109.3
+      },
+      "mbpp+": {
+       "n": 378,
+       "acc": 0.6905,
+       "ci95": [
+        0.6422,
+        0.735
+       ],
+       "runaway_rate": 0.0132,
+       "tokens_mean": 1508.9
+      }
+     },
+     "n_total_run": 542
+    }
+   },
+   "pairs": {}
+  },
+  "lcb": {
+   "n_common_items": 175,
+   "models": {
+    "qwen4-w8a8": {
+     "common": {
+      "n": 175,
+      "correct": 98,
+      "acc": 0.56,
+      "ci95": [
+       0.4859,
+       0.6315
+      ],
+      "runaway": 53,
+      "runaway_rate": 0.3029,
+      "runaway_ci95": [
+       0.2396,
+       0.3746
+      ],
+      "runaway_no_answer": 53,
+      "looping": 0,
+      "acc_excl_runaway": 0.8033,
+      "errors_api": 0,
+      "errors_harness": 0,
+      "raw_tool_markup": 0,
+      "tokens_mean": 10812.1,
+      "tokens_median": 6794.0,
+      "tokens_p90": 24576.0,
+      "reasoning_tokens_mean": 10456.5,
+      "prompt_tokens_mean": 638.0,
+      "calls_mean": 1,
+      "latency_median_s": 74.608,
+      "latency_p90_s": 291.921,
+      "ttft_median_s": 0.283,
+      "t_answer_median_s": 11.425,
+      "acc_at_cap": {
+       "2048": 0.36,
+       "4096": 0.4057,
+       "8192": 0.4629,
+       "12288": 0.4857,
+       "16384": 0.5257,
+       "24576": 0.56,
+       "32768": 0.56
+      }
+     },
+     "by_subset": {
+      "lcb_v6_easy": {
+       "n": 43,
+       "acc": 1.0,
+       "ci95": [
+        0.918,
+        1.0
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 236.9
+      },
+      "lcb_v6_hard": {
+       "n": 80,
+       "acc": 0.2625,
+       "ci95": [
+        0.1786,
+        0.3682
+       ],
+       "runaway_rate": 0.5375,
+       "tokens_mean": 18373.8
+      },
+      "lcb_v6_medium": {
+       "n": 52,
+       "acc": 0.6538,
+       "ci95": [
+        0.518,
+        0.7685
+       ],
+       "runaway_rate": 0.1923,
+       "tokens_mean": 7923.6
+      }
+     },
+     "n_total_run": 175
+    }
+   },
+   "pairs": {}
+  },
+  "longctx": {
+   "n_common_items": 180,
+   "models": {
+    "qwen4-w8a8": {
+     "common": {
+      "n": 180,
+      "correct": 179,
+      "acc": 0.9944,
+      "ci95": [
+       0.9692,
+       0.999
+      ],
+      "runaway": 0,
+      "runaway_rate": 0.0,
+      "runaway_ci95": [
+       0.0,
+       0.0209
+      ],
+      "runaway_no_answer": 0,
+      "looping": 0,
+      "acc_excl_runaway": 0.9944,
+      "errors_api": 0,
+      "errors_harness": 0,
+      "raw_tool_markup": 0,
+      "tokens_mean": 348.4,
+      "tokens_median": 206.0,
+      "tokens_p90": 741.3,
+      "reasoning_tokens_mean": 216.6,
+      "prompt_tokens_mean": 68732.3,
+      "calls_mean": 1,
+      "latency_median_s": 4.178,
+      "latency_p90_s": 21.012,
+      "ttft_median_s": 0.368,
+      "t_answer_median_s": 2.106,
+      "acc_at_cap": {
+       "2048": 0.9889,
+       "4096": 0.9889,
+       "8192": 0.9944,
+       "12288": 0.9944,
+       "16384": 0.9944,
+       "24576": 0.9944,
+       "32768": 0.9944
+      }
+     },
+     "by_subset": {
+      "longctx_110k": {
+       "n": 60,
+       "acc": 1.0,
+       "ci95": [
+        0.9398,
+        1.0
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 322.3
+      },
+      "longctx_32k": {
+       "n": 60,
+       "acc": 0.9833,
+       "ci95": [
+        0.9114,
+        0.9971
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 318.6
+      },
+      "longctx_64k": {
+       "n": 60,
+       "acc": 1.0,
+       "ci95": [
+        0.9398,
+        1.0
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 404.3
+      }
+     },
+     "n_total_run": 180
+    }
+   },
+   "pairs": {}
+  }
+ },
+ "macro": {}
+}

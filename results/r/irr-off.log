@@ -1,0 +1,12 @@
+02:52:53 [bfcl] 250 items x 1 repeats; 0 already done; 250 to run; concurrency=8; budget=1500s
+02:53:04 [bfcl] 25/250 done, acc so far 16/25, runaway 0, errors 0, 11s
+02:53:16 [bfcl] 50/250 done, acc so far 34/50, runaway 0, errors 0, 22s
+02:53:27 [bfcl] 75/250 done, acc so far 50/75, runaway 0, errors 0, 34s
+02:53:37 [bfcl] 100/250 done, acc so far 69/100, runaway 0, errors 0, 44s
+02:53:50 [bfcl] 125/250 done, acc so far 85/125, runaway 0, errors 0, 57s
+02:54:01 [bfcl] 150/250 done, acc so far 107/150, runaway 0, errors 0, 68s
+02:54:12 [bfcl] 175/250 done, acc so far 127/175, runaway 0, errors 0, 78s
+02:54:25 [bfcl] 200/250 done, acc so far 144/200, runaway 0, errors 0, 92s
+02:54:38 [bfcl] 225/250 done, acc so far 164/225, runaway 0, errors 0, 105s
+02:55:18 [bfcl] 250/250 done, acc so far 185/250, runaway 0, errors 0, 145s
+02:55:18 [bfcl] summary: {"n": 250, "acc": 0.74, "ci95": [0.6823, 0.7905], "runaway_rate": 0.0}

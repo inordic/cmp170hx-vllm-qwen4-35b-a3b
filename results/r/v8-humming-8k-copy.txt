@@ -1,0 +1,8 @@
+{"prompt": 2456, "gen": 2396, "ttft": 0.68, "tg": 201.6}
+{"prompt": 1589, "gen": 1531, "ttft": 0.31, "tg": 199.8}
+{"prompt": 2145, "gen": 2151, "ttft": 0.37, "tg": 190.6}
+{"prompt": 2456, "gen": 2396, "ttft": 0.29, "tg": 200.4}
+{"prompt": 1589, "gen": 1531, "ttft": 0.28, "tg": 199.4}
+{"prompt": 2145, "gen": 148, "ttft": 0.31, "tg": 137.9}
+| v8-humming-8k | copy decode tok/s median 199.6 (min 137.9, max 201.6) | mean acceptance length 3.05 | 10153 tokens |
+COPY DONE

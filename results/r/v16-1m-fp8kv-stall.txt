@@ -1,0 +1,34 @@
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1514741 > 1048576). Running this sequence through the model will result in indexing errors
+{"size": 4096, "prompt": 4130, "ttft": 0.87, "pp": 4747, "gen": 16, "tg": 158.6}
+{"size": 4096, "prompt": 4130, "ttft": 0.859, "pp": 4809, "gen": 16, "tg": 171.5}
+{"size": 4096, "prompt": 4128, "ttft": 0.877, "pp": 4705, "gen": 16, "tg": 180.7}
+{"size": 4096, "prompt": 4128, "ttft": 0.951, "pp": 4341, "gen": 16, "tg": 182.0}
+{"size": 4096, "prompt": 4136, "ttft": 0.786, "pp": 5261, "gen": 16, "tg": 169.1}
+{"size": 4096, "prompt": 4128, "ttft": 1.013, "pp": 4075, "gen": 16, "tg": 157.9}
+{"size": 4096, "prompt": 4127, "ttft": 0.905, "pp": 4560, "gen": 16, "tg": 167.0}
+{"size": 4096, "prompt": 4133, "ttft": 0.809, "pp": 5108, "gen": 16, "tg": 140.1}
+{"size": 4096, "prompt": 4128, "ttft": 0.79, "pp": 5226, "gen": 16, "tg": 162.2}
+{"size": 4096, "prompt": 4130, "ttft": 0.736, "pp": 5608, "gen": 16, "tg": 145.1}
+
+| v16-1m-fp8kv | prompt | TTFT (median) | prefill tok/s (median, min-max) | decode tok/s (median) |
+|---|---|---|---|---|
+| | 4,129 | 0.86 s | 4,778 (4,075-5,608) | 164.6 |
+EXACT DONE
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1514741 > 1048576). Running this sequence through the model will result in indexing errors
+{"size": 16384, "prompt": 16417, "ttft": 2.46, "pp": 6673, "gen": 16, "tg": 146.9}
+{"size": 16384, "prompt": 16416, "ttft": 2.53, "pp": 6490, "gen": 16, "tg": 147.9}
+{"size": 16384, "prompt": 16418, "ttft": 1.992, "pp": 8243, "gen": 16, "tg": 138.0}
+{"size": 16384, "prompt": 16417, "ttft": 2.426, "pp": 6767, "gen": 16, "tg": 180.2}
+{"size": 16384, "prompt": 16416, "ttft": 3.056, "pp": 5371, "gen": 16, "tg": 173.9}
+{"size": 16384, "prompt": 16418, "ttft": 2.727, "pp": 6021, "gen": 16, "tg": 161.6}
+{"size": 16384, "prompt": 16417, "ttft": 2.479, "pp": 6622, "gen": 16, "tg": 163.7}
+{"size": 16384, "prompt": 16702, "ttft": 2.64, "pp": 6326, "gen": 16, "tg": 178.6}
+{"size": 16384, "prompt": 16479, "ttft": 2.448, "pp": 6731, "gen": 16, "tg": 155.2}
+{"size": 16384, "prompt": 16556, "ttft": 2.577, "pp": 6425, "gen": 16, "tg": 188.8}
+
+| v16-1m-fp8kv | prompt | TTFT (median) | prefill tok/s (median, min-max) | decode tok/s (median) |
+|---|---|---|---|---|
+| | 16,418 | 2.50 s | 6,556 (5,371-8,243) | 162.6 |
+EXACT DONE

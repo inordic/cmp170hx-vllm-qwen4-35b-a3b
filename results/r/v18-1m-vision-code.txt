@@ -1,0 +1,14 @@
+{"gen": 768, "tg": 156.8}
+{"gen": 768, "tg": 174.6}
+{"gen": 768, "tg": 164.6}
+{"gen": 768, "tg": 160.4}
+{"gen": 768, "tg": 174.9}
+{"gen": 768, "tg": 160.8}
+{"gen": 768, "tg": 155.9}
+{"gen": 768, "tg": 173.9}
+{"gen": 768, "tg": 175.5}
+{"gen": 768, "tg": 168.6}
+{"gen": 768, "tg": 177.7}
+{"gen": 768, "tg": 162.3}
+| v18-1m-vision | decode tok/s median 166.6 (min 155.9, max 177.7) | mean acceptance length 2.23 | 9216 tokens |
+DECODE DONE

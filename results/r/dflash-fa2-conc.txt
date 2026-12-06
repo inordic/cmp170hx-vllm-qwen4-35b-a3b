@@ -1,0 +1,2 @@
+| dflash-fa2 | u4-1024 | 4 users | 310.1 tok/s total | 112 req | TTFT med 0.3 s p95 0.54 s | tg/stream 89.9 | errors 0 |
+| dflash-fa2 | u8-1024 | 8 users | 411.3 tok/s total | 148 req | TTFT med 0.32 s p95 0.52 s | tg/stream 57.5 | errors 0 |

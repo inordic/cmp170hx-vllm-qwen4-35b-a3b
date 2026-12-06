@@ -1,0 +1,2 @@
+| sm80 | u4-1024 | 4 users | 306.1 tok/s total | 110 req | TTFT med 0.3 s p95 0.55 s | tg/stream 87.7 | errors 0 |
+| sm80 | u8-1024 | 8 users | 428.5 tok/s total | 155 req | TTFT med 0.3 s p95 0.56 s | tg/stream 60.5 | errors 0 |

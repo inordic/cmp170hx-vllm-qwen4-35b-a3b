@@ -21,7 +21,7 @@
 |---|---|---|
 | `MODEL` | the model path | `/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision` |
 | `SERVED`, `HOST`, `PORT` | `--served-model-name`, `--host`, `--port` | `qwen4-35b-a3b`, `0.0.0.0`, 18020 |
-| `MAX_LEN`, `GPU_UTIL`, `MAX_SEQS` | `--max-model-len`, `--gpu-memory-utilization`, `--max-num-seqs` | 1048576, 0.95, 8 |
+| `MAX_LEN`, `GPU_UTIL`, `MAX_SEQS` | `--max-model-len`, `--gpu-memory-utilization`, `--max-num-seqs` | 1048576, 0.95, 16 (8 until night 3) |
 | `LANG_ONLY` | `--language-model-only` when 1 | 0: vision on |
 | `KV_DTYPE` | `--kv-cache-dtype` | `fp8` (empty means the model's dtype, BF16) |
 | `IDX_DTYPE` | `--attention-config {"indexer_kv_dtype": …}` | `bf16` (FP8 is rejected below sm89) |

@@ -4,15 +4,15 @@ This build serves Qwen4-35B-A3B on a single NVIDIA CMP 170HX mining card with vL
 
 - **Code generation decodes at about 200 tok/s for one user** (196.3 median in the k=3 round, 198.9 and 201.0 in later same-config A/B runs; mean acceptance length 2.53 of 3). Answers that copy the prompt (edits, rewrites) decode at 250 tok/s ([`dflash-k3-code.txt`](results/r/dflash-k3-code.txt), [`dflash-k3-copy.txt`](results/r/dflash-k3-copy.txt)).
 - **A prompt is read at 7,000–7,400 tok/s from 4K to 250K tokens** (SM80 round, [`sm80-exact.txt`](results/r/sm80-exact.txt)). A 250K prompt starts answering in 34 s.
-- **The context window is 1,048,576 tokens**, the model's native length. The FP8 KV pool holds 1,394,013 tokens. Five needles were found at 250K, 500K and 900K, and prefill held 6,000–7,000 tok/s up to 900K ([`v16-1m-fp8kv-needle.txt`](results/r/v16-1m-fp8kv-needle.txt)).
-- **8 users share 430 tok/s, 4 users 302** ([`dflash-k3-conc.txt`](results/r/dflash-k3-conc.txt)). This number swings by about ±6% between restarts of the same config (416–469 tok/s across four sessions).
-- **Agents run clean.** On the production config, 100 of 100 multi-step agent tasks were solved with 329 tool calls and 0 protocol faults ([`toolhint-agent.txt`](results/r/toolhint-agent.txt)).
+- **The context window is 1,048,576 tokens**, the model's native length. The FP8 KV pool holds 1,369,485 tokens with 16 sequences (1,394,013 with 8). Five needles were found at 250K, 500K and 900K, and prefill held 6,000–7,000 tok/s up to 900K ([`v16-1m-fp8kv-needle.txt`](results/r/v16-1m-fp8kv-needle.txt)).
+- **16 users share 665 tok/s, 8 users 510, 4 users 365** ([`night-perf.jsonl`](results/r/night-perf.jsonl)), since production went from 8 to 16 sequences in night 3 (2026-12-07). In the same night and the same test, the 8-sequence config gave 481–482 tok/s for 16 users and 480–488 for 8. On 12-05, with less container RAM, 8 users had measured 430 ([`dflash-k3-conc.txt`](results/r/dflash-k3-conc.txt)). Throughput swings by about ±6% between restarts of the same config.
+- **Agents run clean.** On the production config, 100 of 100 multi-step agent tasks were solved with 329 tool calls and 0 protocol faults ([`toolhint-agent.txt`](results/r/toolhint-agent.txt)). On the 16-sequence config, 200 of 200 with 0 faults ([`ab-seq16-agent.txt`](results/r/ab-seq16-agent.txt)).
 - **The quality suite** scores EvalPlus at 79.9% and BFCL v4 at 81.2% (600 items, with the server's tool-fit line). On the stock W8A8 weights it scored LiveCodeBench v6 at 56.0% and long context at 99.4% ([`results/quality/`](results/quality/), see [Quality](#quality)).
 
 Every number in this README comes from a file in [`results/`](results/), measured on the box described below at default clocks and a 300 W power limit. [`results/logs/SUMMARY.md`](results/logs/SUMMARY.md) is the timestamped log of every round, check and switch.
 
 Four things set this build apart:
-- **1M tokens of context on one 64 GB card.** Only 10 of the model's 40 layers keep a KV cache, and their attention is sparse, so FP8 KV fits 1.39M tokens next to 41 GB of weights.
+- **1M tokens of context on one 64 GB card.** Only 10 of the model's 40 layers keep a KV cache, and their attention is sparse, so FP8 KV fits 1.37M tokens next to 41 GB of weights.
 - **The 38 GB per-layer n-gram table (PLE) is read from disk.** It does not fit in the GPU next to the INT8 weights, and the container's RAM cannot keep it cached (see [Findings](#findings-worth-knowing)).
 - **The weights are uncensored without losing quality.** The refusal edit is applied to the INT8 build tensor by tensor: refusals fall from 95/100 to 1/100, EvalPlus rises 4.8 points, and the one regression, tool eagerness, is fixed by one line in the server.
 - **Every change was A/B-tested** for speed, output divergence (KL), the quality suite, and an agent and tool-use certification before it went into production.
@@ -64,6 +64,8 @@ k=4 is 3–4% faster on one stream than k=3, but 6% slower on summaries of long 
 | sm80 patch + MTP-2 | 306.1 | 428.5 | 0.30 / 0.56 s |
 | No patch, MTP-2 | 294.3 | 389.3 | 0.32 / 0.55 s |
 
+Night 3 ran the same test with 16 users too. Production on 16 sequences gave 365 / 510 / 665 tok/s for 4 / 8 / 16 users. The 8-sequence config gave 336–358 / 480–488 / 481–482 in the same night ([`night-perf.jsonl`](results/r/night-perf.jsonl)).
+
 **Against the model card's serve command.** Round v1 ran Beling86's recommended command as published: humming MoE, the default 2K prefill batch, MTP 3, FP8 KV, 262K context, memory 0.92, text only. Everything since is measured against it.
 
 | | Model card command (v1) | First production config (v18) | Production |
@@ -72,8 +74,8 @@ k=4 is 3–4% faster on one stream than k=3, but 6% slower on summaries of long 
 | Prefill 1K / 4K / 16K / 64K, tok/s | 4,023 / 4,110 / 3,219 / 3,486 | 4,240 / 6,302 / 7,792 / 7,364 | 4,314 / 7,073 / 6,367 / 6,931 (SM80 round) |
 | Time to first token at 64K | 18.9 s | 8.9 s | 9.3–9.6 s |
 | Decode, code / copy, tok/s | 152 / 203 | 164 / 209 | **196–201 / 250** |
-| 4 / 8 users, tok/s | 271 / 349 | 294 / 389 | 302 / 430 |
-| KV pool | 1.12M tokens | 1.19M | 1.39M |
+| 4 / 8 users, tok/s | 271 / 349 | 294 / 389 | 302 / 430; 365 / 510 on 16 sequences (16 users: 665) |
+| KV pool | 1.12M tokens | 1.19M | 1.37M (1.39M with 8 sequences) |
 | Max context per request | 262,144 | 1,048,576 | 1,048,576 |
 | Vision | no | yes | yes |
 
@@ -81,7 +83,7 @@ Sources: [`v1-card-*`](results/r/), [`final-*`](results/r/), [`sm80-exact.txt`](
 
 ## Context
 
-The server takes prompts up to **1,048,576 tokens**. The FP8 KV pool holds 1,394,013 tokens, so one 1M request fits with room for short ones beside it.
+The server takes prompts up to **1,048,576 tokens**. The FP8 KV pool holds 1,369,485 tokens, so one 1M request fits with room for short ones beside it.
 
 Needle test: five codes hidden at 5/25/50/75/95% depth in real text, thinking off, temperature 0 ([`bench/needle_long.py`](bench/needle_long.py)):
 
@@ -244,7 +246,30 @@ Each variant is measured for:
 - function and tool checks;
 - KL against production.
 
-The rules for a winner are written into the script, and a winner goes through the full certification before it becomes production. Results will be added here.
+The rules for a winner are written into the script, and a winner goes through the full certification before it becomes production. The results ([`night-perf.jsonl`](results/r/night-perf.jsonl); the log from 22:00 UTC in [`SUMMARY.md`](results/logs/SUMMARY.md)):
+
+| Variant | Prefill 1K–250K, geometric mean | 16K time to first token, fresh | Code / copy | 4 / 8 / 16 users | KL vs base |
+|---|---:|---:|---:|---:|---:|
+| base: production, 8 sequences | 7,909 | 2.37 s | 203.1 / 252.7 | 358 / 488 / 481 | |
+| base2: the same, restarted | 6,349 | 2.44 s | 194.7 / 252.1 | 336 / 480 / 482 | 0.0098 |
+| n-gram table pinned in RAM | did not start in 45 min | | | | |
+| + transparent huge pages | skipped | | | | |
+| A100 MoE config | 7,575 | 2.34 s | 200.6 / 252.7 | 344 / 459 / 486 | 0.0100 |
+| **16 sequences** | **7,910** | **2.31 s** | **209.6 / 253.4** | **365 / 510 / 665** | **0.0098** |
+
+- **16 sequences won and has been production since 00:23 UTC on 12-07.** 16 users get 665 tok/s instead of 481–482 (1.38×), and no other number got worse. The KV pool shrinks from 1,394,013 to 1,369,485 tokens. Its output is as far from production's as a restart of production is (KL 0.0098 against 0.0098).
+- **Its first certification failed on one answer.** The agent check (100 tasks, [`cert-seq16-agent.txt`](results/r/cert-seq16-agent.txt)) solved 99:
+  - one `long_loop` run with thinking off hit the step cap, which the rule allows;
+  - one `weather_parallel` answer with thinking on made three parallel `get_weather` calls, each with an unknown argument `celsius`.
+
+  The gate allows no malformed call, so the night script put production back on 8 sequences. That fault had not appeared in 540 earlier agent tasks, so [`ab_seq16.sh`](bench/runs/ab_seq16.sh) ran 10 more rounds on each config, with the rule written down before the runs:
+  - **production, 8 sequences:** 199/200 solved, 0 malformed ([`ab-seq8-agent.txt`](results/r/ab-seq8-agent.txt));
+  - **16 sequences:** 200/200 solved, 0 step caps, 0 malformed ([`ab-seq16-agent.txt`](results/r/ab-seq16-agent.txt)).
+
+  16 sequences went into production. Over all 300 tasks it had 1 malformed answer, against 0 for the 8-sequence configs in 200 tasks that night and 540 before. One event in 300 is not distinguishable from chance (Fisher's exact test, p ≈ 0.3).
+- **Pinning the table in host RAM does not work in this container.** vLLM sat in model loading for 45 minutes and nothing reached the GPU. The container's page cache held 43 GB, 7 GB stayed available, and the load average rose to 150. Most likely the 41 GB of weight files and a 38 GB pinned copy of the table do not fit through 48 GB together. The huge-pages test depended on it and was skipped. The table stays on disk.
+- **The A100 MoE config does not help.** It only changes the 4 BF16-expert layers. 8 users fell to 459 tok/s, below both production runs; code and prefill stayed within restart noise.
+- **Restart noise is as large as the effects being measured.** Mean prefill differed by 20% between the two identical production runs (7,909 against 6,349). The MoE and 16-sequence rules compare against the first production run, the faster of the two, so they lean towards keeping production.
 
 ## Our own drafter: tried and tied
 
@@ -279,8 +304,8 @@ PixelML published a well-documented run of this model on one CMP 170HX (`PixelML
 - **quality check:** GSM8K-100.
 
 We stay on our build. Fitting the table on the GPU takes 4-bit weights, which we have not quality-tested against INT8, and the uncensored edit exists only for our INT8 weights. What we took from them:
-- **16 sequences:** tested in night 3.
-- **The table's location matters for decode too:** on the GPU it gave them +18.6% decode over host RAM. That makes night 3's pinned-RAM test more interesting, but the GPU option is out of reach with 41 GB of INT8 weights.
+- **16 sequences:** in production since night 3: +38% for 16 users, nothing else worse.
+- **The table's location matters for decode too:** on the GPU it gave them +18.6% decode over host RAM. The first step towards that, the table pinned in host RAM, could not start in our container in night 3, and the GPU option is out of reach with 41 GB of INT8 weights.
 - **`max_num_batched_tokens`:** their warning that speculative decoding silently caps it at 2,048 does not apply to us; our start log confirms 16,384.
 
 Their negatives match ours: full CUDA graphs alone were slower, MTP above 2 was slower, and FP8 KV costs some single-stream decode.
@@ -296,7 +321,7 @@ Their negatives match ours: full CUDA graphs alone were slower, MTP above 2 was 
 | Model | [`Beling86/Qwen4-35B-A3B-W8A8-INT8`](https://huggingface.co/Beling86/Qwen4-35B-A3B-W8A8-INT8): routed experts INT8; the experts of the 4 most sensitive MoE layers, attention and the other dense weights, shared experts, the MTP head and the n-gram table stay BF16. With [OpenUncensored's edit](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored) applied by [`build_unc.py`](tools/models/build_unc.py), and the vision tower from [`Qwen/Qwen4-35B-A3B-FP8`](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8). 41 GB on the GPU |
 | MoE kernel | humming (INT8 weights, BF16 activations) for 36 layers; Triton for the 4 BF16-expert layers |
 | Speculative decoding | [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2), **3 tokens**, FA2 with BF16 KV for the drafter |
-| KV cache | FP8, 1,394,013 tokens, up to 1,048,576 per request, up to 8 requests; prefix caching on |
+| KV cache | FP8, 1,369,485 tokens, up to 1,048,576 per request, up to 16 requests; prefix caching on |
 | Prefill | chunked, 16,384-token batches |
 | n-gram table (PLE) | 38 GB BF16, read from the safetensors files per step (`{"disk_offload":true}`) |
 | GPU memory | 95% of 64 GB |
@@ -315,10 +340,10 @@ The full profile is [`config/prod.env`](config/prod.env), read by [`config/start
 ## Findings worth knowing
 
 - **The n-gram table does not fit in RAM here, so it is read from disk.** Qwen4's per-layer n-gram embedding (PLE) is 38 GB in BF16 and 19 GB in FP8, and the GPU's 64 GB is taken by the weights and the KV cache. vLLM's `disk_offload` mode leaves the table in the safetensors files. Each step it calls `posix_fadvise(WILLNEED)` for the batch, then reads each needed row with its own `preadv`. Pages in the page cache cost almost nothing; the rest are random 4 KB NVMe reads, about 0.3–0.5 GB for a 16K prefill.
-- **More container RAM alone does not keep the table cached.** The limit that matters is the host's free memory: its reclaim took the page cache back from 40 GB to 17 GB. Night 3 tests vLLM's pinned mode instead.
+- **More container RAM alone does not keep the table cached.** The limit that matters is the host's free memory: its reclaim took the page cache back from 40 GB to 17 GB. vLLM's pinned mode did not get through model loading in night 3 (see [How we got here](#how-we-got-here)).
 - **The FP8 table is not worth it for a server that restarts.** It is half the size, so more of it stays cached, and warm it is 16% faster at 16K. Cold, right after a restart, a 16K prompt took 7.4 s instead of 2.9 s, and it moves the output slightly further from the BF16 build.
 - **First requests after a restart can stall.** Triton compiles a few kernels on first use, and the page cache is cold. [`config/warmup.py`](config/warmup.py) sends one request of each shape after every start: short, 1K–40K prompts, a prefix hit, a tool call, 2/4/8 parallel users and an image. After it, no round stalled at any size from 1K to 250K.
-- **Run-to-run noise is large on this MoE.** It shows in throughput (8 users: 416–469 tok/s on the production config across restarts), in prefill (±15–20%), and in the output itself (96% top-1 agreement). Small quality differences need full benchmarks, and speed differences of a few percent need repeats.
+- **Run-to-run noise is large on this MoE.** It shows in throughput (8 users: 416–469 tok/s on the production config across restarts), in prefill (±15–20%; 20% between two identical runs in night 3), and in the output itself (96% top-1 agreement). Small quality differences need full benchmarks, and speed differences of a few percent need repeats.
 - **DFlash2's default of 7 drafts is too many for an MoE.** Each extra verified token routes to its own experts, so a long draft is expensive to check. At k=7 only 29% of drafted tokens were accepted, and long-document summaries decoded 10–30% slower, because the drafter only sees the last 2,048 tokens.
 - **Qwen4 rejects `reasoning_effort: "medium"`**, which most Qwen3-era clients send by default. Patch 02 fixes that in the model's encoder.
 - **Blocked for now** (sources in [`research/2026-12-06-night-run-research.md`](research/2026-12-06-night-run-research.md)):

@@ -15,7 +15,7 @@ Every number in the README comes from a file here. All runs used one CMP 170HX a
 
 ## `r/`: one file per run and test
 
-`<run>` is the profile name from [`config/variants/`](../config/variants/) (`v1-card` … `v20-fp8ple`, `final`, `unc`, `sm80`, `dflash-fa2` = DFlash2 k=7, `dflash-k4`, `dflash-k3`), or the name of a check (`prod`, `prod-k3`, `cert-k3`, `toolhint`, `ram48`, `irr`, `tooltest`).
+`<run>` is the profile name from [`config/variants/`](../config/variants/) (`v1-card` … `v20-fp8ple`, `final`, `unc`, `sm80`, `dflash-fa2` = DFlash2 k=7, `dflash-k4`, `dflash-k3`), night 3's variants (`np-base`, `np-base2`, `np-moe`, `np-seq16`), or the name of a check (`prod`, `prod-k3`, `cert-k3`, `cert-seq16`, `ab-seq8`, `ab-seq16`, `toolhint`, `ram48`, `irr`, `tooltest`).
 
 | Test | Script | Format |
 |---|---|---|
@@ -26,6 +26,7 @@ Every number in the README comes from a file here. All runs used one CMP 170HX a
 | `-needle.txt` | [`needle_long.py`](../bench/needle_long.py) | per size: time to first token, prefill, codes found |
 | `-func.txt`, `-multi.txt`, `-tools.txt` | [`func_check.py`](../bench/func_check.py), [`multiturn_check.py`](../bench/multiturn_check.py), [`tool_stream_check.py`](../bench/tool_stream_check.py) | per case, then the pass line |
 | `-agent.txt` | [`agent_check.py`](../bench/agent_check.py) | per scenario and effort: solved, tool calls, faults; JSON lines per run; `TOTAL` |
+| `night-perf.jsonl` | [`np_measure.py`](../bench/np_measure.py) | one JSON line per night-3 variant: memory, fresh-prompt time to first token and disk reads, prefill 1K–250K, code, copy, 4/8/16 users, checks |
 | `-warmup1.txt`, `-warmup2.txt` | [`warmup.py`](../config/warmup.py) | the warm-up, run twice before each round: the second pass shows what the first one compiled |
 | `-startlog.txt` | | the vLLM log from start to health: resolved config, KV pool size, MoE kernel and config warnings, CUDA-graph capture |
 | `clocks-*.csv` | [`round.sh`](../bench/runs/round.sh) | SM and memory clock, power, temperatures, utilisation and throttle reasons, sampled during the round |
@@ -33,7 +34,7 @@ Every number in the README comes from a file here. All runs used one CMP 170HX a
 | `sm80-patch.txt`, `venv-next-patch*.txt` | | `patch` output for patch 01 on our build and on nightly dev358 |
 | `fp8q-evalplus.log`, `irr-*.log`, `tooltest-*.log`, `toolhint-bfcl.log` | qeval | progress of the FP8 EvalPlus run, the effort and irrelevance runs, and the tool-line BFCL runs |
 
-The A/B rounds of the acceptance options (`acc-*`), the stock-weights control (`stock-k3`) and the drafter (`ab-*`) were measured on a running server. Their numbers are lines in [`logs/SUMMARY.md`](logs/SUMMARY.md); only their start logs are files.
+The A/B rounds of the acceptance options (`acc-*`), the stock-weights control (`stock-k3`) and the drafter (`ab-*`) were measured on a running server. Their numbers are lines in [`logs/SUMMARY.md`](logs/SUMMARY.md); only their start logs are files. The same holds for night 3's variants (`np-*`), whose numbers are also in `night-perf.jsonl`. The pinned-RAM variant never reached health, so it has no start log.
 
 ## `quality/`
 

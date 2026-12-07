@@ -55,5 +55,6 @@ The scripts that ran each round, switch and night. They log one line per result 
   - [`venv_next.sh`](runs/venv_next.sh): the newest nightly, in a separate venv;
   - [`vis.sh`](runs/vis.sh): vision rounds.
 - **Night 3:** [`night_perf.sh`](runs/night_perf.sh) with [`np_measure.py`](np_measure.py). Its `decide()` holds the rules for a winner, and its certification and rollback are written into the script. Whatever happens, it ends on `prod.env` with a health check.
+- **After night 3:** [`ab_seq16.sh`](runs/ab_seq16.sh), the 10-round agent A/B of 8 against 16 sequences, with its rule fixed before the runs. It promoted 16 sequences.
 
-The test scripts that take production down (`unc_test.sh`, `sm80_test.sh`, `dflash_test.sh`, `dflash_k.sh`, `acc_test.sh`, `stock_acc.sh`, `night_perf.sh`) put it back from a `trap` on exit: `active.env` back to `prod.env`, a restart, and the warm-up.
+The test scripts that take production down (`unc_test.sh`, `sm80_test.sh`, `dflash_test.sh`, `dflash_k.sh`, `acc_test.sh`, `stock_acc.sh`, `night_perf.sh`, `ab_seq16.sh`) put it back from a `trap` on exit: `active.env` back to `prod.env`, a restart, and the warm-up.

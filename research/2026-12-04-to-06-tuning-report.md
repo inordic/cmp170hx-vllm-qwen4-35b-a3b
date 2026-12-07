@@ -1,6 +1,68 @@
-# Qwen4-35B-A3B on the CMP 170HX: tuning report, 2026-12-04 to 12-06
+# Qwen4-35B-A3B on the CMP 170HX: tuning report, 2026-12-04 to 12-07
 
 The working report, written as the work went, newest section first. It is kept as written, except for internal housekeeping (client set-up, disk clean-up, open questions), which is left out. Paths refer to our box: `/root/tune/q4` is [`bench/`](../bench/) and [`results/`](../results/) here, `/etc/qwen4` is [`config/`](../config/). The README has the current summary.
+
+## Night 3 results, 2026-12-07 early morning
+
+**Production runs 16 sequences since 00:23 UTC.** Nothing else from the night made it. The night script ran from 22:00
+to 00:08 UTC; a 10-round agent A/B after it decided the 16-sequence question. Between restarts the server ran the variant
+under test, and from 22:17 to 23:08 nothing served while the pinned variant hung. It ended on `prod.env`, boot-safe.
+
+| Variant | Prefill 1K–250K, geo. mean | 16K TTFT, fresh | Code / copy | 4 / 8 / 16 users | KL vs base |
+|---|---:|---:|---:|---:|---:|
+| base: production, 8 sequences | 7,909 | 2.37 s | 203.1 / 252.7 | 358 / 488 / 481 | |
+| base2: the same, restarted | 6,349 | 2.44 s | 194.7 / 252.1 | 336 / 480 / 482 | 0.0098 |
+| n-gram table pinned in RAM | not healthy after 45 min | | | | |
+| + transparent huge pages | skipped (needs the RAM run) | | | | |
+| A100 MoE config | 7,575 | 2.34 s | 200.6 / 252.7 | 344 / 459 / 486 | 0.0100 |
+| **16 sequences** | **7,910** | **2.31 s** | **209.6 / 253.4** | **365 / 510 / 665** | **0.0098** |
+
+**The pinned table.** `{"disk_offload":false}` started at 22:17 and was still in model loading at 23:02, when the
+start script gave up. During that time:
+- nothing reached the GPU (4 GB used);
+- the container's page cache held 43 GB, with 7 GB available;
+- the load average stood at 135–150, and SSH took minutes to answer.
+
+Once the engine was stopped, memory came back within minutes and the next variant started normally. Most likely the 41 GB of weight files and a 38 GB
+pinned copy of the table cannot pass through 48 GB of container RAM together. The fast path PixelML measured (table on
+the GPU, +18.6% decode) stays out of reach with INT8 weights, and the pinned step towards it does not fit this
+container. The table stays on disk.
+
+**The A100 MoE config.** The start log confirms vLLM read it for the 4 BF16-expert layers. 8 users fell to 459 tok/s,
+below both production runs (480–488); code and prefill moved within restart noise. Rejected.
+
+**16 sequences.** Every speed number was at or above production, 16 users by 1.38×, and the output stayed within
+restart noise (KL 0.0098 against base, the same as base2 against base). Certification:
+- function, multi-turn, tool stream, effort and vision checks passed;
+- agent ×5: 99/100 solved, with two faults:
+  - one step cap (`long_loop`, thinking off), which the rule allows;
+  - one `weather_parallel` answer (thinking high) whose three parallel `get_weather` calls each carried an unknown
+    argument `celsius`.
+
+  The rule allows no malformed call, so the script rejected the variant and put production back at 00:08.
+
+That kind of fault had not appeared in 540 earlier agent tasks, and it came from a single answer. So I ran an A/B with
+the rule fixed before the runs ([`ab_seq16.sh`](../bench/runs/ab_seq16.sh)). 16 sequences would be promoted only if:
+- its KL against base stays within restart noise;
+- it solves ≥95% of 200 tasks with ≤4 step caps;
+- it makes 0 malformed calls, or no more than production makes in its own 10 rounds.
+
+Results:
+- production (8): 199/200 solved, 651 tool calls, 0 faults;
+- 16 sequences: 200/200 solved, 668 tool calls, 0 faults.
+
+It was promoted at 00:23, and the old config is kept as `prod-pre-seq16.env`. Over 300 tasks, the 16-sequence config had
+one malformed answer; the 8-sequence configs had none in 740. That difference is within chance (Fisher's exact test, p ≈ 0.3).
+
+**Checked after the switch:**
+- `active.env` points to `prod.env`, and `prod.env` differs from the previous production only in `MAX_SEQS=16`;
+- the running server reports `max_num_seqs` 16 and a 1,048,576-token context;
+- health is 200, and the function and vision checks pass;
+- the warm-up ran after the start;
+- `qwen4-prod-at-boot` and `qwen4-server` are enabled, and no test timer is left.
+
+**Noise.** The two identical production runs differ by 20% in mean prefill (7,909 against 6,349) and by 4% in code
+decode. The MoE and 16-sequence rules compare against the first, faster run, so they lean towards keeping production.
 
 ## Tool fix, memory test and night run plan, 2026-12-06 afternoon
 

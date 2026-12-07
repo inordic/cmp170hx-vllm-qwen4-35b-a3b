@@ -2,6 +2,39 @@
 
 The working report, written as the work went, newest section first. It is kept as written, except for internal housekeeping (client set-up, disk clean-up, open questions), which is left out. Paths refer to our box: `/root/tune/q4` is [`bench/`](../bench/) and [`results/`](../results/) here, `/etc/qwen4` is [`config/`](../config/). The README has the current summary.
 
+## Stock weights back in production, 2026-12-07 morning
+
+**Production runs the stock W8A8 weights since 06:03 UTC.** The profile is otherwise unchanged: sm80 patch, DFlash2 k=3,
+FP8 KV, 1M context, 16 sequences, and the tool-fit line in the encoder. Only `MODEL` changed, from `…-unc-vision` to
+`…-vision`; the old profile is kept as `prod-pre-normal.env`. [`normal_switch.sh`](../bench/runs/normal_switch.sh) ran the
+same tests the uncensored weights had, on the production server, from 06:00 to 06:52 UTC. Production was down for the
+3-minute restart only.
+
+| Test | Uncensored (night 3 / 12-05 / 12-06) | Stock, 12-07 |
+|---|---:|---:|
+| Prefill 1K–250K, geo. mean | 7,910 | 7,519 |
+| 16K time to first token, fresh | 2.31 s | 2.27 s |
+| Code / copy decode | 209.6 / 253.4 | 200.6 / 247.5 |
+| 4 / 8 / 16 users | 365 / 510 / 665 | 346 / 495 / 652 |
+| KV pool | 1,369,485 | 1,369,485 |
+| Function, multi-turn, tool stream, effort, vision | pass | pass |
+| Agent check ×10 | 200/200, 0 faults | 199/200, 644 calls, 0 faults (miss: invoice, effort `off`) |
+| Refusals, thinking off / high | 1 / 3 | 93 / 95 |
+| EvalPlus | 79.9% | 76.2% (−3.7 pt, p = 0.025) |
+| BFCL 600, line in the server for both | 81.2% | 83.7% (+2.5 pt, p = 0.032) |
+| BFCL 1,040 | 77.2% (no line) | 82.2% (line) |
+
+- **Speed.** The differences are inside restart noise: two runs of one config differed by 20% in prefill in night 3.
+- **KL.** Against the stock probes of 12-05 (v18), the KL is 0.0101, at the noise floor of 0.0096. Against the uncensored
+  probes it is 0.0245–0.0247, the size of the edit. So the newer stack (sm80, DFlash2, 16 sequences) does not move the
+  stock model's output.
+- **Quality against the stock run of 12-05.** EvalPlus is 76.2% against 75.1% (p = 0.51), so the stack costs nothing.
+  BFCL is 82.2% against 79.7% (p = 0.013), all of it in irrelevance (74 → 87%) and live irrelevance (77.3 → 83.3%): the
+  tool-fit line works on the stock weights too.
+- **Stock against uncensored.** The edit writes better code, mostly on MBPP+ (76.5% against 70.4%). The stock weights
+  decide better when no tool fits (irrelevance 87% against 78%, live 83.3% against 75.3%, both with the line). Agents and
+  speed are the same.
+
 ## Night 3 results, 2026-12-07 early morning
 
 **Production runs 16 sequences since 00:23 UTC.** Nothing else from the night made it. The night script ran from 22:00

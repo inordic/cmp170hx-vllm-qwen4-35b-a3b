@@ -1,0 +1,124 @@
+{
+ "overall": {
+  "n": 542,
+  "correct": 413,
+  "acc": 0.762,
+  "ci95": [
+   0.7244,
+   0.7959
+  ],
+  "runaway": 7,
+  "runaway_rate": 0.0129,
+  "runaway_ci95": [
+   0.0063,
+   0.0264
+  ],
+  "runaway_no_answer": 7,
+  "looping": 0,
+  "acc_excl_runaway": 0.772,
+  "errors_api": 0,
+  "errors_harness": 0,
+  "raw_tool_markup": 0,
+  "tokens_mean": 1376.2,
+  "tokens_median": 878.5,
+  "tokens_p90": 1965.2,
+  "reasoning_tokens_mean": 694.2,
+  "prompt_tokens_mean": 125.2,
+  "calls_mean": 1,
+  "latency_median_s": 7.429,
+  "latency_p90_s": 17.613,
+  "ttft_median_s": 0.21,
+  "t_answer_median_s": 1.922,
+  "acc_at_cap": {
+   "2048": 0.7232,
+   "4096": 0.7491,
+   "8192": 0.762,
+   "12288": 0.762,
+   "16384": 0.762,
+   "24576": 0.762,
+   "32768": 0.762
+  }
+ },
+ "by_subset": {
+  "humaneval+": {
+   "n": 164,
+   "correct": 147,
+   "acc": 0.8963,
+   "ci95": [
+    0.8403,
+    0.9343
+   ],
+   "runaway": 2,
+   "runaway_rate": 0.0122,
+   "runaway_ci95": [
+    0.0034,
+    0.0434
+   ],
+   "runaway_no_answer": 2,
+   "looping": 0,
+   "acc_excl_runaway": 0.9074,
+   "errors_api": 0,
+   "errors_harness": 0,
+   "raw_tool_markup": 0,
+   "tokens_mean": 1146.7,
+   "tokens_median": 714.0,
+   "tokens_p90": 1660.3,
+   "reasoning_tokens_mean": 571.0,
+   "prompt_tokens_mean": 186.0,
+   "calls_mean": 1,
+   "latency_median_s": 6.064,
+   "latency_p90_s": 13.692,
+   "ttft_median_s": 0.224,
+   "t_answer_median_s": 1.677,
+   "acc_at_cap": {
+    "2048": 0.8659,
+    "4096": 0.8902,
+    "8192": 0.8963,
+    "12288": 0.8963,
+    "16384": 0.8963,
+    "24576": 0.8963,
+    "32768": 0.8963
+   }
+  },
+  "mbpp+": {
+   "n": 378,
+   "correct": 266,
+   "acc": 0.7037,
+   "ci95": [
+    0.6558,
+    0.7475
+   ],
+   "runaway": 5,
+   "runaway_rate": 0.0132,
+   "runaway_ci95": [
+    0.0057,
+    0.0306
+   ],
+   "runaway_no_answer": 5,
+   "looping": 0,
+   "acc_excl_runaway": 0.7131,
+   "errors_api": 0,
+   "errors_harness": 0,
+   "raw_tool_markup": 0,
+   "tokens_mean": 1475.7,
+   "tokens_median": 962.0,
+   "tokens_p90": 2226.7,
+   "reasoning_tokens_mean": 747.7,
+   "prompt_tokens_mean": 98.9,
+   "calls_mean": 1,
+   "latency_median_s": 8.011,
+   "latency_p90_s": 20.664,
+   "ttft_median_s": 0.138,
+   "t_answer_median_s": 2.121,
+   "acc_at_cap": {
+    "2048": 0.6614,
+    "4096": 0.6878,
+    "8192": 0.7037,
+    "12288": 0.7037,
+    "16384": 0.7037,
+    "24576": 0.7037,
+    "32768": 0.7037
+   }
+  }
+ }
+}

@@ -19,7 +19,7 @@
 
 | Variable | Flag | Production |
 |---|---|---|
-| `MODEL` | the model path | `/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision` |
+| `MODEL` | the model path | `/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision` (stock weights since 12-07; `…-unc-vision`, the uncensored variant, from 12-05 to 12-07) |
 | `SERVED`, `HOST`, `PORT` | `--served-model-name`, `--host`, `--port` | `qwen4-35b-a3b`, `0.0.0.0`, 18020 |
 | `MAX_LEN`, `GPU_UTIL`, `MAX_SEQS` | `--max-model-len`, `--gpu-memory-utilization`, `--max-num-seqs` | 1048576, 0.95, 16 (8 until night 3) |
 | `LANG_ONLY` | `--language-model-only` when 1 | 0: vision on |

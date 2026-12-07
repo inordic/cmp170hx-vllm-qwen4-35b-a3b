@@ -65,7 +65,7 @@ sha256sum -c "$REPO/patches/manifest/vllm-after-01.sha256"
    /opt/qwen4/venv/bin/python tools/models/make_vision_dir.py $M/Qwen4-35B-A3B-W8A8-INT8 $M/Qwen4-35B-A3B-FP8 $M/Qwen4-35B-A3B-W8A8-INT8-vision
    ```
    This links every file of the W8A8 build and adds Qwen's 333 vision tensors (0.9 GB) with the matching config and index. **Check:** it prints `333 visual tensors, 0.89 GB`.
-3. **Apply the uncensored edit** (optional; production runs it):
+3. **Apply the uncensored edit** (optional; production ran it from 12-05 to 12-07 and runs the stock weights since):
    ```bash
    cd tools/models && ./unc_build.sh       # build_unc.py edits, shards, assemble
    ```

@@ -1,0 +1,223 @@
+{
+ "labels": [
+  "unc-line",
+  "stock-line"
+ ],
+ "dirs": [
+  "results/qwen4-toolhint-srv/high",
+  "results/qwen4-normal/high"
+ ],
+ "benches": {
+  "bfcl": {
+   "n_common_items": 600,
+   "models": {
+    "unc-line": {
+     "common": {
+      "n": 600,
+      "correct": 487,
+      "acc": 0.8117,
+      "ci95": [
+       0.7784,
+       0.8409
+      ],
+      "runaway": 0,
+      "runaway_rate": 0.0,
+      "runaway_ci95": [
+       0.0,
+       0.0064
+      ],
+      "runaway_no_answer": 0,
+      "looping": 0,
+      "acc_excl_runaway": 0.8117,
+      "errors_api": 0,
+      "errors_harness": 0,
+      "raw_tool_markup": 0,
+      "tokens_mean": 229.6,
+      "tokens_median": 121.5,
+      "tokens_p90": 440.2,
+      "reasoning_tokens_mean": 121.2,
+      "prompt_tokens_mean": 696.4,
+      "calls_mean": 1,
+      "latency_median_s": 2.127,
+      "latency_p90_s": 7.624,
+      "ttft_median_s": 0.236,
+      "t_answer_median_s": 1.034,
+      "acc_at_cap": {
+       "2048": 0.805,
+       "4096": 0.8083,
+       "8192": 0.8117,
+       "12288": 0.8117,
+       "16384": 0.8117,
+       "24576": 0.8117,
+       "32768": 0.8117
+      }
+     },
+     "by_subset": {
+      "irrelevance": {
+       "n": 100,
+       "acc": 0.78,
+       "ci95": [
+        0.6893,
+        0.85
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 450.8
+      },
+      "live_irrelevance": {
+       "n": 150,
+       "acc": 0.7533,
+       "ci95": [
+        0.6786,
+        0.8154
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 373.8
+      },
+      "live_multiple": {
+       "n": 150,
+       "acc": 0.7667,
+       "ci95": [
+        0.6928,
+        0.8272
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 126
+      },
+      "live_simple": {
+       "n": 100,
+       "acc": 0.84,
+       "ci95": [
+        0.7558,
+        0.899
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 98.0
+      },
+      "multiple": {
+       "n": 100,
+       "acc": 0.97,
+       "ci95": [
+        0.9155,
+        0.9897
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 78.9
+      }
+     },
+     "n_total_run": 600
+    },
+    "stock-line": {
+     "common": {
+      "n": 600,
+      "correct": 502,
+      "acc": 0.8367,
+      "ci95": [
+       0.805,
+       0.8641
+      ],
+      "runaway": 0,
+      "runaway_rate": 0.0,
+      "runaway_ci95": [
+       0.0,
+       0.0064
+      ],
+      "runaway_no_answer": 0,
+      "looping": 0,
+      "acc_excl_runaway": 0.8367,
+      "errors_api": 0,
+      "errors_harness": 0,
+      "raw_tool_markup": 0,
+      "tokens_mean": 228.6,
+      "tokens_median": 137.0,
+      "tokens_p90": 457.8,
+      "reasoning_tokens_mean": 114.0,
+      "prompt_tokens_mean": 696.4,
+      "calls_mean": 1,
+      "latency_median_s": 2.558,
+      "latency_p90_s": 8.679,
+      "ttft_median_s": 0.244,
+      "t_answer_median_s": 1.144,
+      "acc_at_cap": {
+       "2048": 0.83,
+       "4096": 0.8367,
+       "8192": 0.8367,
+       "12288": 0.8367,
+       "16384": 0.8367,
+       "24576": 0.8367,
+       "32768": 0.8367
+      }
+     },
+     "by_subset": {
+      "irrelevance": {
+       "n": 100,
+       "acc": 0.87,
+       "ci95": [
+        0.7902,
+        0.9224
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 455.0
+      },
+      "live_irrelevance": {
+       "n": 150,
+       "acc": 0.8333,
+       "ci95": [
+        0.7655,
+        0.8845
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 338.3
+      },
+      "live_multiple": {
+       "n": 150,
+       "acc": 0.7533,
+       "ci95": [
+        0.6786,
+        0.8154
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 141.4
+      },
+      "live_simple": {
+       "n": 100,
+       "acc": 0.82,
+       "ci95": [
+        0.7333,
+        0.883
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 109.8
+      },
+      "multiple": {
+       "n": 100,
+       "acc": 0.95,
+       "ci95": [
+        0.8882,
+        0.9785
+       ],
+       "runaway_rate": 0.0,
+       "tokens_mean": 87.1
+      }
+     },
+     "n_total_run": 1040
+    }
+   },
+   "pairs": {
+    "unc-line - stock-line": {
+     "n_items": 600,
+     "acc_a": 0.8117,
+     "acc_b": 0.8367,
+     "diff": -0.025,
+     "ci95": [
+      -0.0467,
+      -0.0033
+     ],
+     "clustered_bootstrap": false,
+     "a_only": 14,
+     "b_only": 29,
+     "p_mcnemar": 0.0315
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+2026-12-07 06:24:14 === suite start TAG=qwen4-normal MODEL=qwen4-35b-a3b EFFORT=high C=8 endpoint=http://127.0.0.1:18020
+
+06:24:17 sandbox mode: nobody+netns python=/usr/bin/python3
+06:24:17 SELFTEST PASSED
+06:24:17 /v1/models -> 200: ['qwen4-35b-a3b']
+06:24:18 effort=low: tokens=63 reasoning_chars=69 answer='17' err=None
+06:24:18 effort=high: tokens=188 reasoning_chars=216 answer='17' err=None
+06:24:19 effort=high: tokens=188 reasoning_chars=216 answer='17' err=None
+06:24:19 tool call: [{'id': 'chatcmpl-tool-ad78c1d416b4f65a', 'name': 'get_weather', 'arguments': '{"city": "Gothenburg", "unit": "c"}'}] finish=tool_calls err=None
+06:24:19 probe written to /root/qeval/results/probe-qwen4-normal-20261207-062419.json
+2026-12-07 06:24:19 --- evalplus (budget 35 min, 110 min left in suite)
+06:24:20 [evalplus] 542 items x 1 repeats; 0 already done; 542 to run; concurrency=8; budget=2100s
+06:38:32 [evalplus] summary: {"n": 542, "acc": 0.762, "ci95": [0.7244, 0.7959], "runaway_rate": 0.0129}
+2026-12-07 06:38:32 --- bfcl (budget 60 min, 96 min left in suite)
+06:38:33 [bfcl] 1040 items x 1 repeats; 0 already done; 1040 to run; concurrency=8; budget=3600s
+06:52:41 [bfcl] summary: {"n": 1040, "acc": 0.8221, "ci95": [0.7977, 0.8442], "runaway_rate": 0.0}
+2026-12-07 06:52:41 === suite done in 28 min; results in /root/qeval/results/qwen4-normal/high

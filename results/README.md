@@ -4,7 +4,7 @@ Every number in the README comes from a file here. All runs used one CMP 170HX a
 
 | Path | Contents |
 |---|---|
-| [`logs/SUMMARY.md`](logs/SUMMARY.md) | the timestamped log of everything from 2026-12-04 to 12-06: every round, check, A/B, quality run, switch and incident, one line per result, tagged by run (`[v16-1m-fp8kv]`, `[unc]`, `[sm80]`, `[acc]`, `[drafter-run]`, `[toolhint]`, `[night-perf]` …) |
+| [`logs/SUMMARY.md`](logs/SUMMARY.md) | the timestamped log of everything from 2026-12-04 to 12-07: every round, check, A/B, quality run, switch and incident, one line per result, tagged by run (`[v16-1m-fp8kv]`, `[unc]`, `[sm80]`, `[acc]`, `[drafter-run]`, `[toolhint]`, `[night-perf]`, `[normal]` …) |
 | [`logs/rounds.log`](logs/rounds.log) | night 1's rounds v1–v20 in one table |
 | [`logs/unc-build.log`](logs/unc-build.log) | the uncensored INT8 build: quantizer check, per-layer rank-2 check, shards written |
 | [`logs/quality-*.log`](logs/) | the quality-suite runs' progress logs |
@@ -15,7 +15,7 @@ Every number in the README comes from a file here. All runs used one CMP 170HX a
 
 ## `r/`: one file per run and test
 
-`<run>` is the profile name from [`config/variants/`](../config/variants/) (`v1-card` … `v20-fp8ple`, `final`, `unc`, `sm80`, `dflash-fa2` = DFlash2 k=7, `dflash-k4`, `dflash-k3`), night 3's variants (`np-base`, `np-base2`, `np-moe`, `np-seq16`), or the name of a check (`prod`, `prod-k3`, `cert-k3`, `cert-seq16`, `ab-seq8`, `ab-seq16`, `toolhint`, `ram48`, `irr`, `tooltest`).
+`<run>` is the profile name from [`config/variants/`](../config/variants/) (`v1-card` … `v20-fp8ple`, `final`, `unc`, `sm80`, `dflash-fa2` = DFlash2 k=7, `dflash-k4`, `dflash-k3`), night 3's variants (`np-base`, `np-base2`, `np-moe`, `np-seq16`) and the stock weights of 12-07 (`np-normal`), or the name of a check (`prod`, `prod-k3`, `cert-k3`, `cert-seq16`, `ab-seq8`, `ab-seq16`, `normal`, `toolhint`, `ram48`, `irr`, `tooltest`).
 
 | Test | Script | Format |
 |---|---|---|
@@ -49,6 +49,7 @@ Per run: `<tag>/<effort>/<bench>.jsonl.gz` with one line per item, plus `<bench>
 | `qwen4-unc` | uncensored W8A8 | BFCL (1,040), EvalPlus |
 | `qwen4-tool-base`, `qwen4-tool-line` | production on 12-06, without and with the tool-fit line from the client | BFCL 600 |
 | `qwen4-toolhint-srv` | production with the line in the server (patch 03) | BFCL 600 |
+| `qwen4-normal` | the stock weights on the 12-07 production config (sm80, DFlash2 k=3, 16 sequences, line in the server) | BFCL (1,040), EvalPlus |
 
 | Comparison | |
 |---|---|
@@ -56,5 +57,7 @@ Per run: `<tag>/<effort>/<bench>.jsonl.gz` with one line per item, plus `<bench>
 | [`compare_qwen4_w8a8_vs_fp8`](quality/compare_qwen4_w8a8_vs_fp8.md) | W8A8 at `high` and `xhigh` against the official FP8 on EvalPlus |
 | [`compare_qwen4_unc`](quality/compare_qwen4_unc.md) | stock against uncensored, BFCL and EvalPlus |
 | [`compare_tool_base_vs_line`](quality/compare_tool_base_vs_line.md) | the tool-fit line from the client |
+| [`compare_qwen4_normal`](quality/compare_qwen4_normal.md) | the stock weights of 12-05 and 12-07 against the uncensored weights, BFCL and EvalPlus |
+| [`compare_qwen4_normal_line`](quality/compare_qwen4_normal_line.md) | uncensored against stock, both with the line in the server, BFCL 600 |
 
 The irrelevance runs at effort `off` and `xhigh` have no paired table; their scores are in `qwen4-w8a8/{off,xhigh}/bfcl_irr.summary.json`.

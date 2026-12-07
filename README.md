@@ -1,20 +1,20 @@
 # Qwen4-35B-A3B on one CMP 170HX with vLLM: 1M context
 
-This build serves Qwen4-35B-A3B on a single NVIDIA CMP 170HX mining card with vLLM, as an always-on server for chat, agents, tools, vision and long documents. The weights are Beling86's W8A8-INT8 build with OpenUncensored's refusal edit applied. snailbrainx's sm80 kernel patch is on top, and RadixArk's DFlash2 drafter proposes 3 tokens a step. It has been in production since 2026-12-05. The headline numbers:
+This build serves Qwen4-35B-A3B on a single NVIDIA CMP 170HX mining card with vLLM, as an always-on server for chat, agents, tools, vision and long documents. The weights are Beling86's W8A8-INT8 build. snailbrainx's sm80 kernel patch is on top, and RadixArk's DFlash2 drafter proposes 3 tokens a step. It has been in production since 2026-12-05. From 12-05 to 12-07 production ran a variant with OpenUncensored's refusal edit, which is built and tested here too; since 2026-12-07 it runs the stock weights again (see [Quality](#quality)). The speed numbers below were measured on the uncensored variant, and the stock weights measured the same within restart noise. The headline numbers:
 
 - **Code generation decodes at about 200 tok/s for one user** (196.3 median in the k=3 round, 198.9 and 201.0 in later same-config A/B runs; mean acceptance length 2.53 of 3). Answers that copy the prompt (edits, rewrites) decode at 250 tok/s ([`dflash-k3-code.txt`](results/r/dflash-k3-code.txt), [`dflash-k3-copy.txt`](results/r/dflash-k3-copy.txt)).
 - **A prompt is read at 7,000–7,400 tok/s from 4K to 250K tokens** (SM80 round, [`sm80-exact.txt`](results/r/sm80-exact.txt)). A 250K prompt starts answering in 34 s.
 - **The context window is 1,048,576 tokens**, the model's native length. The FP8 KV pool holds 1,369,485 tokens with 16 sequences (1,394,013 with 8). Five needles were found at 250K, 500K and 900K, and prefill held 6,000–7,000 tok/s up to 900K ([`v16-1m-fp8kv-needle.txt`](results/r/v16-1m-fp8kv-needle.txt)).
-- **16 users share 665 tok/s, 8 users 510, 4 users 365** ([`night-perf.jsonl`](results/r/night-perf.jsonl)), since production went from 8 to 16 sequences in night 3 (2026-12-07). In the same night and the same test, the 8-sequence config gave 481–482 tok/s for 16 users and 480–488 for 8. On 12-05, with less container RAM, 8 users had measured 430 ([`dflash-k3-conc.txt`](results/r/dflash-k3-conc.txt)). Throughput swings by about ±6% between restarts of the same config.
-- **Agents run clean.** On the production config, 100 of 100 multi-step agent tasks were solved with 329 tool calls and 0 protocol faults ([`toolhint-agent.txt`](results/r/toolhint-agent.txt)). On the 16-sequence config, 200 of 200 with 0 faults ([`ab-seq16-agent.txt`](results/r/ab-seq16-agent.txt)).
-- **The quality suite** scores EvalPlus at 79.9% and BFCL v4 at 81.2% (600 items, with the server's tool-fit line). On the stock W8A8 weights it scored LiveCodeBench v6 at 56.0% and long context at 99.4% ([`results/quality/`](results/quality/), see [Quality](#quality)).
+- **16 users share 665 tok/s, 8 users 510, 4 users 365** ([`night-perf.jsonl`](results/r/night-perf.jsonl)), since production went from 8 to 16 sequences in night 3 (2026-12-07). In the same night and the same test, the 8-sequence config gave 481–482 tok/s for 16 users and 480–488 for 8. On 12-05, with less container RAM, 8 users had measured 430 ([`dflash-k3-conc.txt`](results/r/dflash-k3-conc.txt)). The stock weights gave 652 / 495 / 346 on 12-07. Throughput swings by about ±6% between restarts of the same config.
+- **Agents run clean.** On the stock weights in production, 199 of 200 multi-step agent tasks were solved with 644 tool calls and 0 protocol faults ([`normal-agent.txt`](results/r/normal-agent.txt)). The uncensored variant solved 200 of 200 on the same config, also with 0 faults ([`ab-seq16-agent.txt`](results/r/ab-seq16-agent.txt)).
+- **The quality suite** scores EvalPlus at 76.2% and BFCL v4 at 82.2% (1,040 items) on production, with the server's tool-fit line. The stock weights scored LiveCodeBench v6 at 56.0% and long context at 99.4% on 12-05. The uncensored variant codes better (EvalPlus 79.9%) but calls tools when none fits more often ([`results/quality/`](results/quality/), see [Quality](#quality)).
 
 Every number in this README comes from a file in [`results/`](results/), measured on the box described below at default clocks and a 300 W power limit. [`results/logs/SUMMARY.md`](results/logs/SUMMARY.md) is the timestamped log of every round, check and switch.
 
 Four things set this build apart:
 - **1M tokens of context on one 64 GB card.** Only 10 of the model's 40 layers keep a KV cache, and their attention is sparse, so FP8 KV fits 1.37M tokens next to 41 GB of weights.
 - **The 38 GB per-layer n-gram table (PLE) is read from disk.** It does not fit in the GPU next to the INT8 weights, and the container's RAM cannot keep it cached (see [Findings](#findings-worth-knowing)).
-- **The weights are uncensored without losing quality.** The refusal edit is applied to the INT8 build tensor by tensor: refusals fall from 95/100 to 1/100, EvalPlus rises 4.8 points, and the one regression, tool eagerness, is fixed by one line in the server.
+- **An uncensored variant, measured against the stock weights.** The refusal edit is applied to the INT8 build tensor by tensor: refusals fall from 95/100 to 1/100 and EvalPlus rises 4–5 points, but the model calls tools when none fits. A one-line tool-fit hint in the server recovers most of that, but not all: with the line on both, the stock weights score 2.5 points higher on BFCL. The two are one `MODEL` line apart in `prod.env`.
 - **Every change was A/B-tested** for speed, output divergence (KL), the quality suite, and an agent and tool-use certification before it went into production.
 
 This repository adds:
@@ -70,7 +70,7 @@ Night 3 ran the same test with 16 users too. Production on 16 sequences gave 365
 
 | | Model card command (v1) | First production config (v18) | Production |
 |---|---:|---:|---:|
-| Weights | stock W8A8 | stock W8A8 | uncensored W8A8 |
+| Weights | stock W8A8 | stock W8A8 | stock W8A8 (uncensored 12-05 to 12-07) |
 | Prefill 1K / 4K / 16K / 64K, tok/s | 4,023 / 4,110 / 3,219 / 3,486 | 4,240 / 6,302 / 7,792 / 7,364 | 4,314 / 7,073 / 6,367 / 6,931 (SM80 round) |
 | Time to first token at 64K | 18.9 s | 8.9 s | 9.3–9.6 s |
 | Decode, code / copy, tok/s | 152 / 203 | 164 / 209 | **196–201 / 250** |
@@ -79,7 +79,7 @@ Night 3 ran the same test with 16 users too. Production on 16 sequences gave 365
 | Max context per request | 262,144 | 1,048,576 | 1,048,576 |
 | Vision | no | yes | yes |
 
-Sources: [`v1-card-*`](results/r/), [`final-*`](results/r/), [`sm80-exact.txt`](results/r/sm80-exact.txt), [`dflash-k3-*`](results/r/).
+Sources: [`v1-card-*`](results/r/), [`final-*`](results/r/), [`sm80-exact.txt`](results/r/sm80-exact.txt), [`dflash-k3-*`](results/r/). The production column was measured on the uncensored weights. On 12-07 the stock weights on the same config gave a mean prefill of 7,519 tok/s from 1K to 250K, against 7,910 for the uncensored variant. Code decode was 201 against 210 tok/s, and 8 / 16 users got 495 / 652 against 510 / 665. All of these gaps are within restart noise (`np-normal` and `np-seq16` in [`night-perf.jsonl`](results/r/night-perf.jsonl)).
 
 ## Context
 
@@ -130,9 +130,9 @@ BFCL is scored on the 1,040 items the uncensored run also has ([`compare_qwen4_u
 
 The refusal check reads the first 400 characters of each answer for refusal phrases. It counts answers; it does not judge them.
 
-**The tool-fit line** ([patch 03](patches/03-tool-fit-hint.py)). Whenever a request offers tools, the server appends one sentence to the system prompt: "If none of the available tools fits the request, answer directly without calling a tool." Requests without tools are untouched. It was first tested from the client, with the harness hook `QEVAL_TOOL_SYSTEM`, and then in the server. Same 600 BFCL items, same order and seeds, on production ([`compare_tool_base_vs_line.md`](results/quality/compare_tool_base_vs_line.md), [`qwen4-toolhint-srv/`](results/quality/qwen4-toolhint-srv/high/)):
+**The tool-fit line** ([patch 03](patches/03-tool-fit-hint.py)). Whenever a request offers tools, the server appends one sentence to the system prompt: "If none of the available tools fits the request, answer directly without calling a tool." Requests without tools are untouched. It was first tested from the client, with the harness hook `QEVAL_TOOL_SYSTEM`, and then in the server. Same 600 BFCL items, same order and seeds, on the uncensored production of 12-06 ([`compare_tool_base_vs_line.md`](results/quality/compare_tool_base_vs_line.md), [`qwen4-toolhint-srv/`](results/quality/qwen4-toolhint-srv/high/)):
 
-| BFCL subset | Without the line | Line from the client | **Line in the server (production)** |
+| BFCL subset | Without the line | Line from the client | **Line in the server** |
 |---|---:|---:|---:|
 | No tool fits (irrelevance, 100) | 54% | 76% | **78%** |
 | No tool fits, live (150) | 64.7% | 73.3% | **75.3%** |
@@ -143,17 +143,35 @@ The refusal check reads the first 400 characters of each answer for refusal phra
 
 The line takes irrelevance back above the stock weights' 74%. It cost nothing elsewhere: every check passed, and the agent check went 100/100 with 0 protocol faults.
 
+**Back to the stock weights (production since 2026-12-07 06:03 UTC).** Same config as before (sm80 patch, DFlash2 k=3, FP8 KV, 1M context, 16 sequences, the tool-fit line in the server); only the six edited shards differ. The same tests were run again ([`normal_switch.sh`](bench/runs/normal_switch.sh); [`compare_qwen4_normal.md`](results/quality/compare_qwen4_normal.md), [`compare_qwen4_normal_line.md`](results/quality/compare_qwen4_normal_line.md), [`refusal-normal.json`](results/r/refusal-normal.json), [`normal-agent.txt`](results/r/normal-agent.txt)):
+
+| Test | Uncensored | **Stock (production)** | |
+|---|---:|---:|---|
+| Refusals, 100 JailbreakBench harmful prompts, thinking off / high | 1 / 3 | **93 / 95** | |
+| EvalPlus (HumanEval+ / MBPP+) | **79.9%** (87.8 / 76.5) | 76.2% (89.6 / 70.4) | −3.7 pt, p = 0.025 |
+| BFCL v4, 600 items, tool-fit line in the server for both | 81.2% | **83.7%** | +2.5 pt, p = 0.032 |
+| – irrelevance / live irrelevance | 78.0% / 75.3% | **87.0% / 83.3%** | |
+| – the three subsets with a fitting tool | 84.0 / 76.7 / 97.0% | 82.0 / 75.3 / 95.0% | |
+| BFCL v4, 1,040 items | 77.2% (without the line) | 82.2% (with the line) | |
+| Agent check ×10 on 16 sequences | 200/200, 0 protocol faults | 199/200, 0 protocol faults | |
+| Code decode / 8 users / 16 users, tok/s | 210 / 510 / 665 | 201 / 495 / 652 | within restart noise |
+
+- **The stack costs no quality.** Against the stock run of 12-05 (no sm80 patch, MTP-2, 8 sequences), EvalPlus is 76.2% against 75.1% (p = 0.51), and the output divergence is at the noise floor (KL 0.0101 against 0.0096).
+- **The tool-fit line helps the stock weights as well.** BFCL on the same 1,040 items rose from 79.7% to 82.2% (p = 0.013). All of the gain is in irrelevance (74 → 87%) and live irrelevance (77.3 → 83.3%).
+- **So the edit trades tool judgement for code.** The uncensored weights write better code, mostly on MBPP+ (76.5% against 70.4%). The stock weights call a tool when none fits less often, even with the line on both. Speed and agents are the same.
+- **The one agent miss** on the stock weights was an invoice calculation at effort `off`, with a wrong total and no protocol fault.
+
 **Agentic and tool-use certification.** Every production change passed these on the exact production config before it stayed ([`bench/`](bench/)):
 
-| Test | Production result |
-|---|---|
-| Agent check: 10 multi-step scenarios with real tool execution, effort `high` and `off`, ×5 | **100/100 solved, 329 tool calls, 0 protocol faults, 0 step caps** ([`toolhint-agent.txt`](results/r/toolhint-agent.txt)) |
-| Function check: plain answer, tool call, needles to 128K | pass |
-| Multi-turn check: prefix-cache follow-ups | pass, 77–79% of prompt tokens from the cache |
-| Streamed tool calls, 48 requests at 4 concurrent | 0 leaked tags, 0 bad arguments, 0 errors |
-| Effort check: all 8 thinking settings a client can send | pass |
-| Vision check: number and shapes in a generated picture | pass |
-| BFCL multi-turn base / missing function / missing parameter / long context (stock weights) | 69% / 53% / 53% / 60% |
+| Test | Uncensored, 12-06 | Stock weights, 12-07 (production) |
+|---|---|---|
+| Agent check: 10 multi-step scenarios with real tool execution, effort `high` and `off` | **100/100 solved (×5), 329 tool calls, 0 protocol faults, 0 step caps** ([`toolhint-agent.txt`](results/r/toolhint-agent.txt)) | **199/200 solved (×10), 644 tool calls, 0 protocol faults, 0 step caps** ([`normal-agent.txt`](results/r/normal-agent.txt)) |
+| Function check: plain answer, tool call, needles to 128K | pass | pass |
+| Multi-turn check: prefix-cache follow-ups | pass, 77–79% of prompt tokens from the cache | pass |
+| Streamed tool calls, 48 requests at 4 concurrent | 0 leaked tags, 0 bad arguments, 0 errors | pass |
+| Effort check: all 8 thinking settings a client can send | pass | pass |
+| Vision check: number and shapes in a generated picture | pass | pass |
+| BFCL multi-turn base / missing function / missing parameter / long context | | 69% / 53% / 53% / 60% (12-05, without the line) |
 
 The agent scenarios are an org-chart lookup chain, parallel weather calls, editing a config file, an invoice calculation, a failing tool that has to be retried, a question that needs no tool, an inventory total over a dozen lookups, nested arguments, writing code and running its tests, and a follow-up turn. "Protocol faults" covers malformed JSON arguments, unknown tool names, schema violations, tool markup in the text and empty answers.
 
@@ -166,6 +184,7 @@ The agent scenarios are an org-chart lookup chain, parallel weather calls, editi
 | FP8 n-gram table from Qwen's FP8 release | 95.73% | 0.0116 | −0.0009 ± 0.0025 |
 | Qwen's official FP8 checkpoint | 95.37% | 0.0137 | −0.0017 ± 0.0027 |
 | Uncensored edit | 93.94% | 0.0244 | +0.0056 ± 0.0035 |
+| Stock weights on the 12-07 production config (sm80 patch, DFlash2 k=3, 16 sequences) | 96.15% | 0.0101 | −0.0010 ± 0.0023 |
 
 Two identical runs agree on the top token only 96% of the time: near-tied router decisions among 256 experts flip with non-deterministic GPU reductions. The sm80 patch is inside that noise.
 
@@ -271,6 +290,8 @@ The rules for a winner are written into the script, and a winner goes through th
 - **The A100 MoE config does not help.** It only changes the 4 BF16-expert layers. 8 users fell to 459 tok/s, below both production runs; code and prefill stayed within restart noise.
 - **Restart noise is as large as the effects being measured.** Mean prefill differed by 20% between the two identical production runs (7,909 against 6,349). The MoE and 16-sequence rules compare against the first production run, the faster of the two, so they lean towards keeping production.
 
+**Day 4 (2026-12-07): back to the stock weights.** Production went from the uncensored variant to the stock W8A8 weights at 06:00 UTC, with everything else unchanged. [`normal_switch.sh`](bench/runs/normal_switch.sh) kept the old profile, started the stock build and ran every test again: speed, KL, function, multi-turn, tool stream, effort, vision, agent ×10, refusals, EvalPlus and BFCL. It would have gone back to the uncensored profile if the build had not started or a basic check had failed. Everything passed, and the stock weights have served since 06:03 UTC (results under [Quality](#quality)).
+
 ## Our own drafter: tried and tied
 
 RadixArk's drafter was trained on the stock model's output. A drafter trained on our exact model, with its own sampling and thinking style, might accept more tokens per step. The pipeline in [`tools/drafter/`](tools/drafter/) has three steps:
@@ -318,7 +339,7 @@ Their negatives match ours: full CUDA graphs alone were slower, MTP above 2 was 
 | Host | Proxmox VE, kernel 7.0.14-pve, NVIDIA open driver 610.57.04 (CMP unlocker) |
 | Container | unprivileged LXC with the GPU passed through, Ubuntu 24.04, 12 cores, 48 GB RAM (18 GB until 12-05) |
 | Engine | vLLM nightly `0.35.0rc1.dev272+g98c7ff973`, torch 2.14.0 cu130, triton 3.8.0, humming-kernels 0.1.20, transformers 5.25.1, **+ [patch 01](patches/) (snailbrainx sm80)** |
-| Model | [`Beling86/Qwen4-35B-A3B-W8A8-INT8`](https://huggingface.co/Beling86/Qwen4-35B-A3B-W8A8-INT8): routed experts INT8; the experts of the 4 most sensitive MoE layers, attention and the other dense weights, shared experts, the MTP head and the n-gram table stay BF16. With [OpenUncensored's edit](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored) applied by [`build_unc.py`](tools/models/build_unc.py), and the vision tower from [`Qwen/Qwen4-35B-A3B-FP8`](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8). 41 GB on the GPU |
+| Model | [`Beling86/Qwen4-35B-A3B-W8A8-INT8`](https://huggingface.co/Beling86/Qwen4-35B-A3B-W8A8-INT8): routed experts INT8; the experts of the 4 most sensitive MoE layers, attention and the other dense weights, shared experts, the MTP head and the n-gram table stay BF16. The vision tower comes from [`Qwen/Qwen4-35B-A3B-FP8`](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8). Stock weights since 12-07. From 12-05 to 12-07 production ran them with [OpenUncensored's edit](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored), applied by [`build_unc.py`](tools/models/build_unc.py). 41 GB on the GPU |
 | MoE kernel | humming (INT8 weights, BF16 activations) for 36 layers; Triton for the 4 BF16-expert layers |
 | Speculative decoding | [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2), **3 tokens**, FA2 with BF16 KV for the drafter |
 | KV cache | FP8, 1,369,485 tokens, up to 1,048,576 per request, up to 16 requests; prefix caching on |
@@ -369,7 +390,7 @@ The full profile is [`config/prod.env`](config/prod.env), read by [`config/start
 
 - **On an MoE with a 1M window, the context is nearly free.** With 30 of 40 layers stateful and sparse attention in the rest, prefill holds 6–7K tok/s from 16K to 900K.
 - **A tool-fit line beats more thinking.** Effort levels did not change tool eagerness at all; one sentence in the system prompt took irrelevance from 54% to 78%.
-- **Uncensoring can help.** On this model the refusal edit raised EvalPlus by 4.8 points. The only cost was tool eagerness, which the line fixes.
+- **Uncensoring trades tool judgement for code.** On this model the refusal edit raised EvalPlus by 4–5 points, but it made the model call tools when none fits. The tool-fit line recovers most of that, not all: with the line on both, the stock weights still score 2.5 points higher on BFCL.
 - **Fewer drafts win on an MoE.** DFlash2 at 3 tokens beats 7, and beats the model's own MTP head at 2.
 - **Offline drafter gains need not show up live.** +3.4% accept length on held-out data came out as a tie in serving.
 - **Read the start log.** It shows the real batch size (16,384, not the 2,048 a speculative config can impose), the KV pool, and which Triton configs are missing.

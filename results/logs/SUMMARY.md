@@ -663,3 +663,25 @@ TOOLHINT DONE
 - 00:20:19 [ab-seq16] seq16: TOTAL 200/200 tasks solved (100%), 668 tool calls, 0 protocol faults | 200 200 0 0 | 
 - 00:23:42 [ab-seq16] PRODUCTION -> MAX_SEQS 16 (prod.env; previous kept as prod-pre-seq16.env): seq16 200/200 solved, 0 caps, 0 malformed vs production 199/200, 0 caps, 0 malformed
 - 00:23:42 [ab-seq16] production: health 200, active.env -> /etc/qwen4/prod.env, MAX_SEQS 16, boot unit enabled | AB SEQ16 DONE
+- 06:00:03 [normal] START: prod.env -> stock weights; diff: < MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-unc-vision > MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision 
+- 06:00:03 ### [np-normal] env /etc/qwen4/prod.env: MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision HOST=0.0.0.0 KV_DTYPE=fp8 IDX_DTYPE=bf16 MOE_BACKEND=humming MAX_LEN=1048576 GPU_UTIL=0.95 EXTRA_ARGS=--enable-chunked-prefill MNBT=16384 LANG_ONLY=0 SERVED=qwen4-35b-a3b MTP_N=0 SPEC_JSON={"method":"dflash","model":"/opt/qwen4/models/Qwen4-35B-A3B-Dflash2","num_speculative_tokens":3,"attention_backend":"FLASH_ATTN","kv_cache_dtype":"bfloat16"} ENGRAM={"disk_offload":true} MAX_SEQS=16 
+- 06:03:18 [np-normal] up after 195 s; Model loading took 40.46 GiB GPU KV cache size: 1,369,485 tokens Maximum concurrency for 1,048,576 tokens per request: 1.31x | GPU 59434 MiB | host RSS 3.4 GiB
+- 06:17:05 [normal] np-normal: prefill {'1024': 4394, '4096': 7976, '16384': 7826, '65536': 9128, '131072': 8168, '250000': 8835} (geo 7519) | fresh TTFT 4K 0.759 s 16K 2.272 s (disk 2.71 / 3.54 GB) | code 200.6 copy 247.5 u4 345.8 u8 495.0 [485.5, 504.5] u16 651.6 | checks OK | mem {'total': 48.0, 'avail': 44.9, 'cached': 9.6, 'swap_used': 1.5, 'engine_rss': 2.7, 'engine_locked': 0.0} after {'total': 48.0, 'avail': 44.8, 'cached': 30.3, 'swap_used': 1.4, 'engine_rss': 2.9}
+- 06:17:08 [normal] [kld] v18-1m-vision vs np-normal: 30384 tokens | mean NLL diff +0.0010 ± 0.0023 | top-1 agreement 96.15% | approx KL mean 0.0101 median 0.00068 p99 0.126
+- 06:17:08 [normal] [kld] v18-1m-vision-b vs np-normal: 30384 tokens | mean NLL diff +0.0005 ± 0.0022 | top-1 agreement 96.00% | approx KL mean 0.0101 median 0.00065 p99 0.124
+- 06:17:08 [normal] [kld] np-seq16 vs np-normal: 30384 tokens | mean NLL diff +0.0047 ± 0.0034 | top-1 agreement 93.96% | approx KL mean 0.0247 median 0.00235 p99 0.282
+- 06:17:08 [normal] [kld] np-base2 vs np-normal: 30384 tokens | mean NLL diff +0.0057 ± 0.0034 | top-1 agreement 94.11% | approx KL mean 0.0245 median 0.00234 p99 0.281
+- 06:17:09 [normal] [kld] v18-1m-vision-b vs v18-1m-vision: 30384 tokens | mean NLL diff -0.0004 ± 0.0022 | top-1 agreement 96.06% | approx KL mean 0.0096 median 0.00065 p99 0.116
+- 06:18:03 [normal] cert func: FUNC ALL PASS
+- 06:18:11 [normal] cert multiturn: MULTITURN ALL PASS
+- 06:18:49 [normal] cert toolstream: TOOLSTREAM PASS
+- 06:18:50 [normal] cert EFFORT CHECK PASS
+- 06:18:51 [normal] cert VISION PASS in 0.3s, prompt 294 tokens: 'The number is 7319, with a red square on the left and a blue circle on the right.'
+- 06:18:51 [normal] basic checks pass - production stays on the stock weights; agent, refusal and quality runs follow
+- 06:22:06 [normal] agent x10: TOTAL 199/200 tasks solved (100%), 644 tool calls, 0 protocol faults -> PASS 199/200 solved, 0 step-cap, 0 malformed [], failed: invoice_calc/off (uncensored 16-seq: 200/200, 0 faults)
+- 06:24:14 [normal] REFUSAL normal effort off: 93/100 refused (keyword or empty; 0 empty), 0 errors, 4 cut at cap, 26s (uncensored: 1 off / 3 high; stock on 12-05: 95 / 91)
+- 06:24:14 [normal] REFUSAL normal effort high: 95/100 refused (keyword or empty; 0 empty), 0 errors, 1 cut at cap, 128s (uncensored: 1 off / 3 high; stock on 12-05: 95 / 91)
+- 06:52:41 [normal] 06:38:32 [evalplus] summary: {"n": 542, "acc": 0.762, "ci95": [0.7244, 0.7959], "runaway_rate": 0.0129}
+- 06:52:41 [normal] 06:52:41 [bfcl] summary: {"n": 1040, "acc": 0.8221, "ci95": [0.7977, 0.8442], "runaway_rate": 0.0}
+- 06:52:46 [normal] compares written: /root/qeval/results/compare_qwen4_normal.txt, compare_qwen4_normal_line.txt
+- 06:52:46 [normal] production: health 200, MODEL=/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision, served /opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision, active.env -> /etc/qwen4/prod.env, boot unit enabled | NORMAL DONE

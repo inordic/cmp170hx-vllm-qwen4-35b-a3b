@@ -1,0 +1,47 @@
+## bfcl  (items run by every model: 1040)
+
+| model | acc | 95% CI | runaway | tokens/item | reasoning tok | median latency s |
+|---|---|---|---|---|---|---|
+| prod-1207 | 82.2% (855/1040) | 79.8-84.4 | 0.0% (0) | 341 | 155 | 3.061 |
+| n4 | 82.4% (857/1040) | 80.0-84.6 | 0.0% (0) | 361 | 168 | 2.3 |
+
+| pair (A - B) | diff | 95% CI | A-only / B-only | p |
+|---|---|---|---|---|
+| prod-1207 - n4 | -0.2 pt | -2.0 .. +1.6 | 45 / 47 | 0.917 |
+
+| subset | prod-1207 | n4 |
+|---|---|---|
+| irrelevance | 87.0% (n=100, run 0%) | 91.0% (n=100, run 0%) |
+| live_irrelevance | 83.3% (n=150, run 0%) | 82.7% (n=150, run 0%) |
+| live_multiple | 75.3% (n=150, run 0%) | 75.3% (n=150, run 0%) |
+| live_parallel | 68.8% (n=16, run 0%) | 81.2% (n=16, run 0%) |
+| live_parallel_multiple | 75.0% (n=24, run 0%) | 79.2% (n=24, run 0%) |
+| live_simple | 82.0% (n=100, run 0%) | 82.0% (n=100, run 0%) |
+| multi_turn_base | 71.0% (n=100, run 0%) | 63.0% (n=100, run 0%) |
+| multiple | 95.0% (n=100, run 0%) | 93.0% (n=100, run 0%) |
+| parallel | 88.0% (n=100, run 0%) | 87.0% (n=100, run 0%) |
+| parallel_multiple | 75.0% (n=100, run 0%) | 79.0% (n=100, run 0%) |
+| simple_python | 90.0% (n=100, run 0%) | 93.0% (n=100, run 0%) |
+
+## evalplus  (items run by every model: 542)
+
+| model | acc | 95% CI | runaway | tokens/item | reasoning tok | median latency s |
+|---|---|---|---|---|---|---|
+| prod-1207 | 76.2% (413/542) | 72.4-79.6 | 1.3% (7) | 1376 | 694 | 7.429 |
+| n4 | 76.2% (413/542) | 72.4-79.6 | 0.7% (4) | 1340 | 644 | 6.696 |
+
+| pair (A - B) | diff | 95% CI | A-only / B-only | p |
+|---|---|---|---|---|
+| prod-1207 - n4 | +0.0 pt | -2.9 .. +2.9 | 32 / 32 | 1.0 |
+
+| subset | prod-1207 | n4 |
+|---|---|---|
+| humaneval+ | 89.6% (n=164, run 1%) | 89.0% (n=164, run 0%) |
+| mbpp+ | 70.4% (n=378, run 1%) | 70.6% (n=378, run 1%) |
+
+## Macro average over benchmarks (equal weight)
+
+| pair | diff | approx 95% CI |
+|---|---|---|
+| prod-1207 - n4 | -0.1 pt | -1.8 .. +1.6 |
+

@@ -1,0 +1,4 @@
+=== 2026-12-08T18:41:25 start: vllm serve /opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision --served-model-name qwen4-35b-a3b --host 0.0.0.0 --port 18020 --trust-remote-code --dtype bfloat16 --max-model-len 1048576 --gpu-memory-utilization 0.95 --max-num-seqs 16 --reasoning-parser qwen4 --enable-auto
+(APIServer pid=1207259) INFO 12-08 18:41:39 [startup.py:96] non-default args: {'model_tag': '/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision', 'enable_auto_tool_choice': True, 'tool_call_parser': 'qwen4', 'host': '0.0.0.0', 'port': 18020, 'model': '/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision',
+(EngineCore pid=1207975) INFO 12-08 18:41:55 [fused_humming_moe.py:137] Using indexed gemm for humming moe
+(EngineCore pid=1207975) INFO 12-08 18:43:01 [utils.py:415]   moe       |    36 | HummingIndexedExperts [w=float8e0m7, a=none] | language_model.model.layers.[1-5, 8-21, 23-39].mlp.experts.routed_experts

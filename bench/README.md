@@ -15,6 +15,7 @@ The tests behind every number and every production change. They talk to the serv
 | [`iomon.sh`](iomon.sh) | the engine's `read_bytes` and the page-cache size every 2 s | |
 | [`sampler.sh`](sampler.sh) `NAME` | decode steps per second, greedy against sampled (cost of the sampler) | |
 | [`np_measure.py`](np_measure.py) `NAME ENVFILE` | night 3's full measurement of one variant: memory, fresh-prompt time to first token with disk reads, prefill 1K–250K, code, copy, 4/8/16 users, function and tool checks, KL probe | one JSON line in `night-perf.jsonl` |
+| [`snail_bench.py`](snail_bench.py) `PORT USERS[,USERS…]` | the sm80 patch author's style of test, re-implemented: lists, code and prose, 400 tokens each, temperature 0, thinking off, at 1 / 8 / 16 users; reads the server's acceptance counters | a table, then `SNAIL {json}` with whole tok/s (time to first token included), stream tok/s, tokens per request and mean accepted length per case |
 
 ## Correctness and certification
 
@@ -57,5 +58,12 @@ The scripts that ran each round, switch and night. They log one line per result 
 - **Night 3:** [`night_perf.sh`](runs/night_perf.sh) with [`np_measure.py`](np_measure.py). Its `decide()` holds the rules for a winner, and its certification and rollback are written into the script. Whatever happens, it ends on `prod.env` with a health check.
 - **After night 3:** [`ab_seq16.sh`](runs/ab_seq16.sh), the 10-round agent A/B of 8 against 16 sequences, with its rule fixed before the runs. It promoted 16 sequences.
 - **Day 4:** [`normal_switch.sh`](runs/normal_switch.sh) moved production to the stock weights and ran the full test set again: speed, KL, the certification checks, agent ×10, refusals, EvalPlus and BFCL. It would have gone back to the uncensored profile only if the build had not started or a basic check had failed.
+- **Night 4** ([`runs/n4/`](runs/n4/), [the report](../research/2026-12-08-night-4-report.md)):
+  - [`prep_n4.sh`](runs/n4/prep_n4.sh) builds the patch sets, the `PATCHSET` hook, the FP8 model folders and the env files, without touching the server;
+  - [`graft_mtp.py`](runs/n4/graft_mtp.py) `SRC DST` puts Qwen's updated MTP tensors into a W8A8 folder, read by HTTP range from the BF16 release;
+  - [`n4_measure.sh`](runs/n4/n4_measure.sh) `NAME ENV [qref]` runs one variant: `np_measure.py`, `snail_bench.py`, KL against production, and optionally a prompt log-probability fetch for BF16 scoring elsewhere;
+  - [`n4_pick.py`](runs/n4/n4_pick.py) prints the stage table and the winner by speed score;
+  - [`n4_stage12.sh`](runs/n4/n4_stage12.sh) and [`n4_stage34.sh`](runs/n4/n4_stage34.sh) are the four stages, with their rules written in;
+  - [`n4_cert.sh`](runs/n4/n4_cert.sh) `FINAL_ENV` makes the winner production. It goes back to the previous config on a failed check, a missed agent bar, or a significant loss on EvalPlus or BFCL against production's run of 12-07.
 
-The test scripts that take production down (`unc_test.sh`, `sm80_test.sh`, `dflash_test.sh`, `dflash_k.sh`, `acc_test.sh`, `stock_acc.sh`, `night_perf.sh`, `ab_seq16.sh`, `normal_switch.sh`) put it back from a `trap` on exit: `active.env` back to `prod.env`, a restart, and the warm-up.
+The test scripts that take production down (`unc_test.sh`, `sm80_test.sh`, `dflash_test.sh`, `dflash_k.sh`, `acc_test.sh`, `stock_acc.sh`, `night_perf.sh`, `ab_seq16.sh`, `normal_switch.sh`, `n4_stage12.sh`, `n4_stage34.sh`, `n4_cert.sh`) put it back from a `trap` on exit: `active.env` back to `prod.env`, a restart, and the warm-up.

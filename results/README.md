@@ -4,12 +4,13 @@ Every number in the README comes from a file here. All runs used one CMP 170HX a
 
 | Path | Contents |
 |---|---|
-| [`logs/SUMMARY.md`](logs/SUMMARY.md) | the timestamped log of everything from 2026-12-04 to 12-07: every round, check, A/B, quality run, switch and incident, one line per result, tagged by run (`[v16-1m-fp8kv]`, `[unc]`, `[sm80]`, `[acc]`, `[drafter-run]`, `[toolhint]`, `[night-perf]`, `[normal]` …) |
+| [`logs/SUMMARY.md`](logs/SUMMARY.md) | the timestamped log of everything from 2026-12-04 to 12-08: every round, check, A/B, quality run, switch and incident, one line per result, tagged by run (`[v16-1m-fp8kv]`, `[unc]`, `[sm80]`, `[acc]`, `[drafter-run]`, `[toolhint]`, `[night-perf]`, `[normal]` …) |
 | [`logs/rounds.log`](logs/rounds.log) | night 1's rounds v1–v20 in one table |
 | [`logs/unc-build.log`](logs/unc-build.log) | the uncensored INT8 build: quantizer check, per-layer rank-2 check, shards written |
 | [`logs/quality-*.log`](logs/) | the quality-suite runs' progress logs |
 | [`r/`](r/) | raw output of every test, named `<run>-<test>` (below) |
 | [`quality/`](quality/) | per-item quality scores and the comparison tables |
+| [`r/n4/`](r/n4/) | night 4: `results.jsonl` (one line per variant: memory, prefill, time to first token, code, copy, decode after documents, 4/8/16 users, the patch author's test, KL, KV pool, env), the stage tables `stage1.md`, `stage2.md` and `stage34.md`, the author's test per variant (`*-snail.txt`), per-test JSON (`exact-`, `decode-`, `copy-`, `toolstream-`), start logs, the patch output, the MTP graft log, and the certification's agent, needle and refusal files |
 | [`kld-summary.txt`](kld-summary.txt) | every output-divergence comparison (top-1 agreement, approx. KL, log-likelihood change) |
 | [`drafter/`](drafter/) | the drafter nights: data run, LR pilots, the six training chunks, the holdout split, the best checkpoint's step |
 
@@ -26,7 +27,7 @@ Every number in the README comes from a file here. All runs used one CMP 170HX a
 | `-needle.txt` | [`needle_long.py`](../bench/needle_long.py) | per size: time to first token, prefill, codes found |
 | `-func.txt`, `-multi.txt`, `-tools.txt` | [`func_check.py`](../bench/func_check.py), [`multiturn_check.py`](../bench/multiturn_check.py), [`tool_stream_check.py`](../bench/tool_stream_check.py) | per case, then the pass line |
 | `-agent.txt` | [`agent_check.py`](../bench/agent_check.py) | per scenario and effort: solved, tool calls, faults; JSON lines per run; `TOTAL` |
-| `night-perf.jsonl` | [`np_measure.py`](../bench/np_measure.py) | one JSON line per night-3 variant: memory, fresh-prompt time to first token and disk reads, prefill 1K–250K, code, copy, 4/8/16 users, checks |
+| `night-perf.jsonl` | [`np_measure.py`](../bench/np_measure.py) | one JSON line per night-3 and night-4 variant: memory, fresh-prompt time to first token and disk reads, prefill 1K–250K, code, copy, 4/8/16 users, checks |
 | `-warmup1.txt`, `-warmup2.txt` | [`warmup.py`](../config/warmup.py) | the warm-up, run twice before each round: the second pass shows what the first one compiled |
 | `-startlog.txt` | | the vLLM log from start to health: resolved config, KV pool size, MoE kernel and config warnings, CUDA-graph capture |
 | `clocks-*.csv` | [`round.sh`](../bench/runs/round.sh) | SM and memory clock, power, temperatures, utilisation and throttle reasons, sampled during the round |
@@ -50,6 +51,8 @@ Per run: `<tag>/<effort>/<bench>.jsonl.gz` with one line per item, plus `<bench>
 | `qwen4-tool-base`, `qwen4-tool-line` | production on 12-06, without and with the tool-fit line from the client | BFCL 600 |
 | `qwen4-toolhint-srv` | production with the line in the server (patch 03) | BFCL 600 |
 | `qwen4-normal` | the stock weights on the 12-07 production config (sm80, DFlash2 k=3, 16 sequences, line in the server) | BFCL (1,040), EvalPlus |
+| `qwen4-n4` | production since 12-08: Qwen's FP8 weights, patch 04, the table in RAM, BF16 KV, MTP-3 | BFCL (1,040), EvalPlus |
+| `qwen4-n4-mt2` | the same config, a second run of BFCL multi-turn base | BFCL multi-turn base (100) |
 
 | Comparison | |
 |---|---|
@@ -59,5 +62,6 @@ Per run: `<tag>/<effort>/<bench>.jsonl.gz` with one line per item, plus `<bench>
 | [`compare_tool_base_vs_line`](quality/compare_tool_base_vs_line.md) | the tool-fit line from the client |
 | [`compare_qwen4_normal`](quality/compare_qwen4_normal.md) | the stock weights of 12-05 and 12-07 against the uncensored weights, BFCL and EvalPlus |
 | [`compare_qwen4_normal_line`](quality/compare_qwen4_normal_line.md) | uncensored against stock, both with the line in the server, BFCL 600 |
+| [`compare_qwen4_n4`](quality/compare_qwen4_n4.txt) | night 4's production against the 12-07 production, paired, BFCL and EvalPlus |
 
 The irrelevance runs at effort `off` and `xhigh` have no paired table; their scores are in `qwen4-w8a8/{off,xhigh}/bfcl_irr.summary.json`.

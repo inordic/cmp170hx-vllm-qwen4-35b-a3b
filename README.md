@@ -1,6 +1,33 @@
-# Qwen4-35B-A3B on one CMP 170HX with vLLM: 1M context
+# Qwen4-35B-A3B on one CMP 170HX with vLLM: 512K context, 1M available
 
-This build serves Qwen4-35B-A3B on a single NVIDIA CMP 170HX mining card with vLLM, as an always-on server for chat, agents, tools, vision and long documents. The weights are Beling86's W8A8-INT8 build. snailbrainx's sm80 kernel patch is on top, and RadixArk's DFlash2 drafter proposes 3 tokens a step. It has been in production since 2026-12-05. From 12-05 to 12-07 production ran a variant with OpenUncensored's refusal edit, which is built and tested here too; since 2026-12-07 it runs the stock weights again (see [Quality](#quality)). The speed numbers below were measured on the uncensored variant, and the stock weights measured the same within restart noise. The headline numbers:
+This build serves Qwen4-35B-A3B on a single NVIDIA CMP 170HX mining card with vLLM, as an always-on server for chat, agents, tools, vision and long documents. It has been in production since 2026-12-05.
+
+**Production since 2026-12-08 (night 4)** has these parts:
+- Qwen's official FP8 checkpoint, with Qwen's MTP update of 12-07;
+- snailbrainx's sm80 patch of 12-08 ([patch 04](patches/));
+- the 20.5 GB FP8 n-gram table held in host RAM;
+- Qwen's MTP head drafting 3 tokens;
+- BF16 KV with 512K tokens per request.
+
+Against the config before it, measured the same night, it is:
+- 17% faster on code and 34% faster on copy;
+- 29% faster after documents;
+- 35–38% faster at 8–16 users;
+- 32–38% faster on prefill.
+
+It scores the same on EvalPlus and BFCL, item by item. The cost is the context window: 1M became 512K. The 1M profile of the same night is kept, at 1.20× the old speed instead of 1.30×. The full story is in [the night-4 report](research/2026-12-08-night-4-report.md), and the table is under [Night 4](#night-4-2026-12-08-fp8-weights-the-table-in-ram-bf16-kv-and-the-mtp-update).
+
+| Night 4, same script | Production until 12-08 | **Production since 12-08** |
+|---|---:|---:|
+| Prefill 16K / 64K / 250K, tok/s | 9,476 / 8,968 / 8,820 | **12,490 / 12,389 / 11,810** |
+| Time to first token, fresh 16K prompt | 2.27 s | **1.27 s** |
+| Decode code / copy / after a document, one user | 202 / 250 / 177 | **237 / 336 / 229** |
+| 4 / 8 / 16 users, total tok/s | 354 / 489 / 636 | **444 / 660 / 875** |
+| Context per request / KV pool | 1,048,576 / 1.37M (FP8) | **524,288 / 764K (BF16)** |
+| EvalPlus / BFCL v4 (paired) | 76.2% / 82.2% | **76.2% / 82.4%** (p = 1.0 / 0.92) |
+| Agent check ×10 | 199/200, 0 protocol faults | **197/200, 0 protocol faults** |
+
+Until 12-08 production ran Beling86's W8A8-INT8 build, with snailbrainx's sm80 patch of 12-04 and RadixArk's DFlash2 drafter proposing 3 tokens a step. From 12-05 to 12-07 it ran a variant with OpenUncensored's refusal edit, which is built and tested here too; on 12-07 it went back to the stock weights (see [Quality](#quality)). **The sections from here to [Night 4](#night-4-2026-12-08-fp8-weights-the-table-in-ram-bf16-kv-and-the-mtp-update) describe that W8A8 setup.** Its speed numbers were measured on the uncensored variant, and the stock weights measured the same within restart noise. The headline numbers of the W8A8 setup:
 
 - **Code generation decodes at about 200 tok/s for one user** (196.3 median in the k=3 round, 198.9 and 201.0 in later same-config A/B runs; mean acceptance length 2.53 of 3). Answers that copy the prompt (edits, rewrites) decode at 250 tok/s ([`dflash-k3-code.txt`](results/r/dflash-k3-code.txt), [`dflash-k3-copy.txt`](results/r/dflash-k3-copy.txt)).
 - **A prompt is read at 7,000–7,400 tok/s from 4K to 250K tokens** (SM80 round, [`sm80-exact.txt`](results/r/sm80-exact.txt)). A 250K prompt starts answering in 34 s.
@@ -12,23 +39,25 @@ This build serves Qwen4-35B-A3B on a single NVIDIA CMP 170HX mining card with vL
 Every number in this README comes from a file in [`results/`](results/), measured on the box described below at default clocks and a 300 W power limit. [`results/logs/SUMMARY.md`](results/logs/SUMMARY.md) is the timestamped log of every round, check and switch.
 
 Four things set this build apart:
-- **1M tokens of context on one 64 GB card.** Only 10 of the model's 40 layers keep a KV cache, and their attention is sparse, so FP8 KV fits 1.37M tokens next to 41 GB of weights.
-- **The 38 GB per-layer n-gram table (PLE) is read from disk.** It does not fit in the GPU next to the INT8 weights, and the container's RAM cannot keep it cached (see [Findings](#findings-worth-knowing)).
+- **1M tokens of context on one 64 GB card.** Only 10 of the model's 40 layers keep a KV cache, and their attention is sparse, so FP8 KV fits 1.37M tokens next to 41 GB of weights. Since night 4, production trades that for BF16 KV at 512K, which is faster; the 1M profile is one file away.
+- **The per-layer n-gram table (PLE) lives in host RAM.** It does not fit on the GPU next to the weights. The 38 GB BF16 table was read from disk until night 4, because the container's RAM could not hold it. The 20.5 GB FP8 table of Qwen's FP8 release fits in RAM, and that alone added 32–39% prefill (see [Findings](#findings-worth-knowing)).
 - **An uncensored variant, measured against the stock weights.** The refusal edit is applied to the INT8 build tensor by tensor: refusals fall from 95/100 to 1/100 and EvalPlus rises 4–5 points, but the model calls tools when none fits. A one-line tool-fit hint in the server recovers most of that, but not all: with the line on both, the stock weights score 2.5 points higher on BFCL. The two are one `MODEL` line apart in `prod.env`.
 - **Every change was A/B-tested** for speed, output divergence (KL), the quality suite, and an agent and tool-use certification before it went into production.
 
 This repository adds:
-- **three patches:**
-  - snailbrainx's sm80 kernels and DFlash2 hooks, unchanged;
+- **four patches:**
+  - snailbrainx's sm80 kernels and DFlash2 hooks, unchanged, in two versions: 12-04 (patch 01) and 12-08 (patch 04, in production);
   - an effort-name compatibility patch for Qwen3-era clients;
   - the tool-fit line in the chat encoder (see [`patches/`](patches/));
-- **the production profile, launcher, warm-up and boot-safe units** (see [`config/`](config/));
+- **the production profile, launcher, warm-up and boot-safe units**, and a patch-set switch, so a profile starts on the sm80 patch it was measured with (see [`config/`](config/));
 - **the model build tools:** the uncensored INT8 build, the FP8-table hybrid and the downloaders (see [`tools/models/`](tools/models/));
 - **the drafter pipeline** that fine-tuned DFlash2 on our model's own output. It tied with the stock drafter, so it is not in production (see [`tools/drafter/`](tools/drafter/));
 - **the quality harness** with the tool-line hook (see [`qeval/`](qeval/));
 - **the measurements** behind every decision, and the tools that made them (see [`bench/`](bench/) and [`results/`](results/)).
 
 ## Speed
+
+The tables in this section are the W8A8 setup's, from 12-05 to 12-07. The current production numbers are at the top and under [Night 4](#night-4-2026-12-08-fp8-weights-the-table-in-ram-bf16-kv-and-the-mtp-update).
 
 **Prefill.** One cold request, real text, exact prompt length, two runs per size, medians. The production round ran to 64K. The full-size reference is the SM80 round, which drafted with MTP-2 instead of DFlash2, and the drafter does not take part in prefill. Prefill moves by ±15–20% between restarts on this box, because the n-gram table is read from disk and the page cache differs after each start.
 
@@ -83,7 +112,9 @@ Sources: [`v1-card-*`](results/r/), [`final-*`](results/r/), [`sm80-exact.txt`](
 
 ## Context
 
-The server takes prompts up to **1,048,576 tokens**. The FP8 KV pool holds 1,369,485 tokens, so one 1M request fits with room for short ones beside it.
+**Since night 4, production takes prompts up to 524,288 tokens** with BF16 KV. Its pool holds 764,198 tokens: one full request and room for short ones beside it. The 1M profile ([`n4-fp8-ram.env`](config/variants/n4-fp8-ram.env): the same FP8 weights and RAM table with FP8 KV and DFlash2 k=3) holds 1,586,150 tokens.
+
+The W8A8 setup took prompts up to **1,048,576 tokens**. Its FP8 KV pool held 1,369,485 tokens, so one 1M request fitted with room for short ones beside it.
 
 Needle test: five codes hidden at 5/25/50/75/95% depth in real text, thinking off, temperature 0 ([`bench/needle_long.py`](bench/needle_long.py)):
 
@@ -94,12 +125,16 @@ Needle test: five codes hidden at 5/25/50/75/95% depth in real text, thinking of
 | 900K | FP8 | **135.7 s** | 6,641 tok/s | **5/5** |
 | 250K | BF16 (512K max) | 37.8 s | 6,635 tok/s | 5/5 |
 | 500K | BF16 (512K max) | 93.6 s | 5,353 tok/s | 5/5 |
+| 250K | **BF16, production since 12-08** | **22.1 s** | **11,356 tok/s** | **5/5** |
+| 500K | **BF16, production since 12-08** | **46.6 s** | **10,756 tok/s** | **5/5** |
 
-Sources: [`v16-1m-fp8kv-needle.txt`](results/r/v16-1m-fp8kv-needle.txt), [`v17-512k-bf16kv-needle.txt`](results/r/v17-512k-bf16kv-needle.txt). The DFlash2 k=7 round repeated the 250K and 900K needles: all found. Prefill does not fall with length, because 30 of the 40 layers are Gated DeltaNet with a fixed-size state and the other 10 use sparse attention (QSA, 2,048 keys per query).
+Sources: [`v16-1m-fp8kv-needle.txt`](results/r/v16-1m-fp8kv-needle.txt), [`v17-512k-bf16kv-needle.txt`](results/r/v17-512k-bf16kv-needle.txt), [`n4-final-needle.txt`](results/r/n4/n4-final-needle.txt). The first five rows are the W8A8 setup with the table on disk. The DFlash2 k=7 round repeated the 250K and 900K needles: all found. Prefill does not fall with length, because 30 of the 40 layers are Gated DeltaNet with a fixed-size state and the other 10 use sparse attention (QSA, 2,048 keys per query).
 
 ## Quality
 
 The settings are the model card's: temperature 1.0, top-p 0.95, top-k 20, thinking `high` (the model's default). Results are scored per item and paired by seed, so two runs compare item by item. The harness is in [`qeval/`](qeval/), and the per-item scores (without model texts) and comparison tables are in [`results/quality/`](results/quality/).
+
+**Production since night 4** (Qwen's FP8 weights, patch 04, MTP-3, BF16 KV) scores item by item the same as the W8A8 production it replaced. EvalPlus is 76.2% against 76.2% (p = 1.0), and BFCL v4 82.4% against 82.2% (p = 0.92). The agent check solved 197/200 with 0 protocol faults, and refusals are 96 / 95 of 100. BFCL multi-turn base leaned lower: 63% and 66% against 69–71%, not significant. Details are under [Night 4](#night-4-2026-12-08-fp8-weights-the-table-in-ram-bf16-kv-and-the-mtp-update). The rest of this section is the W8A8 weights.
 
 **The stock W8A8 weights**, before the uncensored edit ([`scores_qwen4-w8a8.md`](results/quality/scores_qwen4-w8a8.md)):
 
@@ -292,6 +327,49 @@ The rules for a winner are written into the script, and a winner goes through th
 
 **Day 4 (2026-12-07): back to the stock weights.** Production went from the uncensored variant to the stock W8A8 weights at 06:00 UTC, with everything else unchanged. [`normal_switch.sh`](bench/runs/normal_switch.sh) kept the old profile, started the stock build and ran every test again: speed, KL, function, multi-turn, tool stream, effort, vision, agent ×10, refusals, EvalPlus and BFCL. It would have gone back to the uncensored profile if the build had not started or a basic check had failed. Everything passed, and the stock weights have served since 06:03 UTC (results under [Quality](#quality)).
 
+**Night 4 (2026-12-08): a new production config.** See [the next section](#night-4-2026-12-08-fp8-weights-the-table-in-ram-bf16-kv-and-the-mtp-update).
+
+## Night 4 (2026-12-08): FP8 weights, the table in RAM, BF16 KV and the MTP update
+
+Two releases set this night up. snailbrainx's sm80 patch of 12-08 brings MoE kernels tuned for FP8 weights on the CMP's 74 SMs, and a lossless low-bit mode for the DFlash2 drafter. Qwen's MTP head was updated on 12-07, with much higher acceptance at the third draft position (0.54 against 0.16, Unsloth's numbers). Four stages ran one after another, each against the winner of the last. The rules were written into the scripts first, and the winner went through the full certification. The full write-up is [the night-4 report](research/2026-12-08-night-4-report.md). Scripts: [`bench/runs/n4/`](bench/runs/n4/). Raw results: [`results/r/n4/`](results/r/n4/).
+
+Each variant was measured with our test (temperature 0.6, thinking on) and with the patch author's test ([`snail_bench.py`](bench/snail_bench.py): greedy, thinking off, 400 tokens of lists, code and prose at 1 / 8 / 16 users). The score is the geometric mean of code, copy, decode after documents, 8 users and 16 users, against production measured the same night.
+
+| Stage | Variant | KV pool | Prefill 16K / 64K / 250K | TTFT 16K | Code | Copy | After docs | 4 / 8 / 16 users | Score |
+|---|---|---:|---|---:|---:|---:|---:|---|---:|
+| | production until 12-08 (W8A8, patch 01, DFlash2 k=3, FP8 KV, table on disk) | 1,369,485 | 9,476 / 8,968 / 8,820 | 2.27 s | 201.7 | 249.9 | 177.1 | 354 / 489 / 636 | 1.000 |
+| 1 | patch 04, DFlash2 k=3 | 1,306,120 | 7,668 / 8,794 / 8,539 | 2.30 s | 204.6 | 256.7 | 182.6 | 349 / 472 / 608 | 0.998 |
+| 1 | patch 04, k=5 | 1,263,926 | 8,368 / 8,834 / 8,448 | 2.19 s | 207.4 | 268.8 | 170.3 | 361 / 478 / 591 | 0.993 |
+| 1 | patch 04, k=7 | 1,221,306 | 7,918 / 8,706 / 8,758 | 2.28 s | 210.7 | 253.2 | 156.1 | 343 / 429 / 531 | 0.927 |
+| 2 | Qwen FP8 weights, table on disk | 1,592,282 | 9,834 / 10,405 / 9,501 | 1.94 s | 224.9 | 264.4 | 193.4 | 381 / 511 / 671 | 1.073 |
+| 2 | **Qwen FP8, table in RAM** (the 1M profile) | 1,586,150 | 13,651 / 13,824 / 12,868 | 1.24 s | 246.3 | 283.4 | 191.4 | 424 / 639 / 813 | **1.201** |
+| 2 | W8A8 + Qwen's FP8 table, in RAM | 1,308,164 | 12,847 / 13,063 / 12,200 | 1.25 s | 237.4 | 275.4 | 194.9 | 430 / 593 / 806 | 1.170 |
+| 3 | **+ BF16 KV, 512K** | 815,897 | 12,772 / 12,838 / 12,366 | 1.23 s | 245.1 | 286.3 | 212.4 | 470 / 654 / 883 | **1.254** |
+| 4 | + Qwen's MTP update, 2 tokens | 776,529 | 12,752 / 12,540 / 11,782 | 1.29 s | 239.9 | 299.9 | 239.4 | 436 / 656 / 821 | 1.273 |
+| 4 | **+ Qwen's MTP update, 3 tokens (production)** | 764,198 | 12,490 / 12,389 / 11,810 | 1.27 s | 236.5 | 335.6 | 228.7 | 444 / 660 / 875 | **1.304** |
+| 4 | + Qwen's MTP update, 4 tokens | 752,060 | 12,200 / 12,406 / 11,588 | 1.27 s | 223.9 | 371.1 | 216.3 | 438 / 595 / 780 | 1.246 |
+
+What the night showed:
+- **The new patch alone does nothing for the INT8 weights.** Its MoE tuning is for FP8 weights. Its lossless drafter mode changed no output (KL 0.0096–0.0100, the noise floor). The author's greedy test favours long drafts: lists at k=7 run 522 tok/s against 328. Ours does not, because of documents and concurrency: k=7 costs 12% after documents and 16% at 16 users.
+- **The table in RAM is the biggest single gain.** Night 3's 38 GB BF16 table never got through loading. Qwen's 20.5 GB FP8 table loads in about 3 extra minutes and leaves 13 GB of the container's 48 GB available. With the same weights, it added 32–39% prefill and 21–25% at 8–16 users. A fresh 16K prompt now reads 0.01 GB from disk instead of 3.7 GB.
+- **Qwen's FP8 weights over W8A8 with the FP8 table.** The FP8 weights scored 3% higher, which is within restart noise. They have 21% more KV pool, a table quantized by Qwen, and the MTP update without a graft. On quality, the two had already tied on EvalPlus in night 1 (75.1% each).
+- **BF16 KV at 512K beat FP8 KV at 1M by 4%.** It is 11% faster after documents and 9% faster at 16 users, and it drops the FP8 rounding of the cache.
+- **The updated MTP head at 3 tokens beat DFlash2 by 4%, unevenly.** It is 17% faster on copy, and its decode after documents grows with length (258 tok/s after 250K, against 210 for DFlash2), because the head reads the whole context. It is 3.5% slower on code for one user and 6% slower at 4 users. Both drafters are lossless.
+
+**Certification** ([`n4_cert.sh`](bench/runs/n4/n4_cert.sh)). The winner became `prod.env` at 22:22 UTC and reached health in 357 s. All basic checks passed: function, multi-turn, tool stream, effort, vision, and needles at 250K and 500K (5/5 each).
+- **Agent check ×10:** 197/200 solved, 651 tool calls, 0 protocol faults, 0 step caps ([`n4-final-agent.txt`](results/r/n4/n4-final-agent.txt)). The three misses were at effort `off`.
+- **Refusals:** 96 / 95 of 100 with thinking off / high.
+- **Paired against production's run of 12-07:**
+  - EvalPlus 76.2% against 76.2% (p = 1.0);
+  - BFCL 82.4% against 82.2% (p = 0.92) ([`compare_qwen4_n4.txt`](results/quality/compare_qwen4_n4.txt)).
+
+  No significant loss, so production stays.
+- **One subset leaned lower:** BFCL multi-turn base, at 63% and then 66% in a second run. The W8A8 weights scored 69–71% in three runs. Neither FP8 run is significantly lower paired against production's (p = 0.13 and 0.42), and the two FP8 runs disagree with each other on 27 of 100 items. The follow-up is the W8A8 weights on the same stack.
+
+**Boot safety.** [`config/patchset.sh`](config/patchset.sh) puts the profile's sm80 patch set (`PATCHSET=v4`) into the vLLM install before every start, checked by sha256. Boot still links `active.env` to `prod.env` first.
+
+**Still open.** The BF16-reference divergence of the new weights is to be scored on a second machine, which was not reachable tonight. The 1M profile ([`n4-fp8-ram.env`](config/variants/n4-fp8-ram.env)) is the fallback for requests longer than 512K.
+
 ## Our own drafter: tried and tied
 
 RadixArk's drafter was trained on the stock model's output. A drafter trained on our exact model, with its own sampling and thinking style, might accept more tokens per step. The pipeline in [`tools/drafter/`](tools/drafter/) has three steps:
@@ -338,16 +416,16 @@ Their negatives match ours: full CUDA graphs alone were slower, MTP above 2 was 
 | Hardware | 1× NVIDIA CMP 170HX (GA100, sm_80), unlocked to 64 GiB, **VBIOS 92.00.6D.00.0A (300 W)**, power limit 300 W, default clocks. PCIe Gen2 ×16. Host: AMD Threadripper 2970WX, 94 GB RAM, NVMe in an LVM thin pool |
 | Host | Proxmox VE, kernel 7.0.14-pve, NVIDIA open driver 610.57.04 (CMP unlocker) |
 | Container | unprivileged LXC with the GPU passed through, Ubuntu 24.04, 12 cores, 48 GB RAM (18 GB until 12-05) |
-| Engine | vLLM nightly `0.35.0rc1.dev272+g98c7ff973`, torch 2.14.0 cu130, triton 3.8.0, humming-kernels 0.1.20, transformers 5.25.1, **+ [patch 01](patches/) (snailbrainx sm80)** |
-| Model | [`Beling86/Qwen4-35B-A3B-W8A8-INT8`](https://huggingface.co/Beling86/Qwen4-35B-A3B-W8A8-INT8): routed experts INT8; the experts of the 4 most sensitive MoE layers, attention and the other dense weights, shared experts, the MTP head and the n-gram table stay BF16. The vision tower comes from [`Qwen/Qwen4-35B-A3B-FP8`](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8). Stock weights since 12-07. From 12-05 to 12-07 production ran them with [OpenUncensored's edit](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored), applied by [`build_unc.py`](tools/models/build_unc.py). 41 GB on the GPU |
-| MoE kernel | humming (INT8 weights, BF16 activations) for 36 layers; Triton for the 4 BF16-expert layers |
-| Speculative decoding | [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2), **3 tokens**, FA2 with BF16 KV for the drafter |
-| KV cache | FP8, 1,369,485 tokens, up to 1,048,576 per request, up to 16 requests; prefix caching on |
+| Engine | vLLM nightly `0.35.0rc1.dev272+g98c7ff973`, torch 2.14.0 cu130, triton 3.8.0, humming-kernels 0.1.20, transformers 5.25.1, **+ [patch 04](patches/) (snailbrainx sm80, 12-08)**, set by `PATCHSET=v4` through [`patchset.sh`](config/patchset.sh). Patch 01 (12-04) until 12-08 |
+| Model | **Since 12-08: [`Qwen/Qwen4-35B-A3B-FP8`](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)** at commit `aeea6b3` (2026-12-07, with the updated MTP head), with our encoder (patches 02 and 03) and the tokenizer files of the W8A8 folder; 38 GB on the GPU. Until 12-08: [`Beling86/Qwen4-35B-A3B-W8A8-INT8`](https://huggingface.co/Beling86/Qwen4-35B-A3B-W8A8-INT8): routed experts INT8; the experts of the 4 most sensitive MoE layers, attention and the other dense weights, shared experts, the MTP head and the n-gram table stay BF16. The vision tower comes from [`Qwen/Qwen4-35B-A3B-FP8`](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8). Stock weights since 12-07. From 12-05 to 12-07 production ran them with [OpenUncensored's edit](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored), applied by [`build_unc.py`](tools/models/build_unc.py). 41 GB on the GPU |
+| MoE kernel | humming. Since 12-08 it runs the FP8 experts with patch 04's tuning for 74 SMs. Until then it ran the INT8 weights with BF16 activations in 36 layers, and Triton the 4 BF16-expert layers |
+| Speculative decoding | **Since 12-08: the model's own MTP head (updated 12-07), 3 tokens.** Until then [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2), 3 tokens, FA2 with BF16 KV for the drafter |
+| KV cache | **Since 12-08: BF16, 764,198 tokens, up to 524,288 per request**, up to 16 requests; prefix caching on. Until then FP8, 1,369,485 tokens, up to 1,048,576 per request |
 | Prefill | chunked, 16,384-token batches |
-| n-gram table (PLE) | 38 GB BF16, read from the safetensors files per step (`{"disk_offload":true}`) |
+| n-gram table (PLE) | **Since 12-08: 20.5 GB FP8 (Qwen's), held in host RAM** (`{"disk_offload":false}`). Until then 38 GB BF16, read from the safetensors files per step (`{"disk_offload":true}`) |
 | GPU memory | 95% of 64 GB |
 | Chat | vLLM's `qwen4` reasoning and tool parsers; [patches 02 and 03](patches/) in the model's `encoding_qwen4.py`; vision on |
-| Start-up | `qwen4-prod-at-boot` links `active.env` to `prod.env` before the server starts; the server restarts on failure; `qwen4-warmup` sends one request of each shape after every start |
+| Start-up | `qwen4-prod-at-boot` links `active.env` to `prod.env` before the server starts; `start.sh` puts the profile's sm80 patch set in place; the server restarts on failure; `qwen4-warmup` sends one request of each shape after every start. About 6 minutes to health, half of it loading the table into RAM |
 
 The full profile is [`config/prod.env`](config/prod.env), read by [`config/start.sh`](config/start.sh). The build steps are in [`BUILD.md`](BUILD.md).
 
@@ -360,11 +438,13 @@ The full profile is [`config/prod.env`](config/prod.env), read by [`config/start
 
 ## Findings worth knowing
 
-- **The n-gram table does not fit in RAM here, so it is read from disk.** Qwen4's per-layer n-gram embedding (PLE) is 38 GB in BF16 and 19 GB in FP8, and the GPU's 64 GB is taken by the weights and the KV cache. vLLM's `disk_offload` mode leaves the table in the safetensors files. Each step it calls `posix_fadvise(WILLNEED)` for the batch, then reads each needed row with its own `preadv`. Pages in the page cache cost almost nothing; the rest are random 4 KB NVMe reads, about 0.3–0.5 GB for a 16K prefill.
+- **The FP8 n-gram table fits in RAM, the BF16 one does not.** Qwen's 20.5 GB FP8 table loads into host RAM in about 3 minutes, and a 48 GB container keeps 13 GB available. Night 3's 38 GB BF16 table never got through loading. In RAM the table adds 32–39% prefill and 21–25% at 8–16 users, and fresh prompts no longer read the disk (night 4).
+- **Until night 4 the table was read from disk.** Qwen4's per-layer n-gram embedding (PLE) is 38 GB in BF16 and 19 GB in FP8, and the GPU's 64 GB is taken by the weights and the KV cache. vLLM's `disk_offload` mode leaves the table in the safetensors files. Each step it calls `posix_fadvise(WILLNEED)` for the batch, then reads each needed row with its own `preadv`. Pages in the page cache cost almost nothing; the rest are random 4 KB NVMe reads, about 0.3–0.5 GB for a 16K prefill.
 - **More container RAM alone does not keep the table cached.** The limit that matters is the host's free memory: its reclaim took the page cache back from 40 GB to 17 GB. vLLM's pinned mode did not get through model loading in night 3 (see [How we got here](#how-we-got-here)).
-- **The FP8 table is not worth it for a server that restarts.** It is half the size, so more of it stays cached, and warm it is 16% faster at 16K. Cold, right after a restart, a 16K prompt took 7.4 s instead of 2.9 s, and it moves the output slightly further from the BF16 build.
+- **On disk, the FP8 table is not worth it for a server that restarts.** It is half the size, so more of it stays cached, and warm it is 16% faster at 16K. Cold, right after a restart, a 16K prompt took 7.4 s instead of 2.9 s. In RAM (night 4) there is no cold start.
 - **First requests after a restart can stall.** Triton compiles a few kernels on first use, and the page cache is cold. [`config/warmup.py`](config/warmup.py) sends one request of each shape after every start: short, 1K–40K prompts, a prefix hit, a tool call, 2/4/8 parallel users and an image. After it, no round stalled at any size from 1K to 250K.
 - **Run-to-run noise is large on this MoE.** It shows in throughput (8 users: 416–469 tok/s on the production config across restarts), in prefill (±15–20%; 20% between two identical runs in night 3), and in the output itself (96% top-1 agreement). Small quality differences need full benchmarks, and speed differences of a few percent need repeats.
+- **The updated MTP head beats DFlash2 on long documents.** DFlash2's drafter sees only the last 2,048 tokens, so its decode after a document falls with length. The MTP head reads the whole context: after 128K and 250K it decodes 244 and 258 tok/s, against 190 and 210 for DFlash2 (night 4).
 - **DFlash2's default of 7 drafts is too many for an MoE.** Each extra verified token routes to its own experts, so a long draft is expensive to check. At k=7 only 29% of drafted tokens were accepted, and long-document summaries decoded 10–30% slower, because the drafter only sees the last 2,048 tokens.
 - **Qwen4 rejects `reasoning_effort: "medium"`**, which most Qwen3-era clients send by default. Patch 02 fixes that in the model's encoder.
 - **Blocked for now** (sources in [`research/2026-12-06-night-run-research.md`](research/2026-12-06-night-run-research.md)):
@@ -378,20 +458,22 @@ The full profile is [`config/prod.env`](config/prod.env), read by [`config/start
 |---|---|
 | [`BUILD.md`](BUILD.md) | from a bare card to a running server, step by step |
 | [`config/`](config/) | the production profile, launcher, warm-up, systemd units, logrotate, every tested variant and the MoE config of night 3 |
-| [`patches/`](patches/) | the sm80 patch, the effort and tool-fit encoder patches, sha256 manifests |
+| [`patches/`](patches/) | the sm80 patches of 12-04 and 12-08, the effort and tool-fit encoder patches, sha256 manifests of every file and patch set |
 | [`tools/models/`](tools/models/) | the venv install, downloaders, the uncensored INT8 build and the FP8-table hybrid |
 | [`tools/drafter/`](tools/drafter/) | the DFlash2 self-distillation pipeline: data, feature export, training, night scripts |
 | [`bench/`](bench/) | speed tests, functional, multi-turn, tool-stream, effort, vision and agent checks, the KL probe, the needle test, and the scripts that ran each round, switch and night |
 | [`qeval/`](qeval/) | the quality harness: BFCL v4, EvalPlus, LiveCodeBench, long context; sandboxed and resumable |
 | [`results/`](results/) | every measurement: the run log, per-round raw output, start logs, clocks, quality per item, KL, drafter logs |
-| [`research/`](research/) | the tuning report and the night-run research |
+| [`research/`](research/) | the tuning report, the night-run research and the night-4 report |
 
 ## Lessons from the way here
 
 - **On an MoE with a 1M window, the context is nearly free.** With 30 of 40 layers stateful and sparse attention in the rest, prefill holds 6–7K tok/s from 16K to 900K.
 - **A tool-fit line beats more thinking.** Effort levels did not change tool eagerness at all; one sentence in the system prompt took irrelevance from 54% to 78%.
 - **Uncensoring trades tool judgement for code.** On this model the refusal edit raised EvalPlus by 4–5 points, but it made the model call tools when none fits. The tool-fit line recovers most of that, not all: with the line on both, the stock weights still score 2.5 points higher on BFCL.
-- **Fewer drafts win on an MoE.** DFlash2 at 3 tokens beats 7, and beats the model's own MTP head at 2.
+- **Fewer drafts win on an MoE.** DFlash2 at 3 tokens beats 7. Qwen's updated MTP head (12-07) at 3 tokens beats DFlash2 at 3 on our mix, mostly on copy and long documents. The old head at 2 did not.
+- **Where the table lives matters as much as the kernels.** Moving the n-gram table from disk to RAM gained more than any patch.
+- **Test with your own workload.** The patch author's greedy 400-token test favoured 5–7 drafts. Ours, with sampling, thinking, documents and 16 users, favoured 3.
 - **Offline drafter gains need not show up live.** +3.4% accept length on held-out data came out as a tie in serving.
 - **Read the start log.** It shows the real batch size (16,384, not the 2,048 a speculative config can impose), the KV pool, and which Triton configs are missing.
 - **Size work from the storage that actually fills up.** In a thin-provisioned container, `df` does not show the pool's free space.
@@ -399,10 +481,10 @@ The full profile is [`config/prod.env`](config/prod.env), read by [`config/start
 ## Credits
 
 This build exists because of the following work:
-- **The Qwen team**, for Qwen4-35B-A3B and its FP8 release (Apache-2.0).
+- **The Qwen team**, for Qwen4-35B-A3B, its FP8 release that production now serves, and the MTP update of 12-07 (Apache-2.0).
 - **Beling86**, for the [W8A8-INT8 build](https://huggingface.co/Beling86/Qwen4-35B-A3B-W8A8-INT8) we serve.
 - **OpenUncensored**, for the [refusal edit](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored) we re-apply to it.
-- **snailbrainx**, for [qwen4-35b-sm80](https://github.com/snailbrainx/qwen4-35b-sm80) (Apache-2.0): the sm80 kernels and DFlash2 hooks that are patch 01.
+- **snailbrainx**, for [qwen4-35b-sm80](https://github.com/snailbrainx/qwen4-35b-sm80) (Apache-2.0): the sm80 kernels, FP8 MoE tuning and DFlash2 hooks that are patches 01 and 04, and the benchmark that `snail_bench.py` re-implements.
 - **RadixArk**, for the [DFlash2 drafter](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2).
 - **The vLLM project**, for vLLM and the humming kernels; **NVIDIA NeMo AutoModel**, for the DFlash2 training code we fine-tuned with.
 - **PixelML**, for the documented club-170hx run we compared against; **akumaburn**, for the CMP 170HX numbers on their model card.
@@ -413,6 +495,6 @@ See [`NOTICE.md`](NOTICE.md) for licences.
 
 ## Licence
 
-Our scripts, configs and documents are under MIT ([`LICENSE`](LICENSE)). Patch 01 is snailbrainx's, under Apache-2.0. Patches 02 and 03 modify Qwen's Apache-2.0 encoder and are provided under Apache-2.0. Third-party components keep their own licences; see [`NOTICE.md`](NOTICE.md). No model weights, drafter weights, datasets or firmware are included.
+Our scripts, configs and documents are under MIT ([`LICENSE`](LICENSE)). Patches 01 and 04 are snailbrainx's, under Apache-2.0. Patches 02 and 03 modify Qwen's Apache-2.0 encoder and are provided under Apache-2.0. Third-party components keep their own licences; see [`NOTICE.md`](NOTICE.md). No model weights, drafter weights, datasets or firmware are included.
 
 Not affiliated with NVIDIA, the Qwen team, Beling86, OpenUncensored, RadixArk, PixelML or the vLLM project.

@@ -1,0 +1,10 @@
+ 1 users lists: whole     367  stream     391  tok/req  400  mean accepted length 4.95
+ 1 users code : whole     266  stream     279  tok/req  400  mean accepted length 3.57
+ 1 users prose: whole     189  stream     232  tok/req  400  mean accepted length 3.01
+ 8 users lists: whole    1342  stream    2323  tok/req  400  mean accepted length 4.96
+ 8 users code : whole    1166  stream    1418  tok/req  400  mean accepted length 3.95
+ 8 users prose: whole     949  stream    1132  tok/req  400  mean accepted length 3.01
+16 users lists: whole    2519  stream    3206  tok/req  400  mean accepted length 4.96
+16 users code : whole    1705  stream    2069  tok/req  400  mean accepted length 3.90
+16 users prose: whole    1506  stream    1712  tok/req  400  mean accepted length 3.04
+SNAIL {"1u-lists": [367, 391, 400, 4.95], "1u-code": [266, 279, 400, 3.57], "1u-prose": [189, 232, 400, 3.01], "8u-lists": [1342, 2323, 400, 4.96], "8u-code": [1166, 1418, 400, 3.95], "8u-prose": [949, 1132, 400, 3.01], "16u-lists": [2519, 3206, 400, 4.96], "16u-code": [1705, 2069, 400, 3.9], "16u-prose": [1506, 1712, 400, 3.04]}

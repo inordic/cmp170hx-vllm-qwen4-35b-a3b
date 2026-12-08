@@ -1,0 +1,7 @@
+- 18:38:36 [n4-prep] patch sets: v1 (12 files, matches the install), v4 (13 files; 20 hunks with offset/fuzz:  1 with fuzz 3 )
+- 18:38:36 [n4-prep] start.sh runs patchset.sh when PATCHSET is set; prod.env now names PATCHSET=v1 (already on disk; backup prod-pre-n4.env)
+- 18:38:36 [n4-prep] model folder /opt/qwen4/models/Qwen4-35B-A3B-FP8-prod: Qwen FP8 weights + production encoder/tokenizer files
+- 18:39:57 [n4-prep] model folder /opt/qwen4/models/Qwen4-35B-A3B-FP8-prod-mtp1207: FP8 + Qwen's MTP update (3 shards, sha256 verified)
+- 18:41:04 [n4-prep] model folder /opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision-mtp1207: W8A8 + Qwen's MTP update grafted (fetched 31 mtp tensors, 1.72 GB in 36 s 31 of 31 mtp tensors differ from the old head )
+- 18:41:04 [n4-prep] env files: n4-base (= production, v1), n4-v4k3/k5/k7 (v4 patch set, lossless mode: draft lm_head INT8, draft MLP W8, target untouched)
+- 18:41:04 [n4-prep] PREP DONE

@@ -2,6 +2,8 @@
 # Qwen4-35B-A3B launcher. Every knob comes from the environment (EnvironmentFile=/etc/qwen4/active.env).
 set -u
 . /opt/qwen4/venv/bin/activate
+# PATCHSET=v1|v4: the sm80 patch set this profile runs on (see /opt/qwen4/patchset.sh)
+if [ -n "${PATCHSET:-}" ]; then /opt/qwen4/patchset.sh "$PATCHSET" || exit 1; fi
 export VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1 VLLM_ENGINE_READY_TIMEOUT_S=${VLLM_ENGINE_READY_TIMEOUT_S:-2400}
 args=( "$MODEL"
   --served-model-name ${SERVED:-qwen4-35b-a3b}

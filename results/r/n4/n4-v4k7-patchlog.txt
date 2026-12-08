@@ -1,0 +1,7 @@
+=== 2026-12-08T19:36:09 start: vllm serve /opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision --served-model-name qwen4-35b-a3b --host 0.0.0.0 --port 18020 --trust-remote-code --dtype bfloat16 --max-model-len 1048576 --gpu-memory-utilization 0.95 --max-num-seqs 16 --reasoning-parser qwen4 --enable-auto
+(APIServer pid=1339793) INFO 12-08 19:36:19 [startup.py:96] non-default args: {'model_tag': '/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision', 'enable_auto_tool_choice': True, 'tool_call_parser': 'qwen4', 'host': '0.0.0.0', 'port': 18020, 'model': '/opt/qwen4/models/Qwen4-35B-A3B-W8A8-INT8-vision',
+(EngineCore pid=1340350) INFO 12-08 19:36:35 [fused_humming_moe.py:137] Using indexed gemm for humming moe
+(EngineCore pid=1340350) INFO 12-08 19:37:41 [utils.py:415]   moe       |    36 | HummingIndexedExperts [w=float8e0m7, a=none] | language_model.model.layers.[1-5, 8-21, 23-39].mlp.experts.routed_experts
+(EngineCore pid=1340350) INFO 12-08 19:37:44 [sm80_marlin_v3.py:515] SM80 v3: enabled lossless draft-only INT8-Hybrid lm_head (248320x2048, Triton W8A16 M<=32 + CUTLASS W8A8 M>32, 485.9 MiB)
+(EngineCore pid=1340350) INFO 12-08 19:37:44 [sm80_marlin_v3.py:573] SM80 v3: enabled lossless selective Marlin W8A16 on 11 DFlash2 layers (203.1 MiB, 0.13s total)
+(EngineCore pid=1340350) INFO 12-08 19:37:44 [utils.py:415]   linear    |    11 | Sm80HybridMarlinLinearMethod      | model.layers.[0-4].mlp.{gate_up_proj,down_proj}, model.fc

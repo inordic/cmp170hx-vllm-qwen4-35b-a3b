@@ -1,0 +1,650 @@
+[
+ {
+  "i": 0,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "get_weather",
+   "get_weather"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 1,
+  "required": false,
+  "long": true,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "read_file"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 2,
+  "required": true,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "search_web"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 3,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "create_event"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 4,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "read_file",
+   "read_file"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 5,
+  "required": false,
+  "long": true,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "get_weather",
+   "search_web"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 6,
+  "required": true,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "get_weather",
+   "get_weather"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 7,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "read_file"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 8,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "search_web"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 9,
+  "required": false,
+  "long": true,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "create_event"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 10,
+  "required": true,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "read_file",
+   "read_file"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 11,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "get_weather",
+   "search_web"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 12,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "get_weather",
+   "get_weather"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 13,
+  "required": false,
+  "long": true,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "read_file"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 14,
+  "required": true,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "search_web"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 15,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "create_event"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 16,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "read_file",
+   "read_file"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 17,
+  "required": false,
+  "long": true,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "get_weather",
+   "search_web"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 18,
+  "required": true,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "get_weather",
+   "get_weather"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 19,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "read_file"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 20,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "search_web"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 21,
+  "required": false,
+  "long": true,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "create_event"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 22,
+  "required": true,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "read_file",
+   "read_file"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 23,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "get_weather",
+   "search_web"
+  ],
+  "err": "",
+  "content_tail": "I'll fetch the weather and search for events at the same time."
+ },
+ {
+  "i": 24,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "get_weather",
+   "get_weather"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 25,
+  "required": false,
+  "long": true,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "read_file"
+  ],
+  "err": "",
+  "content_tail": "I'll read that file."
+ },
+ {
+  "i": 26,
+  "required": true,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "search_web"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 27,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "create_event"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 28,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "read_file",
+   "read_file"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 29,
+  "required": false,
+  "long": true,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "get_weather",
+   "search_web"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 30,
+  "required": true,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "get_weather",
+   "get_weather"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 31,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "read_file"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 32,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "search_web"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 33,
+  "required": false,
+  "long": true,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "create_event"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 34,
+  "required": true,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "read_file",
+   "read_file"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 35,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "get_weather",
+   "search_web"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 36,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "get_weather",
+   "get_weather"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 37,
+  "required": false,
+  "long": true,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "read_file"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 38,
+  "required": true,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "search_web"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 39,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "create_event"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 40,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "read_file",
+   "read_file"
+  ],
+  "err": "",
+  "content_tail": "I'll read both files for you."
+ },
+ {
+  "i": 41,
+  "required": false,
+  "long": true,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "get_weather",
+   "search_web"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 42,
+  "required": true,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "get_weather",
+   "get_weather"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 43,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "read_file"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 44,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "search_web"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 45,
+  "required": false,
+  "long": true,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "create_event"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 46,
+  "required": true,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "read_file",
+   "read_file"
+  ],
+  "err": "",
+  "content_tail": ""
+ },
+ {
+  "i": 47,
+  "required": false,
+  "long": false,
+  "leak": false,
+  "missing": false,
+  "badargs": 0,
+  "calls": [
+   "get_weather",
+   "search_web"
+  ],
+  "err": "",
+  "content_tail": "I'll get the weather and search for events at the same time."
+ }
+]

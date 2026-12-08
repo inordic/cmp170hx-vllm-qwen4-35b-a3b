@@ -9,6 +9,7 @@ This repository (scripts, configs, documents, the quality harness) is MIT-licens
 ## Patches
 
 - **01** is `patches/sm80.diff` from snailbrainx, [qwen4-35b-sm80](https://github.com/snailbrainx/qwen4-35b-sm80), commit `c6db5b56c`, Apache-2.0, included unchanged. Its licence is in [`patches/01-snailbrainx-sm80.LICENSE`](patches/01-snailbrainx-sm80.LICENSE). It modifies vLLM source (Apache-2.0).
+- **04** is the same file at commit `fe4228b` (2026-12-08), Apache-2.0, included unchanged. The licence file at that commit is identical to the one above. It also modifies vLLM source (Apache-2.0).
 - **02 and 03** are ours. They modify `encoding_qwen4.py`, the chat encoder shipped with Qwen4-35B-A3B (Apache-2.0), contain short excerpts of it as anchors, and are provided under Apache-2.0.
 
 ## Models

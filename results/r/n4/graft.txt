@@ -1,0 +1,5 @@
+fetched 31 mtp tensors, 1.72 GB in 36 s
+wrote model-00009-of-00020.safetensors: 6226 tensors
+wrote model-00010-of-00020.safetensors: 21 tensors
+31 of 31 mtp tensors differ from the old head
+GRAFT DONE

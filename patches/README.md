@@ -1,14 +1,15 @@
 # Patches
 
-Three patches, all active in production. Apply them in order; [`BUILD.md`](../BUILD.md) has the commands.
+Four patches. Production runs 04, 02 and 03. Patch 01 is the earlier version of 04, and either one can be selected at start (see [patch sets](#patch-sets-01-or-04-at-start)). [`BUILD.md`](../BUILD.md) has the commands.
 
-| # | File | Changes | Licence | Production since |
+| # | File | Changes | Licence | Production |
 |---|---|---|---|---|
-| 01 | [`01-snailbrainx-sm80.diff`](01-snailbrainx-sm80.diff) | 10 files of the vLLM install: sm80 kernels and DFlash2 hooks | Apache-2.0, snailbrainx | 2026-12-05 10:35 UTC |
+| 01 | [`01-snailbrainx-sm80.diff`](01-snailbrainx-sm80.diff) | 10 files of the vLLM install: sm80 kernels and DFlash2 hooks | Apache-2.0, snailbrainx | 2026-12-05 10:35 to 2026-12-08 22:22 UTC (patch set `v1`) |
+| 04 | [`04-snailbrainx-sm80-v4.diff`](04-snailbrainx-sm80-v4.diff) | 13 files: patch 01's, updated, plus humming MoE tuning for FP8 weights and a lossless low-bit DFlash2 drafter mode | Apache-2.0, snailbrainx | since 2026-12-08 22:22 UTC (patch set `v4`) |
 | 02 | [`02-effort-compat.py`](02-effort-compat.py) | the model's `encoding_qwen4.py`: effort names from Qwen3-era clients | Apache-2.0 | 2026-12-05 02:24 UTC, the first production start |
 | 03 | [`03-tool-fit-hint.py`](03-tool-fit-hint.py) | the model's `encoding_qwen4.py`: the tool-fit line | Apache-2.0 | 2026-12-06 15:59 UTC |
 
-[`manifest/`](manifest/) has the sha256 of every changed file before and after. The vLLM hashes are those of our production install. The encoder hashes are those of the files the two scripts produce; our production copy differs from them only in three comment lines.
+[`manifest/`](manifest/) has the sha256 of every changed file before and after, and of both patch sets. The vLLM hashes are those of our production install. The encoder hashes are those of the files the two scripts produce; our production copy differs from them only in three comment lines.
 
 ## 01: snailbrainx's sm80 kernels
 
@@ -39,6 +40,28 @@ What it adds:
 The 16K and 64K dips are most likely restart noise. Prefill swings by ±15–20% between restarts, because the n-gram table is read from disk, and the production round on the same patch later measured 6,217 and 7,063. All gates passed: function, multi-turn, tool stream, agent 40/40, effort and vision.
 
 **Rollback:** unpack the original files you saved before applying it (`sm80-orig.tgz` in BUILD step 3) into `site-packages`. DFlash2 then stops working; switch back to `MTP_N=2` first (`config/variants/prod-mtp.env` was the rollback profile).
+
+## 04: snailbrainx's sm80 patch of 12-08
+
+[snailbrainx/qwen4-35b-sm80](https://github.com/snailbrainx/qwen4-35b-sm80) `patches/sm80.diff` at commit `fe4228b` (2026-12-08, "sm80 v4"), byte for byte (sha256 `565f126e…`; git blob `4191696a`). It replaces patch 01: apply it to the original files, not on top of 01.
+- **On our nightly** it applies with `patch -p1 -F3` to the original files plus the two that patch 01 does not touch (`fused_humming_moe.py`, `dflash/utils.py`): 20 hunks with offsets, one at fuzz 3 ([`patch-v4.txt`](../results/r/n4/patch-v4.txt)).
+- **What it adds over 01:**
+  - **humming MoE configs tuned for FP8 (`float8e4m3`) weights on the CMP's 74 SMs.** They do not apply to INT8 weights, which humming runs on another path;
+  - **a new file, `sm80_marlin_v3.py`, for a lossless low-bit drafter mode.** The DFlash2 drafter's lm_head becomes an INT8 hybrid and its MLPs W8A16 Marlin, while the target model stays untouched. It is switched on by environment variables: `QWEN4_DRAFT_LM_HEAD_MARLIN=i8_hybrid`, `QWEN4_DRAFT_MLP_MARLIN=w8`, `QWEN4_TARGET_LM_HEAD_MARLIN=off`, `QWEN4_TARGET_ATTN_W8A16=0`, `VLLM_MARLIN_USE_ATOMIC_ADD=1`.
+
+**Measured in night 4** ([the report](../research/2026-12-08-night-4-report.md)):
+- on the INT8 weights with DFlash2 k=3 it is a tie (score 0.998, KL at the noise floor);
+- on Qwen's FP8 weights it decodes code 10% faster than INT8 on the same patch.
+
+Production runs it with the MTP head, so its drafter mode is idle there. The environment variables stay in the profile for the DFlash2 profiles.
+
+## Patch sets: 01 or 04 at start
+
+Both patches change the same files, so the vLLM install can carry only one at a time. [`config/patchset.sh`](../config/patchset.sh) keeps each version as a tarball with a sha256 list (`/opt/qwen4/patchsets/v1.tgz` and `v4.tgz`; the lists are [`manifest/patchset-v1.sha256`](manifest/patchset-v1.sha256) and [`manifest/patchset-v4.sha256`](manifest/patchset-v4.sha256)). [`config/start.sh`](../config/start.sh) calls it when the profile sets `PATCHSET`. If the files on disk already match, it does nothing. Otherwise it unpacks the set, removes the stale `.pyc` files and checks every hash again. A profile always starts on the patch it was measured with, at boot too.
+- **`v1`** holds patch 01's 10 files plus the two originals patch 04 also changes. Its hashes match [`vllm-after-01.sha256`](manifest/vllm-after-01.sha256).
+- **`v4`** holds the 13 files of patch 04.
+
+[`prep_n4.sh`](../bench/runs/n4/prep_n4.sh) builds both from a patch-01 install.
 
 ## 02: effort compatibility
 

@@ -18,7 +18,7 @@ start_env() {
     sleep 5
     if ! systemctl is-active -q qwen4-server; then
       echo "START FAILED: $(tail -n +$L0 $LOG | grep -a -E "Error|error|Exception|exceeds|not supported" | grep -v -i warn | tail -3 | cut -c1-400 | tr "\n" " ")"; return 2; fi
-    [ $(( $(date +%s)-t0 )) -gt 2700 ] && { echo "not healthy after 45 min"; return 2; }
+    [ $(( $(date +%s)-t0 )) -gt ${START_TIMEOUT:-2700} ] && { echo "not healthy after 45 min"; return 2; }
   done
   tail -n +$L0 $LOG > $T/$N-startlog.txt
   echo "up after $(( $(date +%s)-t0 )) s; $(grep -a -o -E "GPU KV cache size: [0-9,]+ tokens|Maximum concurrency for [0-9,]+ tokens per request: [0-9.]+x|Model loading took [0-9.]+ GiB" $T/$N-startlog.txt | tr "\n" " ")| GPU $(nvidia-smi --query-gpu=memory.used --format=csv,noheader) | host RSS $(hostrss)"

@@ -368,7 +368,7 @@ What the night showed:
 
 **Boot safety.** [`config/patchset.sh`](config/patchset.sh) puts the profile's sm80 patch set (`PATCHSET=v4`) into the vLLM install before every start, checked by sha256. Boot still links `active.env` to `prod.env` first.
 
-**Still open.** The BF16-reference divergence of the new weights is to be scored on a second machine, which was not reachable tonight. The 1M profile ([`n4-fp8-ram.env`](config/variants/n4-fp8-ram.env)) is the fallback for requests longer than 512K.
+**Still open.** The BF16-reference divergence of the new weights is to be scored on a second machine, which was not reachable tonight. The W8A8 follow-up was interrupted by a server restart during its speed test; production came back on the FP8 profile at boot, and the test is to be rerun ([details](research/2026-12-08-night-4-report.md)). The 1M profile ([`n4-fp8-ram.env`](config/variants/n4-fp8-ram.env)) is the fallback for requests longer than 512K.
 
 ## Our own drafter: tried and tied
 

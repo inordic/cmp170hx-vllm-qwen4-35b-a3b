@@ -121,6 +121,23 @@ Per-item scores are in [`qwen4-n4/`](../results/quality/qwen4-n4/high/), and the
 
 **One BFCL subset leaned lower:** multi-turn base, 63/100 against 71/100. The pair is 15 items won by production against 7, p = 0.13, so it is not significant. Earlier runs of this subset scored 71% (uncensored, 12-05) and 62.6% (stock W8A8, 119/190, 12-05). A second run of the subset on the new production, at 23:03 ([`qwen4-n4-mt2/`](../results/quality/qwen4-n4-mt2/high/)), scored 66/100. Against production's run that is 15 items to 10, p = 0.42. **The two runs of the same config disagree on 27 items (12 and 15).** That is more than production disagrees with either of them (22 and 25), so one run of 100 items cannot separate the configs. Across all runs, the W8A8 weights scored 69%, 71% and 71% (12-05 stock, 12-05 uncensored, 12-07 stock), and the FP8 config 63% and 66%. That is a lean of about 6 points (p ≈ 0.1, rough pooled estimate), and it is followed up under [Still open](#still-open).
 
+## 2026-12-09: FP16 instead of BF16
+
+Users of other engines report faster and better results with an unquantized KV cache. Production's BF16 cache is already unquantized: it holds exactly what the model computes. llama.cpp's unquantized default is `f16`; vLLM's is the model's own format, BF16 for Qwen4. The open question was whether FP16, the other 16-bit format, does better than BF16 here ([`n5_kv16.sh`](../bench/runs/n4/n5_kv16.sh), [`n5b_fp16.sh`](../bench/runs/n4/n5b_fp16.sh)).
+- **An FP16 cache with the BF16 model:** vLLM refuses to start, with `kv_cache_dtype="float16" is incompatible with dtype="bfloat16"`.
+- **The whole model in FP16** (`--dtype float16`, which makes the cache FP16 too): Qwen4's attention code stops at start, with `Qwen4Exp QSA currently requires BF16`. The check is in vLLM's own model code (`models/qwen4_exp/nvidia/qsa.py` and `qsa_indexer.py`), not in the sm80 patch.
+
+So FP16 is not an option for this model in vLLM. It could not have done better in any case: converting BF16 to FP16 is exact for ordinary values, and values above 65,504 become infinite.
+
+**Production measured twice.** The same run re-measured production at 07:26 UTC, 9.5 hours after night 4:
+
+| Run | Prefill geo | TTFT 16K | Code | Copy | After docs | 8 users | 16 users | Speed score |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Night 4, 21:44 | 9,918 | 1.27 s | 236.5 | 335.6 | 228.7 | 659.5 | 875.0 | 1.026 |
+| 12-09, 07:26 | 10,662 | 1.31 s | 227.1 | 328.8 | 234.4 | 625.8 | 840.8 | 1.000 |
+
+The two runs agree on 96.27% of top-1 tokens, with an approximate KL of 0.0091. That is the restart noise for the same config: about 3% on speed and 0.009 on the KL probe.
+
 ## Still open
 
 - **Divergence from BF16.** Prompt log-probabilities of the quality corpus were fetched for the FP8 weights on disk, for W8A8 with the FP8 table, and for the BF16 KV profile. They are to be scored against the BF16 reference on a second machine, which was not reachable tonight. Until then, the quality evidence is the paired EvalPlus and BFCL runs above, and night 1's EvalPlus tie.

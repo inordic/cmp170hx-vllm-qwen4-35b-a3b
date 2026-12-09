@@ -65,5 +65,6 @@ The scripts that ran each round, switch and night. They log one line per result 
   - [`n4_pick.py`](runs/n4/n4_pick.py) prints the stage table and the winner by speed score;
   - [`n4_stage12.sh`](runs/n4/n4_stage12.sh) and [`n4_stage34.sh`](runs/n4/n4_stage34.sh) are the four stages, with their rules written in;
   - [`n4_cert.sh`](runs/n4/n4_cert.sh) `FINAL_ENV` makes the winner production. It goes back to the previous config on a failed check, a missed agent bar, or a significant loss on EvalPlus or BFCL against production's run of 12-07.
+  - [`n5_kv16.sh`](runs/n4/n5_kv16.sh) and [`n5b_fp16.sh`](runs/n4/n5b_fp16.sh) are the FP16 tests of 12-09: an FP16 cache, then the whole model in FP16, each against production re-measured the same morning.
 
-The test scripts that take production down (`unc_test.sh`, `sm80_test.sh`, `dflash_test.sh`, `dflash_k.sh`, `acc_test.sh`, `stock_acc.sh`, `night_perf.sh`, `ab_seq16.sh`, `normal_switch.sh`, `n4_stage12.sh`, `n4_stage34.sh`, `n4_cert.sh`) put it back from a `trap` on exit: `active.env` back to `prod.env`, a restart, and the warm-up.
+The test scripts that take production down (`unc_test.sh`, `sm80_test.sh`, `dflash_test.sh`, `dflash_k.sh`, `acc_test.sh`, `stock_acc.sh`, `night_perf.sh`, `ab_seq16.sh`, `normal_switch.sh`, `n4_stage12.sh`, `n4_stage34.sh`, `n4_cert.sh`, `n5_kv16.sh`, `n5b_fp16.sh`) put it back from a `trap` on exit: `active.env` back to `prod.env`, a restart, and the warm-up.

@@ -1,0 +1,6 @@
+=== 2026-12-09T07:21:01 start: vllm serve /opt/qwen4/models/Qwen4-35B-A3B-FP8-prod-mtp1207 --served-model-name qwen4-35b-a3b --host 0.0.0.0 --port 18020 --trust-remote-code --dtype bfloat16 --max-model-len 524288 --gpu-memory-utilization 0.95 --max-num-seqs 16 --reasoning-parser qwen4 --enable-auto-
+(APIServer pid=1024924) INFO 12-09 07:21:10 [startup.py:96] non-default args: {'model_tag': '/opt/qwen4/models/Qwen4-35B-A3B-FP8-prod-mtp1207', 'enable_auto_tool_choice': True, 'tool_call_parser': 'qwen4', 'host': '0.0.0.0', 'port': 18020, 'model': '/opt/qwen4/models/Qwen4-35B-A3B-FP8-prod-mtp1207',
+(EngineCore pid=1025516) INFO 12-09 07:21:25 [fused_humming_moe.py:137] Using indexed gemm for humming moe
+(EngineCore pid=1025516) INFO 12-09 07:24:07 [fused_humming_moe.py:325] SM80 v4: applied CMP 170HX (74-SM) lossless Humming FP8 MoE tuning overrides
+(EngineCore pid=1025516) INFO 12-09 07:24:08 [utils.py:415]   moe       |    40 | HummingIndexedExperts [w=float8e4m3, a=none] | language_model.model.layers.[0-39].mlp.experts.routed_experts
+(EngineCore pid=1025516) INFO 12-09 07:24:31 [utils.py:415]   moe       |     1 | HummingIndexedExperts [w=float8e4m3, a=none] | model.layers.[0].mlp.experts.routed_experts

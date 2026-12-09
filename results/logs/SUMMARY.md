@@ -798,3 +798,30 @@ TOOLHINT DONE
 - 23:00:15 [n4-cert] compare: ## bfcl (items run by every model: 1040) ## evalplus (items run by every model: 542) 
 - 23:00:15 [n4-cert] quality holds - the night-4 winner stays in production
 - 23:00:15 [n4-cert] production: health 200, MODEL=/opt/qwen4/models/Qwen4-35B-A3B-FP8-prod-mtp1207 KV_DTYPE= MAX_LEN=524288 PATCHSET=v4 MTP_N=3 spec , active.env -> /etc/qwen4/prod.env, boot unit enabled, patch set on disk matches: v4 yes | N4 CERT DONE
+
+## 2026-12-09: FP16 test
+
+- 07:20:24 [n5] START: FP16 against BF16 KV cache on the production profile
+- 07:21:01 [n5-fp16kv] START FAILED: pydantic_core._pydantic_core.ValidationError: 1 validation error for VllmConfig   Value error, kv_cache_dtype="float16" is incompatible with dtype="bfloat16". Please set `--kv-cache-dtype` to `auto` or `bfloat16`. [type=value_error, input_value=ArgsKwargs((), {'model_co... 'shutdown_timeout': 0}), input_type=ArgsKwargs]     For further information visit https://errors.pydantic.dev/2.14/v/value_error 
+- 07:21:01 [n4] [n5-fp16kv] did not start
+- 07:26:03 [n5-bf16kv] up after 302 s; Model loading took 37.88 GiB GPU KV cache size: 764,198 tokens Maximum concurrency for 524,288 tokens per request: 1.46x | GPU 60968 MiB | host RSS 2.7 GiB
+- 07:39:00 [n4] [n5-bf16kv] patch author's test: {"1u-lists": [328, 346, 400, 4.0], "1u-code": [260, 269, 400, 3.12], "1u-prose": [240, 248, 400, 2.86], "8u-lists": [1735, 2019, 400, 4.0], "8u-code": [1220, 1370, 400, 3.46], "8u-prose": [1072, 1204, 400, 2.84], "16u-lists": [2712, 3056, 400, 4.0], "16u-code": [1779, 2047, 400, 3.39], "16u-prose": [1615, 1819, 400, 2.82]}
+- 07:39:01 [n4] [n5-bf16kv] [kld] n5-bf16kv vs np-normal: 30384 tokens | mean NLL diff -0.0013 ± 0.0027 | top-1 agreement 95.50% | approx KL mean 0.0137 median 0.00102 p99 0.173
+- 07:39:01 [n4] [n5-bf16kv] MEASURED
+- 07:39:02 [n5] [kld] n5-bf16kv vs n4-mtp3: 30384 tokens | mean NLL diff -0.0002 ± 0.0022 | top-1 agreement 96.27% | approx KL mean 0.0091 median 0.00059 p99 0.123
+- 07:39:02 [n5] [kld] FileNotFoundError: [Errno 2] No such file or directory: '/root/tune/q4/kld/n5-fp16kv.json'
+- 07:39:02 [n5] [kld] FileNotFoundError: [Errno 2] No such file or directory: '/root/tune/q4/kld/n5-fp16kv.json'
+- [n5] n4-mtp3: KV pool 764,198 | prefill geo 9,918 | TTFT16K 1.272 s | code 236.5 copy 335.6 docs 228.7 | u4/u8/u16 443.5/659.5/875.0 | checks ok | score vs n5-bf16kv 1.026 | author's test vs n5-bf16kv 1.017
+- [n5] n5-bf16kv: KV pool 764,198 | prefill geo 10,662 | TTFT16K 1.312 s | code 227.1 copy 328.8 docs 234.4 | u4/u8/u16 438.5/625.8/840.8 | checks ok | score vs n5-bf16kv 1.000 | author's test vs n5-bf16kv 1.000
+- [n5] n5-fp16kv: no result (start)
+- 07:39:02 [n5] N5 DONE
+- 07:41:40 [n5b] START: the whole model in FP16 (FP16 KV cache) against production in BF16
+- 07:43:02 [n5-fp16] START FAILED: NotImplementedError: Qwen4Exp QSA currently requires BF16     raise RuntimeError( RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {} 
+- 07:43:02 [n4] [n5-fp16] did not start
+- 07:43:03 [n5b] [kld] FileNotFoundError: [Errno 2] No such file or directory: '/root/tune/q4/kld/n5-fp16.json'
+- 07:43:03 [n5b] [kld] FileNotFoundError: [Errno 2] No such file or directory: '/root/tune/q4/kld/n5-fp16.json'
+- [n5b] n4-mtp3: KV pool 764,198 | prefill geo 9,918 | TTFT16K 1.272 s | code 236.5 copy 335.6 docs 228.7 | u4/u8/u16 443.5/659.5/875.0 | checks ok | score vs n5-bf16kv 1.026 | author's test vs n5-bf16kv 1.017
+- [n5b] n5-bf16kv: KV pool 764,198 | prefill geo 10,662 | TTFT16K 1.312 s | code 227.1 copy 328.8 docs 234.4 | u4/u8/u16 438.5/625.8/840.8 | checks ok | score vs n5-bf16kv 1.000 | author's test vs n5-bf16kv 1.000
+- [n5b] n5-fp16: no result (start)
+- 07:47:44 [n5b] production restored
+- 07:47:44 [n5b] N5B DONE
